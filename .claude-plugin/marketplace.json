@@ -1,0 +1,16 @@
+{
+  "name": "programming-workflow",
+  "version": "1.0.0",
+  "description": "Full-stack software engineering workflow skills covering project init, requirements, design, code design, implementation, testing & review, and deployment.",
+  "owner": {
+    "name": "cgf"
+  },
+  "plugins": [
+    {
+      "name": "programming-workflow-skills",
+      "version": "1.0.0",
+      "description": "Full-stack software engineering workflow skills covering project init, requirements, design, code design, implementation, testing & review, and deployment.",
+      "source": "./"
+    }
+  ]
+}
