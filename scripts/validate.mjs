@@ -5,7 +5,6 @@ import { fileURLToPath } from 'node:url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT_DIR = path.resolve(__dirname, '..');
-const COMMON_DIR = path.join(ROOT_DIR, 'common_references');
 const SKILLS_DIR = path.join(ROOT_DIR, 'skills');
 
 const MANIFEST_PATHS = [
@@ -18,17 +17,6 @@ const MANIFEST_PATHS = [
   '.claude-plugin/plugin.json',
   '.claude-plugin/marketplace.json',
 ];
-
-function getCommonFiles() {
-  if (!fs.existsSync(COMMON_DIR)) {
-    throw new Error(`Missing common_references directory: ${COMMON_DIR}`);
-  }
-  return fs
-    .readdirSync(COMMON_DIR, { withFileTypes: true })
-    .filter((entry) => entry.isFile() && entry.name.endsWith('.md'))
-    .map((entry) => entry.name)
-    .sort();
-}
 
 function getSkillDirs() {
   if (!fs.existsSync(SKILLS_DIR)) {
@@ -75,42 +63,38 @@ function parseFrontmatter(content) {
   return data;
 }
 
-function extractReferenceLinks(markdown) {
+function extractRelativeLinks(markdown) {
   const links = [];
-  const regex = /\]\((references\/[^)#\s]+)(?:#[^)]*)?\)/g;
+  const regex = /\]\(([^)\s]+)\)/g;
   let match;
   while ((match = regex.exec(markdown)) !== null) {
-    links.push(match[1]);
+    const rawTarget = match[1];
+    if (
+      rawTarget.startsWith('http://') ||
+      rawTarget.startsWith('https://') ||
+      rawTarget.startsWith('#')
+    ) {
+      continue;
+    }
+    const cleanTarget = rawTarget.split('#')[0];
+    if (cleanTarget) {
+      links.push(cleanTarget);
+    }
   }
   return links;
 }
 
-function syncCommonFiles() {
-  const commonFiles = getCommonFiles();
-  const skillDirs = getSkillDirs();
-
-  if (commonFiles.length === 0) {
-    throw new Error('No .md files found in common_references/');
-  }
-  if (skillDirs.length === 0) {
-    throw new Error('No skill directories with SKILL.md found in skills/');
-  }
-
-  let copiedCount = 0;
-  for (const skill of skillDirs) {
-    const targetRefsDir = path.join(SKILLS_DIR, skill, 'references');
-    fs.mkdirSync(targetRefsDir, { recursive: true });
-    for (const fileName of commonFiles) {
-      const src = path.join(COMMON_DIR, fileName);
-      const dest = path.join(targetRefsDir, fileName);
-      fs.copyFileSync(src, dest);
-      copiedCount += 1;
+function collectFilesRecursive(dir) {
+  const files = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const fullPath = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      files.push(...collectFilesRecursive(fullPath));
+    } else if (entry.isFile()) {
+      files.push(fullPath);
     }
   }
-
-  console.log(
-    `Synced ${commonFiles.length} common reference file(s) into ${skillDirs.length} skill(s) (${copiedCount} copies).`
-  );
+  return files;
 }
 
 function validateManifests(errors) {
@@ -165,18 +149,26 @@ function validateManifests(errors) {
   }
 }
 
-function checkAll() {
+function main() {
   const errors = [];
-  const commonFiles = getCommonFiles();
-  const skillDirs = getSkillDirs();
 
-  if (skillDirs.length === 0) {
-    errors.push('No skill directories with SKILL.md found in skills/.');
+  if (fs.existsSync(path.join(ROOT_DIR, 'common_references'))) {
+    errors.push('common_references/ directory must not exist; shared rules belong in skills/workflow-core/.');
   }
 
-  const commonContents = new Map(
-    commonFiles.map((file) => [file, fs.readFileSync(path.join(COMMON_DIR, file))])
-  );
+  const coreSkillPath = path.join(SKILLS_DIR, 'workflow-core', 'SKILL.md');
+  const coreLayoutPath = path.join(SKILLS_DIR, 'workflow-core', 'references', 'project-artifact-layout.md');
+  if (!fs.existsSync(coreSkillPath)) {
+    errors.push('Missing single source file: skills/workflow-core/SKILL.md');
+  }
+  if (!fs.existsSync(coreLayoutPath)) {
+    errors.push('Missing single source file: skills/workflow-core/references/project-artifact-layout.md');
+  }
+
+  const skillDirs = getSkillDirs();
+  if (skillDirs.length !== 8) {
+    errors.push(`Expected 8 skills under skills/, found ${skillDirs.length}: ${skillDirs.join(', ')}`);
+  }
 
   for (const skill of skillDirs) {
     const skillPath = path.join(SKILLS_DIR, skill);
@@ -197,29 +189,19 @@ function checkAll() {
       }
     }
 
-    if (content.includes('../common_references/')) {
-      errors.push(`skills/${skill}/SKILL.md: still contains "../common_references/" link.`);
-    }
-
-    for (const fileName of commonFiles) {
-      const destPath = path.join(skillPath, 'references', fileName);
-      if (!fs.existsSync(destPath)) {
-        errors.push(`skills/${skill}/references/${fileName}: missing synced file.`);
-        continue;
-      }
-      const destBuf = fs.readFileSync(destPath);
-      if (!destBuf.equals(commonContents.get(fileName))) {
-        errors.push(
-          `skills/${skill}/references/${fileName}: out of sync with common_references/${fileName}. Run "node scripts/sync-common.mjs".`
-        );
+    if (skill !== 'workflow-core') {
+      for (const filePath of collectFilesRecursive(skillPath)) {
+        const base = path.basename(filePath);
+        if (base === 'workflow.md' || base === 'project-artifact-layout.md') {
+          errors.push(`Duplicate shared file found: ${path.relative(ROOT_DIR, filePath)}`);
+        }
       }
     }
 
-    const refLinks = extractReferenceLinks(content);
-    for (const relLink of refLinks) {
-      const resolved = path.join(skillPath, relLink);
+    for (const relLink of extractRelativeLinks(content)) {
+      const resolved = path.resolve(skillPath, relLink);
       if (!fs.existsSync(resolved)) {
-        errors.push(`skills/${skill}/SKILL.md: broken link "${relLink}".`);
+        errors.push(`skills/${skill}/SKILL.md: broken relative link "${relLink}".`);
       }
     }
   }
@@ -227,7 +209,7 @@ function checkAll() {
   validateManifests(errors);
 
   if (errors.length > 0) {
-    console.error('Check failed with the following error(s):');
+    console.error('Validation failed with the following error(s):');
     for (const err of errors) {
       console.error(`- ${err}`);
     }
@@ -235,13 +217,8 @@ function checkAll() {
   }
 
   console.log(
-    `All checks passed: ${skillDirs.length} skill(s), ${commonFiles.length} synced common reference(s), and ${MANIFEST_PATHS.length} manifest(s).`
+    `All checks passed: ${skillDirs.length} skill(s) (single-source workflow-core) and ${MANIFEST_PATHS.length} manifest(s).`
   );
 }
 
-const args = new Set(process.argv.slice(2));
-if (args.has('--check')) {
-  checkAll();
-} else {
-  syncCommonFiles();
-}
+main();

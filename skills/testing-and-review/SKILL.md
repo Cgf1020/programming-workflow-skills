@@ -5,7 +5,7 @@ description: Act as the independent testing and code review quality gate for cod
 
 # 测试与代码评审（质量闸门）
 
-先遵循 [全局工作流](references/workflow.md) 与 [目录文件布局](references/project-artifact-layout.md)。
+先遵循 `workflow-core` Skill 中的 [全局工作流](../workflow-core/SKILL.md) 与 [目录文件布局](../workflow-core/references/project-artifact-layout.md)。
 
 ## 职责与边界
 
@@ -50,7 +50,7 @@ description: Act as the independent testing and code review quality gate for cod
 - **PASS（闭环结束）**：零 `Blocker`、零 `Major`，且所有必需验收测试通过。
   - 若任务关联 `doc/code_plan/`，更新最终验证状态与证据。
   - 清理 `.pro_workflow/testing_and_review/` 下的本次临时报告（若用户要求永久留档，整理后移入 `doc/`）。
-  - 如变更影响用户可见行为或构建/运行方式，按 [全局工作流](references/workflow.md) 更新根目录 `README.md`。
+  - 如变更影响用户可见行为或构建/运行方式，按 [全局工作流](../workflow-core/SKILL.md) 更新根目录 `README.md`。
 - **FAIL（进入返修闭环）**：存在任意 `Blocker` / `Major` 或验收测试失败。
   - **局部实现/测试缺陷** → 交给 `implementation` 修复 → **回到本 Skill 复验受影响测试与修改 diff**。
   - **代码模块结构/接口契约/状态设计缺陷** → 先交给 `code-design` 修订受影响设计与计划 → `implementation` 实施 → **回到本 Skill 复验**。

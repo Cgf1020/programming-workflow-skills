@@ -2,7 +2,7 @@
 
 个人全栈软件工程编程工作流 Skills 集合，覆盖从项目固定条件初始化、需求分析、领域设计、代码设计与切片、编程实现、独立测试与评审闭环到构建部署与运行验证的完整交付链路。
 
-本仓库采用**一套 `skills/` 自包含资产 + 多平台原生 Manifest** 的目录结构，可同时被 **Gemini CLI、Antigravity、OpenAI Codex、Cursor、Claude Code、GitHub Copilot** 以及 **`npx skills`** 生态加载。
+本仓库采用**一套 `skills/` 单一事实源资产 + 多平台原生 Manifest** 的目录结构，可同时被 **Gemini CLI、Antigravity、OpenAI Codex、Cursor、Claude Code、GitHub Copilot** 以及 **`npx skills`** 生态加载。
 
 ---
 
@@ -10,6 +10,7 @@
 
 | Skill | 路径 | 核心职责 |
 | --- | --- | --- |
+| `workflow-core` | `skills/workflow-core/SKILL.md` | 全局工作流原则、阶段路由、编码质量闭环与目录文件布局（单一事实源） |
 | `project-init` | `skills/project-init/SKILL.md` | 盘点并记录项目稳定约束到根目录 `AGENTS.md` 与 `README.md`（仅显式触发） |
 | `requirements-analysis` | `skills/requirements-analysis/SKILL.md` | 澄清目标、场景、范围、规则与验收条件，输出 `.md` 需求文档及按需 `.html` 原型 |
 | `design-phase` | `skills/design-phase/SKILL.md` | 交互、UI 视觉展示、系统宏观架构、数据库与安全领域设计 |
@@ -17,6 +18,8 @@
 | `implementation` | `skills/implementation/SKILL.md` | 高质量编码、开发者自测、Bug 修复与评审返修 |
 | `testing-and-review` | `skills/testing-and-review/SKILL.md` | 独立测试验证、深度代码评审与 `PASS / FAIL` 质量闸门判定 |
 | `deployment-and-ops` | `skills/deployment-and-ops/SKILL.md` | 构建打包、环境密钥核对、迁移、部署与运行态冒烟验证 |
+
+> 若通过 `npx skills add` 仅按需挑选部分阶段 Skill 安装，请务必同时勾选 `workflow-core`，否则无法读取全局规范与目录布局定义。
 
 完整流程说明也可直接打开根目录的 `使用说明.html` 查看。
 
@@ -95,20 +98,14 @@ copilot plugin install programming-workflow-skills@programming-workflow
 
 ---
 
-## 日常维护与同步规范
+## 日常维护与校验
 
-`common_references/` 是全局工作流规范的**单一事实源**：
-- [common_references/workflow.md](common_references/workflow.md)
-- [common_references/project-artifact-layout.md](common_references/project-artifact-layout.md)
+全局工作流规范与目录约定**全仓库仅维护一份**，无需任何同步脚本：
+- [skills/workflow-core/SKILL.md](skills/workflow-core/SKILL.md)
+- [skills/workflow-core/references/project-artifact-layout.md](skills/workflow-core/references/project-artifact-layout.md)
 
-为了确保单装任意一个 Skill 时也不会出现跨目录断链，每个 `skills/<name>/references/` 下都保留了一份同步副本。**修改公共规范时请遵循以下步骤**：
+修改规则或增删 Skill 后，推送前运行校验脚本检查 `workflow-core` 唯一性、YAML frontmatter、相对链接以及 8 份平台清单格式：
 
-1. 只编辑 `common_references/` 下的源文件，不要直接手改各 Skill 目录里的副本。
-2. 运行同步脚本将变更分发到所有 7 个 Skill（不会覆盖各 Skill 独有的专项参考文档）：
-   ```bash
-   node scripts/sync-common.mjs
-   ```
-3. 提交或发布前运行校验脚本，检查同步一致性、YAML frontmatter、相对链接以及 8 份平台清单格式：
-   ```bash
-   node scripts/sync-common.mjs --check
-   ```
+```bash
+node scripts/validate.mjs
+```

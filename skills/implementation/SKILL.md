@@ -5,7 +5,7 @@ description: Write high-quality, maintainable code for features, bug fixes, refa
 
 # 编程实现
 
-先遵循 [全局工作流](references/workflow.md) 与 [目录文件布局](references/project-artifact-layout.md)。
+先遵循 `workflow-core` Skill 中的 [全局工作流](../workflow-core/SKILL.md) 与 [目录文件布局](../workflow-core/references/project-artifact-layout.md)。
 
 ## 职责与边界
 

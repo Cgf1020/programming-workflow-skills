@@ -5,7 +5,7 @@ description: Turn a feature, cross-module change, or design-level review finding
 
 # 代码设计与任务拆分
 
-先遵循 [全局工作流](references/workflow.md) 与 [目录文件布局](references/project-artifact-layout.md)。
+先遵循 `workflow-core` Skill 中的 [全局工作流](../workflow-core/SKILL.md) 与 [目录文件布局](../workflow-core/references/project-artifact-layout.md)。
 
 ## 职责与边界
 
@@ -16,7 +16,7 @@ description: Turn a feature, cross-module change, or design-level review finding
 
 ## 1. 盘点上下文与代码现状
 
-1. 按 [目录文件布局](references/project-artifact-layout.md) 盘点相关需求（`doc/specs/`、`doc/requirements/`）、领域设计（`doc/design/`）和既有计划（`doc/code_plan/`），**只读取与本任务直接相关的文档**；缺少上游文档不阻塞工作，直接依据用户目标与源码事实设计。
+1. 按 [目录文件布局](../workflow-core/references/project-artifact-layout.md) 盘点相关需求（`doc/specs/`、`doc/requirements/`）、领域设计（`doc/design/`）和既有计划（`doc/code_plan/`），**只读取与本任务直接相关的文档**；缺少上游文档不阻塞工作，直接依据用户目标与源码事实设计。
 2. 探查相关源码、类型/接口、构建配置、依赖和测试惯例，确保设计贴合既有工程风格。
 
 ## 2. 实战设计原则（防写烂代码）

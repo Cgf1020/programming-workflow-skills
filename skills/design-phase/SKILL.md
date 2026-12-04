@@ -5,7 +5,7 @@ description: Produce focused product and system design for interaction, UI visua
 
 # 系统与领域设计
 
-先遵循 [全局工作流](references/workflow.md) 与 [目录文件布局](references/project-artifact-layout.md)。
+先遵循 `workflow-core` Skill 中的 [全局工作流](../workflow-core/SKILL.md) 与 [目录文件布局](../workflow-core/references/project-artifact-layout.md)。
 
 ## 职责与边界
 
@@ -15,7 +15,7 @@ description: Produce focused product and system design for interaction, UI visua
 
 ## 1. 设计前准备
 
-1. **读取需求基线**：按 [目录文件布局](references/project-artifact-layout.md) 定位并阅读相关需求文档（如同时存在需求规格与 SRS，须一并核对并识别冲突）；无文档时依据用户描述记录需求依据与假设。
+1. **读取需求基线**：按 [目录文件布局](../workflow-core/references/project-artifact-layout.md) 定位并阅读相关需求文档（如同时存在需求规格与 SRS，须一并核对并识别冲突）；无文档时依据用户描述记录需求依据与假设。
 2. **结合既有项目现状**：对既有项目，**按需读取相关源码、Schema、接口与构建配置**，明确哪些设计沿用现状、哪些需要演进，避免纸上谈兵；0→1 新项目跳过代码探查。
 3. **判定适用领域**：根据需求与项目形态决定需要展开哪些领域，无关领域直接跳过、不生成空文档。
    - **页面项目红线**：只要有页面展示，**交互操作文档**与 **UI 界面展示文档**必须分别独立交付，不得合并；UI 文档须直观呈现页面画面。

@@ -1,3 +1,8 @@
+---
+name: workflow-core
+description: Shared global rules, phase routing, coding quality closed-loop, verification boundaries, and project artifact layout for the programming-workflow skill suite. Read before or alongside any programming-workflow phase skill.
+---
+
 # 编程工作流（全局公约与路由）
 
 本文件是整套 `programming-workflow` Skills 的单一事实源，规定通用原则、阶段路由、编码闭环、验证分工与文档规则。各 Skill 开头直接遵循本文件，不再重复赘述。
@@ -62,4 +67,4 @@
 
 ## 5. 文档与目录约定
 
-所有持久化文档与临时工作产物的路径、命名和目录布局，统一以 [目录文件布局](project-artifact-layout.md) 为准。
+所有持久化文档与临时工作产物的路径、命名和目录布局，统一以 [目录文件布局](references/project-artifact-layout.md) 为准。
