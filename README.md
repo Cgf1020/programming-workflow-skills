@@ -10,16 +10,16 @@
 
 | Skill | 路径 | 核心职责 |
 | --- | --- | --- |
-| `workflow-core` | `skills/workflow-core/SKILL.md` | 全局工作流原则、阶段路由、编码质量闭环与目录文件布局（单一事实源） |
-| `project-init` | `skills/project-init/SKILL.md` | 盘点并记录项目稳定约束到根目录 `AGENTS.md` 与 `README.md`（仅显式触发） |
-| `requirements-analysis` | `skills/requirements-analysis/SKILL.md` | 澄清目标、场景、范围、规则与验收条件，输出 `.md` 需求文档及按需 `.html` 原型 |
-| `design-phase` | `skills/design-phase/SKILL.md` | 交互、UI 视觉展示、系统宏观架构、数据库与安全领域设计 |
-| `code-design` | `skills/code-design/SKILL.md` | 模块结构、接口契约、内部状态流与可独立验证的垂直切片，维护 `doc/code_plan/` |
-| `implementation` | `skills/implementation/SKILL.md` | 高质量编码、开发者自测、Bug 修复与评审返修 |
-| `testing-and-review` | `skills/testing-and-review/SKILL.md` | 独立测试验证、深度代码评审与 `PASS / FAIL` 质量闸门判定 |
-| `deployment-and-ops` | `skills/deployment-and-ops/SKILL.md` | 构建打包、环境密钥核对、迁移、部署与运行态冒烟验证 |
+| `workflow-core-cgf` | `skills/workflow-core-cgf/SKILL.md` | 全局工作流原则、阶段路由、编码质量闭环与目录文件布局（单一事实源） |
+| `project-init-cgf` | `skills/project-init-cgf/SKILL.md` | 盘点并记录项目稳定约束到根目录 `AGENTS.md` 与 `README.md`（仅显式触发） |
+| `requirements-analysis-cgf` | `skills/requirements-analysis-cgf/SKILL.md` | 澄清目标、场景、范围、规则与验收条件，输出 `.md` 需求文档及按需 `.html` 原型 |
+| `design-phase-cgf` | `skills/design-phase-cgf/SKILL.md` | 交互、UI 视觉展示、系统宏观架构、数据库与安全领域设计 |
+| `code-design-cgf` | `skills/code-design-cgf/SKILL.md` | 模块结构、接口契约、内部状态流与可独立验证的垂直切片，维护 `doc/code_plan/` |
+| `implementation-cgf` | `skills/implementation-cgf/SKILL.md` | 高质量编码、开发者自测、Bug 修复与评审返修 |
+| `testing-and-review-cgf` | `skills/testing-and-review-cgf/SKILL.md` | 独立测试验证、深度代码评审与 `PASS / FAIL` 质量闸门判定 |
+| `deployment-and-ops-cgf` | `skills/deployment-and-ops-cgf/SKILL.md` | 构建打包、环境密钥核对、迁移、部署与运行态冒烟验证 |
 
-> 若通过 `npx skills add` 仅按需挑选部分阶段 Skill 安装，请务必同时勾选 `workflow-core`，否则无法读取全局规范与目录布局定义。
+> 若通过 `npx skills add` 仅按需挑选部分阶段 Skill 安装，请务必同时勾选 `workflow-core-cgf`，否则无法读取全局规范与目录布局定义。
 
 完整流程说明也可直接打开根目录的 `使用说明.html` 查看。
 
@@ -101,10 +101,10 @@ copilot plugin install programming-workflow-skills@programming-workflow
 ## 日常维护与校验
 
 全局工作流规范与目录约定**全仓库仅维护一份**，无需任何同步脚本：
-- [skills/workflow-core/SKILL.md](skills/workflow-core/SKILL.md)
-- [skills/workflow-core/references/project-artifact-layout.md](skills/workflow-core/references/project-artifact-layout.md)
+- [skills/workflow-core-cgf/SKILL.md](skills/workflow-core-cgf/SKILL.md)
+- [skills/workflow-core-cgf/references/project-artifact-layout.md](skills/workflow-core-cgf/references/project-artifact-layout.md)
 
-修改规则或增删 Skill 后，推送前运行校验脚本检查 `workflow-core` 唯一性、YAML frontmatter、相对链接以及 8 份平台清单格式：
+修改规则或增删 Skill 后，推送前运行校验脚本检查 `workflow-core-cgf` 唯一性、YAML frontmatter、相对链接以及 8 份平台清单格式：
 
 ```bash
 node scripts/validate.mjs

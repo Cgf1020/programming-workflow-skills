@@ -6,8 +6,8 @@
   "author": "cgf",
   "repository": "https://github.com/Cgf1020/programming-workflow-skills",
   "suggestedPrompts": [
-    "帮我用 project-init 初始化当前项目的固定条件到 AGENTS.md 和 README.md",
-    "用 requirements-analysis 梳理并澄清这个新功能的需求基线与验收条件",
-    "按 code-design -> implementation -> testing-and-review 完整编码闭环开发并验收这个需求"
+    "帮我用 project-init-cgf 初始化当前项目的固定条件到 AGENTS.md 和 README.md",
+    "用 requirements-analysis-cgf 梳理并澄清这个新功能的需求基线与验收条件",
+    "按 code-design-cgf -> implementation-cgf -> testing-and-review-cgf 完整编码闭环开发并验收这个需求"
   ]
 }

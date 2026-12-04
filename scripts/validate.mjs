@@ -153,16 +153,16 @@ function main() {
   const errors = [];
 
   if (fs.existsSync(path.join(ROOT_DIR, 'common_references'))) {
-    errors.push('common_references/ directory must not exist; shared rules belong in skills/workflow-core/.');
+    errors.push('common_references/ directory must not exist; shared rules belong in skills/workflow-core-cgf/.');
   }
 
-  const coreSkillPath = path.join(SKILLS_DIR, 'workflow-core', 'SKILL.md');
-  const coreLayoutPath = path.join(SKILLS_DIR, 'workflow-core', 'references', 'project-artifact-layout.md');
+  const coreSkillPath = path.join(SKILLS_DIR, 'workflow-core-cgf', 'SKILL.md');
+  const coreLayoutPath = path.join(SKILLS_DIR, 'workflow-core-cgf', 'references', 'project-artifact-layout.md');
   if (!fs.existsSync(coreSkillPath)) {
-    errors.push('Missing single source file: skills/workflow-core/SKILL.md');
+    errors.push('Missing single source file: skills/workflow-core-cgf/SKILL.md');
   }
   if (!fs.existsSync(coreLayoutPath)) {
-    errors.push('Missing single source file: skills/workflow-core/references/project-artifact-layout.md');
+    errors.push('Missing single source file: skills/workflow-core-cgf/references/project-artifact-layout.md');
   }
 
   const skillDirs = getSkillDirs();
@@ -171,6 +171,9 @@ function main() {
   }
 
   for (const skill of skillDirs) {
+    if (!skill.endsWith('-cgf')) {
+      errors.push(`skills/${skill}: skill folder name must end with "-cgf".`);
+    }
     const skillPath = path.join(SKILLS_DIR, skill);
     const skillMdPath = path.join(skillPath, 'SKILL.md');
     const content = fs.readFileSync(skillMdPath, 'utf8');
@@ -189,7 +192,7 @@ function main() {
       }
     }
 
-    if (skill !== 'workflow-core') {
+    if (skill !== 'workflow-core-cgf') {
       for (const filePath of collectFilesRecursive(skillPath)) {
         const base = path.basename(filePath);
         if (base === 'workflow.md' || base === 'project-artifact-layout.md') {
@@ -217,7 +220,7 @@ function main() {
   }
 
   console.log(
-    `All checks passed: ${skillDirs.length} skill(s) (single-source workflow-core) and ${MANIFEST_PATHS.length} manifest(s).`
+    `All checks passed: ${skillDirs.length} skill(s) (single-source workflow-core-cgf) and ${MANIFEST_PATHS.length} manifest(s).`
   );
 }
 

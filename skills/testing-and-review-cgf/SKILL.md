@@ -1,18 +1,18 @@
 ---
-name: testing-and-review
+name: testing-and-review-cgf
 description: Act as the independent testing and code review quality gate for code changes. Verify acceptance criteria, regressions, and code defects, and drive the closed-loop fix-and-reverify cycle until clean.
 ---
 
 # 测试与代码评审（质量闸门）
 
-先遵循 `workflow-core` Skill 中的 [全局工作流](../workflow-core/SKILL.md) 与 [目录文件布局](../workflow-core/references/project-artifact-layout.md)。
+先遵循 `workflow-core-cgf` Skill 中的 [全局工作流](../workflow-core-cgf/SKILL.md) 与 [目录文件布局](../workflow-core-cgf/references/project-artifact-layout.md)。
 
 ## 职责与边界
 
 本 Skill 是**编码质量闭环的独立质量闸门**：站在验收与评审视角验证代码变更是否达标，**默认不直接修改产品代码**。
 
-- **与 `implementation` 的测试分工**：单独编码时由 `implementation` 负责开发期针对性自测；**在用户指定的完整闭环中，`implementation` 可跳过自测，由本 Skill 统一兜底执行构建、lint/typecheck、完整/回归测试与基于 Diff 的深度代码评审**。若上游已提供且代码/环境未变，直接复用已有真实命令输出，不机械重跑。
-- **与 `deployment-and-ops` 的分工**：本 Skill 验证代码与构建产物正确性，不负责部署后线上冒烟与健康检查。
+- **与 `implementation-cgf` 的测试分工**：单独编码时由 `implementation-cgf` 负责开发期针对性自测；**在用户指定的完整闭环中，`implementation-cgf` 可跳过自测，由本 Skill 统一兜底执行构建、lint/typecheck、完整/回归测试与基于 Diff 的深度代码评审**。若上游已提供且代码/环境未变，直接复用已有真实命令输出，不机械重跑。
+- **与 `deployment-and-ops-cgf` 的分工**：本 Skill 验证代码与构建产物正确性，不负责部署后线上冒烟与健康检查。
 
 ## 1. 明确范围与加载上下文
 
@@ -50,11 +50,11 @@ description: Act as the independent testing and code review quality gate for cod
 - **PASS（闭环结束）**：零 `Blocker`、零 `Major`，且所有必需验收测试通过。
   - 若任务关联 `doc/code_plan/`，更新最终验证状态与证据。
   - 清理 `.pro_workflow/testing_and_review/` 下的本次临时报告（若用户要求永久留档，整理后移入 `doc/`）。
-  - 如变更影响用户可见行为或构建/运行方式，按 [全局工作流](../workflow-core/SKILL.md) 更新根目录 `README.md`。
+  - 如变更影响用户可见行为或构建/运行方式，按 [全局工作流](../workflow-core-cgf/SKILL.md) 更新根目录 `README.md`。
 - **FAIL（进入返修闭环）**：存在任意 `Blocker` / `Major` 或验收测试失败。
-  - **局部实现/测试缺陷** → 交给 `implementation` 修复 → **回到本 Skill 复验受影响测试与修改 diff**。
-  - **代码模块结构/接口契约/状态设计缺陷** → 先交给 `code-design` 修订受影响设计与计划 → `implementation` 实施 → **回到本 Skill 复验**。
-  - **需求或上游领域设计（交互/系统宏观架构/数据库/安全）有误** → 回退到 `requirements-analysis` 或 `design-phase` 修正。
+  - **局部实现/测试缺陷** → 交给 `implementation-cgf` 修复 → **回到本 Skill 复验受影响测试与修改 diff**。
+  - **代码模块结构/接口契约/状态设计缺陷** → 先交给 `code-design-cgf` 修订受影响设计与计划 → `implementation-cgf` 实施 → **回到本 Skill 复验**。
+  - **需求或上游领域设计（交互/系统宏观架构/数据库/安全）有误** → 回退到 `requirements-analysis-cgf` 或 `design-phase-cgf` 修正。
   - 循环执行直至达到 **PASS**。
 
 ### 报告输出

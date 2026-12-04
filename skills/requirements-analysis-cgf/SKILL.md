@@ -1,11 +1,11 @@
 ---
-name: requirements-analysis
+name: requirements-analysis-cgf
 description: Clarify software requirements through codebase-aware inquiry, optional lightweight research or HTML prototype, and fit-for-purpose Markdown requirement specs. Use when requirements are unclear, changing, or when the user asks for requirement documents.
 ---
 
 # 需求分析
 
-先遵循 `workflow-core` Skill 中的 [全局工作流](../workflow-core/SKILL.md) 与 [目录文件布局](../workflow-core/references/project-artifact-layout.md)。
+先遵循 `workflow-core-cgf` Skill 中的 [全局工作流](../workflow-core-cgf/SKILL.md) 与 [目录文件布局](../workflow-core-cgf/references/project-artifact-layout.md)。
 
 ## 职责与边界
 
@@ -33,7 +33,7 @@ description: Clarify software requirements through codebase-aware inquiry, optio
 
 关键需求对齐或用户已给出完整描述后，**直接按项目约定和规模成文，不再反问“要写哪种文档/放哪”**。成文前用简明摘要回顾目标、范围、关键流程和验收条件（已逐项对齐时不再设额外关卡）。
 
-按任务目的选择交付物（均默认使用独立 `.md` 文件，按 [目录文件布局](../workflow-core/references/project-artifact-layout.md) 存放在 `doc/specs/` 或 `doc/requirements/`）：
+按任务目的选择交付物（均默认使用独立 `.md` 文件，按 [目录文件布局](../workflow-core-cgf/references/project-artifact-layout.md) 存放在 `doc/specs/` 或 `doc/requirements/`）：
 - **轻量特性规格**：小型/单一特性，记录目标、范围、关键流程、限制和验收。
 - **MRD / PRD**：需要说明用户、场景、业务规则、交互预期、范围与验收的产品基线（仅在市场因素影响决策时包含 MRD 内容）。
 - **SRS**：需要严格、可验证的研发/测试验收基线时使用。

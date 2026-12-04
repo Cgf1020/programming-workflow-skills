@@ -1,11 +1,11 @@
 ---
-name: deployment-and-ops
+name: deployment-and-ops-cgf
 description: Prepare and verify builds, packages, environment/secret config, database migrations, deployments, smoke tests, and operational readiness.
 ---
 
 # 构建、部署与运行验证
 
-先遵循 `workflow-core` Skill 中的 [全局工作流](../workflow-core/SKILL.md) 与 [目录文件布局](../workflow-core/references/project-artifact-layout.md)。
+先遵循 `workflow-core-cgf` Skill 中的 [全局工作流](../workflow-core-cgf/SKILL.md) 与 [目录文件布局](../workflow-core-cgf/references/project-artifact-layout.md)。
 
 ## 职责与边界
 
@@ -31,4 +31,4 @@ description: Prepare and verify builds, packages, environment/secret config, dat
 ## 3. 运维记录与收尾
 
 - **记录留档**：轻量只读检查直接在对话中汇报；实际执行部署/迁移或用户要求留档时，保存到 `doc/deployment_and_ops/<feature>.md`（版本项目加 `<version>/`），仅写适用项（环境与版本、制品/commit、脱敏配置核对、迁移与恢复准备、实际命令与结果、冒烟/健康/日志证据、未完成项与风险）。
-- **状态与 README 同步**：若关联 `doc/code_plan/`，更新对应任务的构建/迁移/部署/冒烟状态与证据；若本次发布改变了构建、运行或部署方式，按 [全局工作流](../workflow-core/SKILL.md) 同步更新根目录 `README.md`。
+- **状态与 README 同步**：若关联 `doc/code_plan/`，更新对应任务的构建/迁移/部署/冒烟状态与证据；若本次发布改变了构建、运行或部署方式，按 [全局工作流](../workflow-core-cgf/SKILL.md) 同步更新根目录 `README.md`。

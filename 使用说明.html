@@ -26,14 +26,14 @@
       <span class="step">4. 构建部署与运行验证</span>
     </div>
     <div class="loop-box">
-      <strong>核心编码质量闭环（<code>code-design</code> ⇄ <code>implementation</code> ⇄ <code>testing-and-review</code>）：</strong>
+      <strong>核心编码质量闭环（<code>code-design-cgf</code> ⇄ <code>implementation-cgf</code> ⇄ <code>testing-and-review-cgf</code>）：</strong>
       <div class="flow">
         <span class="loop-step">拆分任务与契约</span><span class="arrow">→</span>
         <span class="loop-step">高质量编码（完整闭环可跳过自测）</span><span class="arrow">→</span>
         <span class="loop-step">独立测试与代码评审</span><span class="arrow">→</span>
         <span class="loop-step">无阻断缺陷 (PASS) → 结束</span>
       </div>
-      <p class="muted" style="margin:6px 0 0">若评审或测试发现问题（FAIL）：<strong>局部实现缺陷</strong>回到 <code>implementation</code> 修复再复验；<strong>代码模块结构/接口契约/状态设计缺陷</strong>先回 <code>code-design</code> 修订设计再由 <code>implementation</code> 实施复验，直至零 Blocker/Major 通过。</p>
+      <p class="muted" style="margin:6px 0 0">若评审或测试发现问题（FAIL）：<strong>局部实现缺陷</strong>回到 <code>implementation-cgf</code> 修复再复验；<strong>代码模块结构/接口契约/状态设计缺陷</strong>先回 <code>code-design-cgf</code> 修订设计再由 <code>implementation-cgf</code> 实施复验，直至零 Blocker/Major 通过。</p>
     </div>
   </section>
 
@@ -42,13 +42,13 @@
     <table>
       <thead><tr><th>Skill</th><th>什么时候用</th><th>核心职责与产物</th></tr></thead>
       <tbody>
-        <tr><td><code>project-init</code></td><td>初始化或重整项目固定条件</td><td>盘点语言/工具链/运行目标/硬约束，写入根目录 <code>AGENTS.md</code> 与 <code>README.md</code></td></tr>
-        <tr><td><code>requirements-analysis</code></td><td>需求模糊、变更或需需求基线</td><td>澄清场景、规则与可验证验收条件；产出独立 <code>.md</code> 需求/SRS 及按需独立 <code>.html</code> 交互原型</td></tr>
-        <tr><td><code>design-phase</code></td><td>需要交互、UI、系统宏观架构、数据库或安全设计</td><td>结合既有源码做需求驱动的领域设计（技术栈、子系统边界、交互/UI 独立文档、数据库独立文档）</td></tr>
-        <tr><td><code>code-design</code></td><td>跨模块、复杂状态、高风险变更或代码结构级返修</td><td>在既定系统架构下定义代码模块结构、接口契约、内部状态流、测试接缝与垂直切片，维护 <code>doc/code_plan/</code></td></tr>
-        <tr><td><code>implementation</code></td><td>写代码、修 Bug、重构、执行评审返修</td><td>遵循编码质量红线实现代码，完成 <code>lint / typecheck / build / 针对性测试</code> 开发者自测</td></tr>
-        <tr><td><code>testing-and-review</code></td><td>独立测试验收、深度代码评审、质量闸门判定</td><td>执行完整/回归测试与 Diff 缺陷评审（Blocker/Major/Minor），驱动返修闭环直至 PASS；默认不改代码</td></tr>
-        <tr><td><code>deployment-and-ops</code></td><td>构建打包、环境密钥核对、迁移、部署与冒烟</td><td>验证预期 commit 制品、授权执行发布与迁移、检查目标环境冒烟/健康与日志</td></tr>
+        <tr><td><code>project-init-cgf</code></td><td>初始化或重整项目固定条件</td><td>盘点语言/工具链/运行目标/硬约束，写入根目录 <code>AGENTS.md</code> 与 <code>README.md</code></td></tr>
+        <tr><td><code>requirements-analysis-cgf</code></td><td>需求模糊、变更或需需求基线</td><td>澄清场景、规则与可验证验收条件；产出独立 <code>.md</code> 需求/SRS 及按需独立 <code>.html</code> 交互原型</td></tr>
+        <tr><td><code>design-phase-cgf</code></td><td>需要交互、UI、系统宏观架构、数据库或安全设计</td><td>结合既有源码做需求驱动的领域设计（技术栈、子系统边界、交互/UI 独立文档、数据库独立文档）</td></tr>
+        <tr><td><code>code-design-cgf</code></td><td>跨模块、复杂状态、高风险变更或代码结构级返修</td><td>在既定系统架构下定义代码模块结构、接口契约、内部状态流、测试接缝与垂直切片，维护 <code>doc/code_plan/</code></td></tr>
+        <tr><td><code>implementation-cgf</code></td><td>写代码、修 Bug、重构、执行评审返修</td><td>遵循编码质量红线实现代码，完成 <code>lint / typecheck / build / 针对性测试</code> 开发者自测</td></tr>
+        <tr><td><code>testing-and-review-cgf</code></td><td>独立测试验收、深度代码评审、质量闸门判定</td><td>执行完整/回归测试与 Diff 缺陷评审（Blocker/Major/Minor），驱动返修闭环直至 PASS；默认不改代码</td></tr>
+        <tr><td><code>deployment-and-ops-cgf</code></td><td>构建打包、环境密钥核对、迁移、部署与冒烟</td><td>验证预期 commit 制品、授权执行发布与迁移、检查目标环境冒烟/健康与日志</td></tr>
       </tbody>
     </table>
   </section>
@@ -56,10 +56,10 @@
   <section>
     <h2>三层验证职责划分</h2>
     <div class="grid">
-      <div class="card"><span class="tag">开发期自测 · implementation</span><h3>单独编码必测，完整闭环可跳过</h3><p>单独调用 <code>implementation</code> 时负责编译、<code>lint</code>、<code>typecheck</code> 与针对性单测；用户指定走完整闭环（从设计到最终产品）时可跳过自测，交由 <code>testing-and-review</code> 统一测试，避免重复。</p></div>
-      <div class="card"><span class="tag">独立闸门 · testing-and-review</span><h3>统一测试验收与缺陷把关</h3><p>负责兜底构建/静态检查、完整/回归测试、需求与设计符合性及 Diff 深度代码评审，给出 <code>PASS / FAIL</code> 闭环判定；上游已有有效结果时不机械重跑。</p></div>
-      <div class="card"><span class="tag">运行态验证 · deployment-and-ops</span><h3>目标环境真实可用</h3><p>确认制品对应预期提交、配置与迁移就绪、线上冒烟/健康端点与日志无异常。</p></div>
-      <div class="card"><span class="tag">小改动快车道</span><h3>不过度流程化</h3><p>单一局部改动（如小 Bug 修复、配置调整）可跳过 <code>code-design</code> 且不强制建 <code>doc/code_plan/</code>，由 <code>implementation</code> 自测后直接交付。</p></div>
+      <div class="card"><span class="tag">开发期自测 · implementation-cgf</span><h3>单独编码必测，完整闭环可跳过</h3><p>单独调用 <code>implementation-cgf</code> 时负责编译、<code>lint</code>、<code>typecheck</code> 与针对性单测；用户指定走完整闭环（从设计到最终产品）时可跳过自测，交由 <code>testing-and-review-cgf</code> 统一测试，避免重复。</p></div>
+      <div class="card"><span class="tag">独立闸门 · testing-and-review-cgf</span><h3>统一测试验收与缺陷把关</h3><p>负责兜底构建/静态检查、完整/回归测试、需求与设计符合性及 Diff 深度代码评审，给出 <code>PASS / FAIL</code> 闭环判定；上游已有有效结果时不机械重跑。</p></div>
+      <div class="card"><span class="tag">运行态验证 · deployment-and-ops-cgf</span><h3>目标环境真实可用</h3><p>确认制品对应预期提交、配置与迁移就绪、线上冒烟/健康端点与日志无异常。</p></div>
+      <div class="card"><span class="tag">小改动快车道</span><h3>不过度流程化</h3><p>单一局部改动（如小 Bug 修复、配置调整）可跳过 <code>code-design-cgf</code> 且不强制建 <code>doc/code_plan/</code>，由 <code>implementation-cgf</code> 自测后直接交付。</p></div>
     </div>
   </section>
 
@@ -73,9 +73,9 @@
       <li>临时测试与审查报告：<code>.pro_workflow/testing_and_review/</code>（闭环 PASS 后清理）</li>
       <li>构建、部署与运行记录：<code>doc/deployment_and_ops/</code>（按需留档，严禁含密钥）</li>
     </ul>
-    <p class="muted">项目已有目录规范或用户指定路径时优先遵循。完整规则见 <code>skills/workflow-core/SKILL.md</code> 与 <code>skills/workflow-core/references/project-artifact-layout.md</code>。</p>
+    <p class="muted">项目已有目录规范或用户指定路径时优先遵循。完整规则见 <code>skills/workflow-core-cgf/SKILL.md</code> 与 <code>skills/workflow-core-cgf/references/project-artifact-layout.md</code>。</p>
   </section>
-  <footer>Programming Workflow Skills · 核心原则与全局路由统一维护于 skills/workflow-core/SKILL.md</footer>
+  <footer>Programming Workflow Skills · 核心原则与全局路由统一维护于 skills/workflow-core-cgf/SKILL.md</footer>
 </main>
 </body>
 </html>

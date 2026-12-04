@@ -1,12 +1,12 @@
 ---
-name: project-init
+name: project-init-cgf
 description: Initialize and record stable project constraints into root AGENTS.md and README.md. Use only when the user explicitly asks to initialize or refresh project constraints.
 disable-model-invocation: true
 ---
 
 # 项目固定条件初始化
 
-先遵循 `workflow-core` Skill 中的 [全局工作流](../workflow-core/SKILL.md) 与 [目录文件布局](../workflow-core/references/project-artifact-layout.md)。
+先遵循 `workflow-core-cgf` Skill 中的 [全局工作流](../workflow-core-cgf/SKILL.md) 与 [目录文件布局](../workflow-core-cgf/references/project-artifact-layout.md)。
 
 ## 职责与边界
 
