@@ -1,11 +1,11 @@
 ---
 name: deployment-and-ops-cgf
-description: Prepare and verify builds, packages, environment/secret config, database migrations, deployments, smoke tests, and operational readiness.
+description: Prepare and verify builds, packages, environment/secret config, database migrations, deployments, smoke tests, and operational readiness. Use when building release artifacts, checking env/secrets, running migrations, deploying, or verifying live services (构建打包、发布部署、数据库迁移、环境配置、冒烟验证).
 ---
 
 # 构建、部署与运行验证
 
-先遵循 `workflow-core-cgf` Skill 中的 [全局工作流](../workflow-core-cgf/SKILL.md) 与 [目录文件布局](../workflow-core-cgf/references/project-artifact-layout.md)。
+先加载并遵循 `workflow-core-cgf` Skill（优先激活该 Skill；若客户端不支持嵌套激活，再直接读取 [全局工作流](../workflow-core-cgf/SKILL.md) 与 [目录文件布局](../workflow-core-cgf/references/project-artifact-layout.md)）。
 
 ## 职责与边界
 

@@ -97,7 +97,12 @@ function collectFilesRecursive(dir) {
   return files;
 }
 
+const MAX_DESCRIPTION_LENGTH = 1024;
+const SKILL_NAME_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
 function validateManifests(errors) {
+  const versionRecords = [];
+
   for (const relPath of MANIFEST_PATHS) {
     const fullPath = path.join(ROOT_DIR, relPath);
     if (!fs.existsSync(fullPath)) {
@@ -118,6 +123,10 @@ function validateManifests(errors) {
     }
     if (typeof parsed.name !== 'string' || parsed.name.trim() === '') {
       errors.push(`Manifest ${relPath} is missing a valid "name" field.`);
+    }
+
+    if (typeof parsed.version === 'string' && parsed.version.trim() !== '') {
+      versionRecords.push({ source: relPath, version: parsed.version.trim() });
     }
 
     if (relPath === '.agents/plugins/marketplace.json') {
@@ -144,6 +153,28 @@ function validateManifests(errors) {
             }
           }
         }
+      }
+    }
+
+    if (relPath === '.claude-plugin/marketplace.json' && Array.isArray(parsed.plugins)) {
+      for (const item of parsed.plugins) {
+        if (typeof item.version === 'string' && item.version.trim() !== '') {
+          versionRecords.push({
+            source: `${relPath}#plugins[${item.name}]`,
+            version: item.version.trim(),
+          });
+        }
+      }
+    }
+  }
+
+  if (versionRecords.length > 1) {
+    const expectedVersion = versionRecords[0].version;
+    for (const record of versionRecords.slice(1)) {
+      if (record.version !== expectedVersion) {
+        errors.push(
+          `Manifest version mismatch: ${record.source} has "${record.version}", expected "${expectedVersion}" (from ${versionRecords[0].source}).`
+        );
       }
     }
   }
@@ -187,13 +218,38 @@ function main() {
           `skills/${skill}/SKILL.md: frontmatter name "${frontmatter.name}" does not match folder name "${skill}".`
         );
       }
+      if (!SKILL_NAME_PATTERN.test(frontmatter.name || '')) {
+        errors.push(
+          `skills/${skill}/SKILL.md: frontmatter name "${frontmatter.name}" must match lowercase kebab-case.`
+        );
+      }
       if (!frontmatter.description || frontmatter.description.trim() === '') {
         errors.push(`skills/${skill}/SKILL.md: frontmatter description must be non-empty.`);
+      } else if (frontmatter.description.length > MAX_DESCRIPTION_LENGTH) {
+        errors.push(
+          `skills/${skill}/SKILL.md: frontmatter description length (${frontmatter.description.length}) exceeds ${MAX_DESCRIPTION_LENGTH} characters.`
+        );
       }
     }
 
+    if (skill === 'project-init-cgf') {
+      const openaiYamlPath = path.join(skillPath, 'agents', 'openai.yaml');
+      if (!fs.existsSync(openaiYamlPath)) {
+        errors.push('Missing Codex metadata file: skills/project-init-cgf/agents/openai.yaml');
+      } else {
+        const openaiYaml = fs.readFileSync(openaiYamlPath, 'utf8');
+        if (!/allow_implicit_invocation:\s*false\b/.test(openaiYaml)) {
+          errors.push(
+            'skills/project-init-cgf/agents/openai.yaml must set "allow_implicit_invocation: false".'
+          );
+        }
+      }
+    }
+
+    const allFiles = collectFilesRecursive(skillPath);
+
     if (skill !== 'workflow-core-cgf') {
-      for (const filePath of collectFilesRecursive(skillPath)) {
+      for (const filePath of allFiles) {
         const base = path.basename(filePath);
         if (base === 'workflow.md' || base === 'project-artifact-layout.md') {
           errors.push(`Duplicate shared file found: ${path.relative(ROOT_DIR, filePath)}`);
@@ -201,10 +257,16 @@ function main() {
       }
     }
 
-    for (const relLink of extractRelativeLinks(content)) {
-      const resolved = path.resolve(skillPath, relLink);
-      if (!fs.existsSync(resolved)) {
-        errors.push(`skills/${skill}/SKILL.md: broken relative link "${relLink}".`);
+    for (const filePath of allFiles.filter((f) => f.endsWith('.md'))) {
+      const mdContent = fs.readFileSync(filePath, 'utf8');
+      const mdDir = path.dirname(filePath);
+      for (const relLink of extractRelativeLinks(mdContent)) {
+        const resolved = path.resolve(mdDir, relLink);
+        if (!fs.existsSync(resolved)) {
+          errors.push(
+            `${path.relative(ROOT_DIR, filePath)}: broken relative link "${relLink}".`
+          );
+        }
       }
     }
   }

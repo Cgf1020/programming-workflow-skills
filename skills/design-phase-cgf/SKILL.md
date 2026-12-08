@@ -1,11 +1,11 @@
 ---
 name: design-phase-cgf
-description: Produce focused product and system design for interaction, UI visual presentation, architecture, database, and security. Use when requirements need domain-level design decisions before code design or implementation.
+description: Produce focused product and system design for interaction, UI visual presentation, system architecture, database, and security. Use when requirements need domain-level design decisions before code design or implementation (系统设计、架构设计、交互设计、UI设计、数据库设计、安全设计).
 ---
 
 # 系统与领域设计
 
-先遵循 `workflow-core-cgf` Skill 中的 [全局工作流](../workflow-core-cgf/SKILL.md) 与 [目录文件布局](../workflow-core-cgf/references/project-artifact-layout.md)。
+先加载并遵循 `workflow-core-cgf` Skill（优先激活该 Skill；若客户端不支持嵌套激活，再直接读取 [全局工作流](../workflow-core-cgf/SKILL.md) 与 [目录文件布局](../workflow-core-cgf/references/project-artifact-layout.md)）。
 
 ## 职责与边界
 

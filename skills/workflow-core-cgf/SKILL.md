@@ -1,6 +1,6 @@
 ---
 name: workflow-core-cgf
-description: Shared global rules, phase routing, coding quality closed-loop, verification boundaries, and project artifact layout for the programming-workflow skill suite. Read before or alongside any programming-workflow phase skill.
+description: Shared global rules, phase routing, coding quality closed-loop, verification boundaries, and project artifact layout for the programming-workflow skill suite. Use before or alongside any -cgf workflow phase skill, or when deciding which workflow phase to run (工作流总纲、阶段路由、编码质量闭环、文档目录规范).
 ---
 
 # 编程工作流（全局公约与路由）
@@ -9,7 +9,7 @@ description: Shared global rules, phase routing, coding quality closed-loop, ver
 
 ## 1. 通用原则（所有 Skill 共同遵守）
 
-1. **先读项目约束**：任何任务开始前，先读取目标项目根目录的 `AGENTS.md`（不存在则记录）。若建议会改变或违反已确认约束，必须先说明差异、影响和推荐方案，取得用户同意后更新 `AGENTS.md` 再继续。
+1. **先读项目约束**：任何任务开始前，先读取目标项目根目录的 `AGENTS.md`（不存在则记录；若项目同时存在 `GEMINI.md`，以 `AGENTS.md` 为约束单一事实源）。若建议会改变或违反已确认约束，必须先说明差异、影响和推荐方案，取得用户同意后更新 `AGENTS.md` 再继续。
 2. **以事实为依据**：能从代码、配置、构建文件或文档查明的现状，先查证再开口，不重复问用户。明确区分**已核实事实、用户需求、假设、建议和待确认项**；严禁编造文件、API、命令或测试结果。
 3. **关键分叉才停下来问**：仅在缺失信息会改变产品方向、架构选型、数据兼容性或产生不可逆后果时暂停提问。需要用户从有限选项中拍板时，优先使用环境提供的交互式选择题工具（如 `ask_question`），给出 2~4 个互斥选项并将推荐项置顶附简短理由（无此类工具时退化为编号文本列表；开放描述或简单是非确认不硬凑选择题）。低影响细节可标记假设后继续推进。
 4. **按规模裁剪**：所有阶段和产物均按任务复杂度按需启用，不为了走流程而生成空文档或无用抽象。
@@ -65,6 +65,14 @@ description: Shared global rules, phase routing, coding quality closed-loop, ver
 
 - **结果复用**：代码、配置和环境未变时，下游直接复用已有的真实命令输出，不机械重跑；一旦变更，必须重跑受影响检查。测试通过不能替代部署后运行验证。
 
-## 5. 文档与目录约定
+## 5. 跨 Agent 协作与交接约定
+
+本套 Skills 面向 Cursor、Gemini CLI、OpenAI Codex、Antigravity、Claude Code 等多客户端通用，不同客户端按以下规则保持一致行为：
+
+- **核心规则加载**：各阶段 Skill 默认依赖本 Skill（`workflow-core-cgf`）。优先通过客户端原生能力激活本 Skill；若客户端不支持技能内嵌套激活，则直接读取相对路径 `../workflow-core-cgf/SKILL.md` 与 `../workflow-core-cgf/references/project-artifact-layout.md`；若受目录访问沙箱限制无法读取同级技能目录，向用户说明并请其先显式加载 `workflow-core-cgf`。
+- **阶段交接语义**：文档中“交给 / 回到 `<skill>-cgf`”指在同一会话中按序加载下一个 Skill 的 `SKILL.md` 并继续推进（或在支持子代理的客户端中委派给独立子代理执行），不要求额外启动外部进程。
+- **技能名后缀匹配**：部分插件机制会为技能名添加命名空间前缀（如 `programming-workflow-skills:implementation-cgf`），跨技能引用时统一按 `-cgf` 技能名后缀识别。
+
+## 6. 文档与目录约定
 
 所有持久化文档与临时工作产物的路径、命名和目录布局，统一以 [目录文件布局](references/project-artifact-layout.md) 为准。

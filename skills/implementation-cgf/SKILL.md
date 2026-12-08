@@ -1,11 +1,11 @@
 ---
 name: implementation-cgf
-description: Write high-quality, maintainable code for features, bug fixes, refactors, and review fixes. Runs targeted self-verification for standalone coding tasks, or skips directly to testing-and-review-cgf in a user-specified end-to-end closed loop.
+description: Write high-quality, maintainable code for features, bug fixes, refactors, and review fixes. Use when implementing code, fixing bugs, refactoring, or addressing review feedback; runs targeted self-verification standalone or hands off to testing-and-review-cgf in a full closed loop (编写代码、功能实现、修Bug、重构、评审返修).
 ---
 
 # 编程实现
 
-先遵循 `workflow-core-cgf` Skill 中的 [全局工作流](../workflow-core-cgf/SKILL.md) 与 [目录文件布局](../workflow-core-cgf/references/project-artifact-layout.md)。
+先加载并遵循 `workflow-core-cgf` Skill（优先激活该 Skill；若客户端不支持嵌套激活，再直接读取 [全局工作流](../workflow-core-cgf/SKILL.md) 与 [目录文件布局](../workflow-core-cgf/references/project-artifact-layout.md)）。
 
 ## 职责与边界
 

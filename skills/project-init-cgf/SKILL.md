@@ -1,12 +1,12 @@
 ---
 name: project-init-cgf
-description: Initialize and record stable project constraints into root AGENTS.md and README.md. Use only when the user explicitly asks to initialize or refresh project constraints.
+description: Initialize and record stable project constraints into root AGENTS.md and README.md. ONLY use when the user explicitly asks to initialize, audit, or refresh project constraints (项目初始化、固定条件初始化、更新 AGENTS.md 约束). Never auto-trigger on normal coding tasks.
 disable-model-invocation: true
 ---
 
 # 项目固定条件初始化
 
-先遵循 `workflow-core-cgf` Skill 中的 [全局工作流](../workflow-core-cgf/SKILL.md) 与 [目录文件布局](../workflow-core-cgf/references/project-artifact-layout.md)。
+先加载并遵循 `workflow-core-cgf` Skill（优先激活该 Skill；若客户端不支持嵌套激活，再直接读取 [全局工作流](../workflow-core-cgf/SKILL.md) 与 [目录文件布局](../workflow-core-cgf/references/project-artifact-layout.md)）。
 
 ## 职责与边界
 
@@ -36,6 +36,7 @@ disable-model-invocation: true
 保留原文档中无关内容，采用增量编辑，避免同一信息在两份文件重复维护：
 - **根目录 `AGENTS.md`**（面向人和 AI 的工程约束）：新增或更新简洁的“项目固定条件”章节，记录语言标准、工具链、运行目标、依赖方式与其他硬约束。
 - **根目录 `README.md`**（面向人的使用入口）：新增或更新环境准备、依赖安装、已验证的构建/运行命令（用户口头提供但未实际跑通的标为`待验证`），以及初始化状态和关键文档链接。
+- **可选 Gemini CLI 兼容（`GEMINI.md`）**：若项目需配合 Gemini CLI 使用且尚未在 Gemini 设置中将 `AGENTS.md` 加入 `context.fileName`，可按需在根目录创建仅含 `@AGENTS.md` 的极简 `GEMINI.md`（若已存在 `GEMINI.md`，保留原无关内容并引入 `@AGENTS.md`），避免在两份文件中重复维护约束。
 
 ## 4. 完成标记
 

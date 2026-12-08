@@ -1,11 +1,11 @@
 ---
 name: code-design-cgf
-description: Turn a feature, cross-module change, or design-level review finding into clean code-level contracts and executable vertical slices before implementation.
+description: Turn a feature, cross-module change, or design-level review finding into clean code-level contracts and executable vertical slices before implementation. Use when planning a multi-file/cross-module feature, complex state flow, refactor, or fixing design-level review issues (代码设计、模块拆分、接口契约、任务切片、开发计划).
 ---
 
 # 代码设计与任务拆分
 
-先遵循 `workflow-core-cgf` Skill 中的 [全局工作流](../workflow-core-cgf/SKILL.md) 与 [目录文件布局](../workflow-core-cgf/references/project-artifact-layout.md)。
+先加载并遵循 `workflow-core-cgf` Skill（优先激活该 Skill；若客户端不支持嵌套激活，再直接读取 [全局工作流](../workflow-core-cgf/SKILL.md) 与 [目录文件布局](../workflow-core-cgf/references/project-artifact-layout.md)）。
 
 ## 职责与边界
 

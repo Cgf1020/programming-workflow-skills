@@ -55,6 +55,16 @@ gemini extensions install https://github.com/Cgf1020/programming-workflow-skills
 gemini extensions install D:/work_dir/myself/code/programming-workflow-skills-main
 ```
 
+> **让 Gemini CLI 自动读取 `AGENTS.md`**：Gemini CLI 默认读取 `GEMINI.md`。建议在 `~/.gemini/settings.json`（或项目 `.gemini/settings.json`）中配置：
+> ```json
+> {
+>   "context": {
+>     "fileName": ["AGENTS.md", "GEMINI.md"]
+>   }
+> }
+> ```
+> 若不便改全局配置，也可在运行 `project-init-cgf` 时在项目根目录生成仅含 `@AGENTS.md` 的极简 `GEMINI.md`。
+
 #### 2. Antigravity
 仓库根目录已提供 `plugin.json`。将本仓库克隆或软链接到 Antigravity 全局插件目录即可整包启用：
 
@@ -69,19 +79,36 @@ ln -s /path/to/programming-workflow-skills ~/.gemini/config/plugins/programming-
 ```
 
 #### 3. OpenAI Codex
-仓库已提供 `.codex-plugin/plugin.json` 与 `.agents/plugins/marketplace.json`：
+推荐通过 `npx skills` 安装到项目或全局 `.agents/skills/`（Codex 原生自动发现，最稳妥）：
 
 ```bash
-codex plugin marketplace add Cgf1020/programming-workflow-skills
-codex plugin add programming-workflow-skills@programming-workflow
+# 安装到当前项目 .agents/skills/
+npx skills add Cgf1020/programming-workflow-skills -a codex
+
+# 全局安装到 ~/.agents/skills/
+npx skills add Cgf1020/programming-workflow-skills -a codex -g
+
+# 本地仓库直接安装
+npx skills add ./ -a codex -g
 ```
 
-> 本地调试时，也可直接通过 `npx skills add ./ -a codex` 将 `skills/` 安装到项目或全局 `.agents/skills/`。
+> 仓库同时提供了 `.codex-plugin/plugin.json` 与 `.agents/plugins/marketplace.json` 插件清单（且 `project-init-cgf` 已附带 `agents/openai.yaml` 禁止隐式触发）。若使用 Codex 原生插件市场安装，请以当前版本 Codex CLI 的实际插件子命令为准。
 
 #### 4. Cursor
-仓库已提供 `.cursor-plugin/plugin.json` 与 `.cursor-plugin/marketplace.json`：
+推荐使用 `npx skills` 安装到 `.cursor/skills/`，或作为 Cursor 原生插件加载：
 
-- 在 Cursor 中将该仓库作为自定义插件源添加，或通过 `npx skills add Cgf1020/programming-workflow-skills -a cursor` 安装到 `.cursor/skills/`（全局可加 `-g`）。
+```bash
+# 安装到当前项目 .cursor/skills/
+npx skills add Cgf1020/programming-workflow-skills -a cursor
+
+# 全局安装到 ~/.cursor/skills/
+npx skills add Cgf1020/programming-workflow-skills -a cursor -g
+
+# 本地仓库直接安装
+npx skills add ./ -a cursor -g
+```
+
+> 仓库已提供 `.cursor-plugin/plugin.json` 与 `.cursor-plugin/marketplace.json`：也可在 Cursor 插件市场中将该仓库作为自定义插件源添加，或克隆/软链接到 Cursor 本地插件目录（如 `~/.cursor/plugins/local/programming-workflow-skills`，具体路径以当前 Cursor 版本为准）。
 
 #### 5. Claude Code / GitHub Copilot
 仓库已同步提供 `.claude-plugin/plugin.json` 与 `.claude-plugin/marketplace.json`：
@@ -104,7 +131,7 @@ copilot plugin install programming-workflow-skills@programming-workflow
 - [skills/workflow-core-cgf/SKILL.md](skills/workflow-core-cgf/SKILL.md)
 - [skills/workflow-core-cgf/references/project-artifact-layout.md](skills/workflow-core-cgf/references/project-artifact-layout.md)
 
-修改规则或增删 Skill 后，推送前运行校验脚本检查 `workflow-core-cgf` 唯一性、YAML frontmatter、相对链接以及 8 份平台清单格式：
+修改规则或增删 Skill 后，推送前运行校验脚本检查 `workflow-core-cgf` 唯一性、YAML frontmatter（含 1024 字符上限）、`project-init-cgf` Codex 显式触发配置、相对链接、8 份平台清单格式与版本号一致性：
 
 ```bash
 node scripts/validate.mjs

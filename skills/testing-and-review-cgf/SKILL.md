@@ -1,11 +1,11 @@
 ---
 name: testing-and-review-cgf
-description: Act as the independent testing and code review quality gate for code changes. Verify acceptance criteria, regressions, and code defects, and drive the closed-loop fix-and-reverify cycle until clean.
+description: Act as the independent testing and code review quality gate for code changes. Use when running independent acceptance/regression tests, reviewing diffs/PRs, verifying acceptance criteria, or driving the fix-and-reverify closed loop until PASS (独立测试、代码评审、Code Review、质量验收、回归验证).
 ---
 
 # 测试与代码评审（质量闸门）
 
-先遵循 `workflow-core-cgf` Skill 中的 [全局工作流](../workflow-core-cgf/SKILL.md) 与 [目录文件布局](../workflow-core-cgf/references/project-artifact-layout.md)。
+先加载并遵循 `workflow-core-cgf` Skill（优先激活该 Skill；若客户端不支持嵌套激活，再直接读取 [全局工作流](../workflow-core-cgf/SKILL.md) 与 [目录文件布局](../workflow-core-cgf/references/project-artifact-layout.md)）。
 
 ## 职责与边界
 
@@ -13,6 +13,9 @@ description: Act as the independent testing and code review quality gate for cod
 
 - **与 `implementation-cgf` 的测试分工**：单独编码时由 `implementation-cgf` 负责开发期针对性自测；**在用户指定的完整闭环中，`implementation-cgf` 可跳过自测，由本 Skill 统一兜底执行构建、lint/typecheck、完整/回归测试与基于 Diff 的深度代码评审**。若上游已提供且代码/环境未变，直接复用已有真实命令输出，不机械重跑。
 - **与 `deployment-and-ops-cgf` 的分工**：本 Skill 验证代码与构建产物正确性，不负责部署后线上冒烟与健康检查。
+- **评审独立性保障**：
+  - **支持子代理的客户端**：优先派生新的独立子代理执行本 Skill，仅传入变更范围（diff / 文件清单）、验收标准与必要约束，避免携带前序编码推理过程产生确认偏误。
+  - **单上下文客户端或未启用子代理时**：显式切换为验收与评审者视角，禁止凭前序对话记忆做结论，必须重新读取实际 `git diff`、相关源码与真实测试命令输出作为证据。
 
 ## 1. 明确范围与加载上下文
 
@@ -60,3 +63,4 @@ description: Act as the independent testing and code review quality gate for cod
 ### 报告输出
 - 轻量局部检查直接在对话中给出结论与证据即可。
 - 需留档、用户要求报告或外部工具产生交付文件时，写入临时报告 `.pro_workflow/testing_and_review/<feature>.md`（版本项目加 `<version>/`），仅写适用章节：目标与范围、测试结果、审查发现、剩余风险、闸门结论（`PASS / FAIL`）。
+- **防止误提交临时目录**：首次写入 `.pro_workflow/` 前，检查目标 Git 仓库根目录的 `.gitignore` 是否已忽略 `.pro_workflow/`；若未忽略，补充该忽略项（或在无权改动时提醒用户），避免临时报告被意外提交。

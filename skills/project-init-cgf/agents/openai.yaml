@@ -1,0 +1,5 @@
+interface:
+  display_name: "Project Init"
+  short_description: "Initialize and record stable project constraints into AGENTS.md and README.md"
+policy:
+  allow_implicit_invocation: false
