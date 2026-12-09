@@ -1,6 +1,6 @@
 # 目录文件布局
 
-本指南规定持久化文档、临时工作产物的位置，以及项目无既有约定时软件包的源码目录默认划分。按任务需要使用相关部分，不要求每个项目创建所有目录。
+本指南规定持久化文档、临时工作产物的位置，以及无既有约定时的源码目录默认划分。按需使用，不要求创建所有目录。
 
 ## 1. 优先级
 
@@ -14,12 +14,12 @@
 
 | 产物类型                   | 默认路径                                                                        | 格式与拆分约定                                                                                                                  | 生命周期      |
 | ---------------------- | --------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ | --------- |
-| 轻量规格 / MRD / PRD / SRS | `doc/specs/<feature>.md`（轻量/单一特性）或 `doc/requirements/<feature>.md`（正式 PRD/MRD/SRS 基线，SRS 同步交付时用 `<feature>-srs.md`） | 默认独立 `.md` 文件；如同时交付需求文件（规格/PRD）与 SRS，必须分别成文保存，不互相合并 | 持久 |
+| 轻量规格 / MRD / PRD / SRS | 轻量规格 `doc/specs/<feature>.md`；PRD/MRD `doc/requirements/<feature>.md`；SRS `doc/requirements/<feature>-srs.md` | 需求文件（规格/PRD）、SRS 同时交付时必须分别成文，不互相合并 | 持久 |
 | HTML 交互原型              | `doc/requirements/prototypes/<feature>.html`                                | 独立 `.html` 文件，通过需求文档链接关联，不嵌入需求正文                                                                                         | 持久        |
 | 领域设计（架构/交互/UI/数据库/安全）  | `doc/design/`                                                               | 默认 `.md`。有页面展示时，**交互操作文档**与 **UI 界面展示文档**必须独立保存（UI 文档须直观呈现画面，可用嵌入设计稿/截图的 `.md` 或独立 `.html` 展示稿）；需要数据库时，**数据库设计文档**必须单独保存 | 持久        |
 | 代码详细设计                 | `doc/design/<feature>-code-design.md`                                       | 按需生成 `.md`，非每次代码任务的必交付物                                                                                                  | 持久        |
 | 代码实现方案与任务清单            | `doc/code_plan/<feature>.md`（按版本交付时 `doc/code_plan/<version>/<feature>.md`） | `.md`，记录任务切片、依赖、状态与验收证据，实施过程中逐项更新，完成后保留                                                                                  | 持久        |
-| 测试与代码审查报告 | `.pro_workflow/testing_and_review/<feature>.md`（版本任务加 `<version>/`） | `.md`，外部审查工具结论归一到此目录；首次写入前检查 `.gitignore` 确保 `.pro_workflow/` 不提交版本控制 | 临时（闭环后清理） |
+| 测试与代码审查报告 | `.pro_workflow/testing_and_review/<feature>.md`（版本任务加 `<version>/`） | `.md`，外部审查工具结论归一到此目录；首次写入 `.pro_workflow/` 前确认 `.gitignore` 已忽略它，未忽略则补上（无权改动时提醒用户） | 临时（闭环后清理） |
 | 构建、部署与运行记录             | `doc/deployment_and_ops/<feature>.md`（版本任务加 `<version>/`）                   | `.md`，按需留档，严禁包含密钥                                                                                                        | 持久        |
 
 ## 3. 软件包默认目录划分（无既有约定时参考）
@@ -29,7 +29,7 @@
 ```text
 <package>/                         # 仓库根目录，或 monorepo 中的一个子包
 ├── README.md                      # 项目用途、环境准备、构建与运行说明
-├── AGENTS.md                      # 项目固定约束与工程约定（人和 AI 共用）
+├── AGENTS.md                      # 项目固定约束与工程约定（人和所有 AI Agent 共用）
 ├── <build-entry>                  # 如 package.json / pyproject.toml / CMakeLists.txt / go.mod
 ├── doc/
 │   ├── specs/                     # 轻量特性规格（按需）
@@ -38,7 +38,7 @@
 │   ├── code_plan/                 # 持久实现计划与任务状态（可按版本分子目录）
 │   └── deployment_and_ops/        # 构建、部署与运行记录
 ├── .pro_workflow/
-│   └── testing_and_review/        # 临时测试与代码审查报告（建议加入 .gitignore）
+│   └── testing_and_review/        # 临时测试与代码审查报告（需加入 .gitignore）
 ├── src/
 │   ├── <domain>/                  # 核心领域逻辑（不耦合外部 I/O 框架）
 │   ├── <adapter>/                 # Web API / CLI / UI / 数据库等外部适配层

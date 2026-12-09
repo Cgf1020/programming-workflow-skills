@@ -23,6 +23,8 @@
 
 完整流程说明也可直接打开根目录的 `使用说明.html` 查看。
 
+> **项目指令文件**：所有 Agent 统一读取项目根目录 `AGENTS.md`，不另建 `CLAUDE.md` 或 `GEMINI.md`。
+
 ---
 
 ## 安装与加载方式
@@ -55,7 +57,7 @@ gemini extensions install https://github.com/Cgf1020/programming-workflow-skills
 gemini extensions install D:/work_dir/myself/code/programming-workflow-skills-main
 ```
 
-> **让 Gemini CLI 自动读取 `AGENTS.md`**：Gemini CLI 默认读取 `GEMINI.md`。建议在 `~/.gemini/settings.json`（或项目 `.gemini/settings.json`）中配置：
+> **让 Gemini CLI 自动加载 `AGENTS.md`**：可在 `~/.gemini/settings.json`（或项目 `.gemini/settings.json`）中配置（未配置时 Skill 也会主动读取 `AGENTS.md`）：
 > ```json
 > {
 >   "context": {
@@ -63,7 +65,6 @@ gemini extensions install D:/work_dir/myself/code/programming-workflow-skills-ma
 >   }
 > }
 > ```
-> 若不便改全局配置，也可在运行 `project-init-cgf` 时在项目根目录生成仅含 `@AGENTS.md` 的极简 `GEMINI.md`。
 
 #### 2. Antigravity
 仓库根目录已提供 `plugin.json`。将本仓库克隆或软链接到 Antigravity 全局插件目录即可整包启用：
