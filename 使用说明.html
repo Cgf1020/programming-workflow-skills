@@ -18,22 +18,25 @@
 </header>
 <main>
   <section>
-    <h2>端到端交付与编码质量闭环</h2>
+    <h2>端到端交付、双运行模式与双层质量闭环</h2>
     <div class="flow">
       <span class="step">1. 需求与验收</span><span class="arrow">→</span>
-      <span class="step">2. 系统/领域设计（按需）</span><span class="arrow">→</span>
-      <span class="loop-step">3. 编码质量闭环</span><span class="arrow">→</span>
-      <span class="step">4. 构建部署与运行验证</span>
+      <span class="step">2. 系统/领域设计（按需+需求覆盖自检）</span><span class="arrow">→</span>
+      <span class="loop-step">3. 内环：编码质量闭环</span><span class="arrow">→</span>
+      <span class="loop-step">4. 外环：构建与运行冒烟闭环</span>
     </div>
     <div class="loop-box">
-      <strong>核心编码质量闭环（<code>code-design-cgf</code> ⇄ <code>implementation-cgf</code> ⇄ <code>testing-and-review-cgf</code>）：</strong>
+      <strong>双层质量闭环（内环编码验收 + 外环构建运行验证，连续 3 轮失败自动熔断）：</strong>
       <div class="flow">
         <span class="loop-step">拆分任务与契约</span><span class="arrow">→</span>
-        <span class="loop-step">高质量编码（完整闭环可跳过自测）</span><span class="arrow">→</span>
-        <span class="loop-step">独立测试与代码评审</span><span class="arrow">→</span>
-        <span class="loop-step">无阻断缺陷 (PASS) → 结束</span>
+        <span class="loop-step">高质量编码</span><span class="arrow">→</span>
+        <span class="loop-step">独立测试与代码评审 (PASS)</span><span class="arrow">→</span>
+        <span class="loop-step">本地构建打包与运行态冒烟 → 交付</span>
       </div>
-      <p class="muted" style="margin:6px 0 0">若评审或测试发现问题（FAIL）：<strong>局部实现缺陷</strong>回到 <code>implementation-cgf</code> 修复再复验；<strong>代码模块结构/接口契约/状态设计缺陷</strong>先回 <code>code-design-cgf</code> 修订设计再由 <code>implementation-cgf</code> 实施复验，直至零 Blocker/Major 通过。</p>
+      <p class="muted" style="margin:6px 0 0"><strong>内环回修</strong>：局部缺陷回 <code>implementation-cgf</code>，模块/契约/状态缺陷回 <code>code-design-cgf</code> 修订后再编码复验；<strong>外环回修</strong>：构建打包或本地冒烟失败自动回流内环修复并复验；根因在需求或领域设计时回溯上游更新。</p>
+    </div>
+    <div class="note">
+      <strong>支持“全程托管自动交付”</strong>：默认<strong>协作模式</strong>会在关键分叉向你确认；当你明确说“<strong>全程自动交付 / 不用问我直接做完</strong>”时，进入<strong>全自动托管模式</strong>——跳过中途访谈与评审停顿，分叉按最简稳健原则自主拍板并记录 <code>自动决策与假设</code>，从需求一路自动闭环跑到“本地构建打包 + 运行冒烟通过”（生产部署、破坏性迁移与篡改 <code>AGENTS.md</code> 硬约束仍强制拦截）。
     </div>
   </section>
 
@@ -64,10 +67,17 @@
   </section>
 
   <section>
+    <h2>核心理念：工作流定“方向、规范与要什么”，专项能力或模型定“怎么做”</h2>
+    <p>全套 <code>-cgf</code> Skills 不教模型死板的教科书步骤，只规定三件事：<strong>① 大方向</strong>、<strong>② 几条明确的个人硬规范</strong>、<strong>③ 要交付什么东西以及怎么写/存哪里</strong>。各阶段具体工作（需求访谈与竞品调研、交互/UI/架构/数据库/安全设计、代码规划、技术栈编码、测试评审、发布运维等），当前 Agent 有自带或已安装的同类 Skill / 工具就优先调用；<strong>没有就让模型在大方向与规范下自主发挥</strong>，最后统一核实并按约定格式落盘。</p>
+    <p class="muted">优先级：用户指令 &gt; 项目 <code>AGENTS.md</code> 与既有规范 &gt; 本工作流明确规范与产物约定 &gt; 外部 Skill 默认流程。不会自动安装新 Skill，缺少时仅按需推荐。</p>
+  </section>
+
+  <section>
     <h2>产物目录与格式约定</h2>
     <ul>
       <li>需求规格 / PRD / SRS：轻量/单一特性放 <code>doc/specs/</code>，正式需求基线（PRD/MRD/SRS）放 <code>doc/requirements/</code>（默认独立 <code>.md</code>，不互相合并）</li>
       <li>HTML 交互原型：<code>doc/requirements/prototypes/</code>（独立 <code>.html</code>，由需求文档链接）</li>
+      <li>市场/竞品调研：默认写入需求文档“调研结论”章节，篇幅大时独立存放 <code>doc/requirements/research/</code></li>
       <li>领域设计（交互/UI/架构/数据库/安全）与代码详细设计：<code>doc/design/</code>（默认 <code>.md</code>；交互与 UI 独立，数据库独立）</li>
       <li>代码实现计划与任务状态：<code>doc/code_plan/</code>（持久 <code>.md</code>，记录切片、状态与验收证据）</li>
       <li>临时测试与审查报告：<code>.pro_workflow/testing_and_review/</code>（闭环 PASS 后清理）</li>

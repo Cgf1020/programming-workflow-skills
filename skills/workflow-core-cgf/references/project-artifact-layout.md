@@ -16,6 +16,7 @@
 | ---------------------- | --------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ | --------- |
 | 轻量规格 / MRD / PRD / SRS | 轻量规格 `doc/specs/<feature>.md`；PRD/MRD `doc/requirements/<feature>.md`；SRS `doc/requirements/<feature>-srs.md` | 需求文件（规格/PRD）、SRS 同时交付时必须分别成文，不互相合并 | 持久 |
 | HTML 交互原型              | `doc/requirements/prototypes/<feature>.html`                                | 独立 `.html` 文件，通过需求文档链接关联，不嵌入需求正文                                                                                         | 持久        |
+| 市场/竞品调研报告 | 默认写入需求文档“调研结论”章节；篇幅较大时 `doc/requirements/research/<feature>.md` | `.md`，附来源链接与访问日期、区分事实与推断；专项调研能力的输出归一到此，由需求文档链接 | 持久 |
 | 领域设计（架构/交互/UI/数据库/安全）  | `doc/design/`                                                               | 默认 `.md`。有页面展示时，**交互操作文档**与 **UI 界面展示文档**必须独立保存（UI 文档须直观呈现画面，可用嵌入设计稿/截图的 `.md` 或独立 `.html` 展示稿）；需要数据库时，**数据库设计文档**必须单独保存 | 持久        |
 | 代码详细设计                 | `doc/design/<feature>-code-design.md`                                       | 按需生成 `.md`，非每次代码任务的必交付物                                                                                                  | 持久        |
 | 代码实现方案与任务清单            | `doc/code_plan/<feature>.md`（按版本交付时 `doc/code_plan/<version>/<feature>.md`） | `.md`，记录任务切片、依赖、状态与验收证据，实施过程中逐项更新，完成后保留                                                                                  | 持久        |
@@ -33,7 +34,7 @@
 ├── <build-entry>                  # 如 package.json / pyproject.toml / CMakeLists.txt / go.mod
 ├── doc/
 │   ├── specs/                     # 轻量特性规格（按需）
-│   ├── requirements/              # 正式需求基线与 prototypes/（按需）
+│   ├── requirements/              # 正式需求基线与 prototypes/、research/（按需）
 │   ├── design/                    # 交互、UI、架构、数据库、安全及代码详细设计
 │   ├── code_plan/                 # 持久实现计划与任务状态（可按版本分子目录）
 │   └── deployment_and_ops/        # 构建、部署与运行记录

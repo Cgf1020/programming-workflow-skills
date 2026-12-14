@@ -1,75 +1,91 @@
 ---
 name: workflow-core-cgf
-description: Shared global rules, phase routing, coding quality closed-loop, verification boundaries, and project artifact layout for the programming-workflow skill suite. Use before or alongside any -cgf workflow phase skill, or when deciding which workflow phase to run (工作流总纲、阶段路由、编码质量闭环、文档目录规范).
+description: Shared global rules, phase routing, dual-mode execution (interactive vs unattended end-to-end auto-delivery), dual closed-loops, and project artifact layout for the programming-workflow skill suite. Use before or alongside any -cgf workflow phase skill, or when running full end-to-end delivery (工作流总纲、全自动托管交付、阶段路由、双层质量闭环、文档目录规范).
 ---
 
 # 编程工作流（全局公约与路由）
 
-本文件是整套 `-cgf` Skills 的单一事实源，规定通用原则、阶段路由、编码闭环、验证分工与文档规则；各阶段 Skill 只写本阶段特有内容。
+本文件是整套 `-cgf` Skills 的单一事实源。本工作流只规定**阶段路由、运行模式、大方向、明确的硬规范，以及最终要交付什么、怎么写、存哪里**；各阶段具体专业工作有相关 Skill / 工具就调用，没有就让模型自由发挥（见 §5）。
 
-## 1. 通用原则
+## 1. 通用原则与运行模式
 
-1. **先读项目约束**：任何任务开始前，先读取项目根目录 `AGENTS.md`（已自动加载则直接遵循，不存在则记录）。所有 Agent 统一以 `AGENTS.md` 为唯一约束文件，不另建 `CLAUDE.md`、`GEMINI.md`。若建议会改变或违反已确认约束，先说明差异、影响和推荐方案，经用户同意并更新 `AGENTS.md` 后再继续。
-2. **区分事实与推断**：输出中明确区分已核实事实、用户需求、假设、建议和待确认项。
-3. **关键分叉才停下来问**：仅当缺失信息会改变产品方向、架构选型、数据兼容性或造成不可逆后果时提问，低影响细节标记假设后继续。
-   - 需要用户从有限方案中拍板时，**使用当前 Agent 原生的选择交互工具让用户选择**（如 Claude Code `AskUserQuestion`、Antigravity `ask_question`），选项互斥并标明推荐项；无此类工具时用编号列表。开放描述或简单是非确认直接文本提问。
-   - 多个分叉存在依赖时按依赖顺序逐题确认：先定上游方向，再定下游子项。
+1. **先读项目约束**：任何任务开始前，先读取项目根目录 `AGENTS.md`（已自动加载则直接遵循，不存在则记录）。所有 Agent 统一以 `AGENTS.md` 为唯一约束文件，不另建 `CLAUDE.md`、`GEMINI.md`。
+2. **区分事实与推断**：输出与文档中明确区分已核实事实、用户需求、假设、建议和待确认项。
+3. **双运行模式（决定何时提问、何时自动推进）**：
+   - **协作模式（默认）**：仅当缺失信息会改变产品方向、架构选型、数据兼容性或造成不可逆后果时停下来提问（低影响细节标假设后继续）。从有限方案拍板时**使用当前 Agent 原生选择工具**（如 Claude Code `AskUserQuestion`、Antigravity `ask_question`），选项互斥并标推荐项，存在依赖时按上游→下游逐题确认；无原生工具用编号列表。
+   - **全自动托管模式**（用户明确要求“全程不管 / 全自动交付 / 不用问我直接做完 / 端到端自动完成”时激活）：
+     - **免打扰自主拍板**：关闭中途访谈与分叉提问；遇到未指明的产品或技术分叉，按“顺应既有代码库与 `AGENTS.md` + 最简、稳健、可逆”原则**自主选定最优方案**，在对应阶段文档中单列 `自动决策与假设` 记录取舍依据后直接推进下一阶段。
+     - **唯一允许停机的红线**：① 触碰未事先明确授权的高危/不可逆操作（生产发布、对外发版、远端/破坏性数据库迁移、篡改 `AGENTS.md` 已确认硬约束）；② 缺少必需的外部密钥、凭据或环境权限导致本地无法继续；③ 触发 §3 的 **连续 3 轮失败熔断**。
 4. **按规模裁剪**：阶段和产物按任务复杂度按需启用，不生成空文档或无用抽象。
 5. **README 更新**：仅当改变用户可见行为、构建/运行/部署方式或长期维护信息时更新根目录 `README.md`；只记变更、状态和持久文档链接，不复制报告，不写密钥。
+6. **只控方向、规范与产物**：各阶段不预设死板的领域操作步骤；有同类专项能力就调用，没有就由模型在大方向与明确规范下自主发挥，最终产物统一按本工作流要求落盘（见 §5）。
 
 ## 2. 阶段与职责
 
 | Skill | 核心职责 | 典型入口 |
 | --- | --- | --- |
-| `project-init-cgf` | 盘点并记录项目稳定约束到 `AGENTS.md` 与 `README.md` | 初始化或重整项目固定条件 |
-| `requirements-analysis-cgf` | 澄清目标、用户场景、范围、规则与验收条件 | 需求模糊、变更或需需求基线 |
+| `project-init-cgf` | 盘点并记录项目稳定约束到 `AGENTS.md` 与 `README.md` | 初始化或重整项目固定条件（仅显式触发） |
+| `requirements-analysis-cgf` | 澄清目标、用户场景、范围、规则与验收条件 | 需求模糊、变更、需需求基线或全自动交付起点 |
 | `design-phase-cgf` | 交互、UI 视觉、系统宏观架构、数据库与安全领域设计 | 需要产品/系统级设计决策 |
 | `code-design-cgf` | 代码模块结构、接口契约、内部状态流与垂直任务切片 | 跨模块、复杂状态、高风险变更或代码结构级返修 |
 | `implementation-cgf` | 高质量编码、针对性自测、Bug 修复与审查返修 | 编写、修改或重构代码 |
-| `testing-and-review-cgf` | 独立测试验证、代码评审与质量闸门判定 | 独立测试、代码审查、完整验证报告 |
-| `deployment-and-ops-cgf` | 构建打包、环境密钥核对、迁移、部署与运行验证 | 发布、部署、迁移或运行态检查 |
+| `testing-and-review-cgf` | 独立测试验证、代码评审与质量闸门判定 | 独立测试、代码审查、质量验收闸门 |
+| `deployment-and-ops-cgf` | 构建打包、环境密钥核对、迁移、部署与运行态冒烟验证 | 构建打包、运行态冒烟、发布部署或迁移 |
 
-## 3. 端到端交付与编码闭环
+## 3. 端到端交付与双层质量闭环
 
 ```text
-需求与验收 (requirements-analysis-cgf) → 领域设计 (design-phase-cgf，按需)
-    → 编码闭环 (code-design-cgf ⇄ implementation-cgf ⇄ testing-and-review-cgf)
-    → 构建部署与运行验证 (deployment-and-ops-cgf，按需)
+需求与验收 (requirements-analysis-cgf) → 领域设计 (design-phase-cgf，按需 + 需求覆盖自检)
+    → 【内环：编码质量闭环】(code-design-cgf ⇄ implementation-cgf ⇄ testing-and-review-cgf)
+    → 【外环：构建与运行冒烟闭环】(deployment-and-ops-cgf ⇄ 失败回流内环修复)
 ```
 
-编码质量闭环（核心执行环）：
+双层闭环流转规则：
 
 ```text
 1. 拆分任务（code-design-cgf；单一局部小改动由 implementation-cgf 简短说明后直接写）
    ↓
 2. 编写代码（implementation-cgf）
    ↓
-3. 独立测试与代码评审（testing-and-review-cgf）
-   ├── PASS → 更新计划证据，清理临时报告 → 【闭环结束】
-   ├── 局部实现缺陷 → implementation-cgf 修复 → 回到第 3 步复验
-   └── 模块结构/契约/状态设计缺陷 → code-design-cgf 修订 → implementation-cgf 实施 → 回到第 3 步复验
+3. 独立测试与代码评审（testing-and-review-cgf）【内环闸门】
+   ├── FAIL（局部实现缺陷）→ implementation-cgf 修复 → 回第 3 步复验
+   ├── FAIL（模块/契约/状态设计缺陷）→ code-design-cgf 修订 → implementation-cgf 实施 → 回第 3 步复验
+   └── PASS → 仅编码任务到此结束；全自动托管或端到端交付进入第 4 步 ↓
+4. 构建打包与运行态验证（deployment-and-ops-cgf）【外环闸门】
+   ├── 构建打包 / 本地运行冒烟失败 → 按根因回第 2 或第 1 步修复 → 经第 3 步复验后重跑第 4 步
+   └── 全绿通过 → 更新计划与 README，输出最终交付汇总（含产物路径、自动决策假设、验证证据）→ 【交付完成】
 ```
 
-- **自测分工**：单独调用 `implementation-cgf` 时必须做开发者自测；用户指定走完整闭环时，`implementation-cgf` 跳过自测，由 `testing-and-review-cgf` 统一执行构建、lint/typecheck、测试与评审，避免重复。
-- **切片推进**：多切片任务逐片推进并更新 `doc/code_plan/` 状态与证据；全部切片完成后做整体验收测试与评审，无阻断缺陷才宣告闭环结束。
-- **向上游返工**：根因在上游时回到最早受影响的决策层（需求问题回 `requirements-analysis-cgf`；交互/系统宏观架构/数据库/安全边界问题回 `design-phase-cgf`），只更新受影响部分后继续。
+- **自测分工**：单独调用 `implementation-cgf` 时必须做开发者自测；走完整闭环或全自动托管模式时，`implementation-cgf` 跳过自测，由 `testing-and-review-cgf` 统一执行构建、lint/typecheck、测试与评审，避免重复。
+- **切片推进**：多切片任务逐片推进并更新 `doc/code_plan/` 状态与证据；全部切片完成后做整体验收测试与评审，通过后再进外环构建与冒烟。
+- **向上游返工**：内环或外环发现根因在上游时，回到最早受影响的决策层（需求问题回 `requirements-analysis-cgf`；交互/宏观架构/数据库/安全问题回 `design-phase-cgf`），只修订受影响部分后继续向下闭环。
+- **连续 3 轮失败熔断**：同一阻塞问题在内环或外环**连续返修 3 轮仍未解决**时，立即停止自动循环，保留当前进度与 `doc/code_plan/` 状态，向用户说明失败现象、已尝试方法与当前卡点。
 
 ## 4. 三层验证职责划分
 
 | 阶段 | 验证职责 | 典型手段 |
 | --- | --- | --- |
 | `implementation-cgf` | **开发者自测（仅单独调用时）**：编译通过、风格合规、核心路径无明显回归 | 针对性测试、typecheck、lint、本地构建 |
-| `testing-and-review-cgf` | **独立质量闸门**：统一执行构建/静态检查/测试，检查需求/设计符合性、回归面与代码缺陷；**默认不改产品代码** | 构建/lint/typecheck、完整或回归测试、diff 深度评审、外部审查器 |
-| `deployment-and-ops-cgf` | **运行态验证**：制品对应预期提交、环境与迁移就绪、目标环境真实可用 | 制品校验、冒烟测试、健康端点/日志观察 |
+| `testing-and-review-cgf` | **内环独立质量闸门**：统一执行构建/静态检查/测试，核查需求/设计符合性、回归面与代码缺陷；**默认不改产品代码** | 构建/lint/typecheck、完整或回归测试、diff 深度评审、专项审查/浏览器工具 |
+| `deployment-and-ops-cgf` | **外环运行态验证**：制品严格对应预期提交、配置与迁移就绪、构建产物可真实启动运行 | 正式构建打包、制品校验、本地/授权环境进程启动、冒烟测试与日志观察 |
 
-- **结果复用**：代码、配置和环境未变时，下游复用已有的真实命令输出，不机械重跑；一旦变更，重跑受影响检查。测试通过不能替代部署后运行验证。
+- **结果复用**：代码、配置和环境未变时，下游复用已有的真实命令输出，不机械重跑；一旦变更，重跑受影响检查。测试通过不能替代打包与运行态冒烟验证。
 
-## 5. 跨 Agent 加载与交接
+## 5. 执行机制（本工作流定“方向、规范与要什么”，专项能力或模型定“怎么做”）
+
+各阶段 Skill 只定义三件事：**① 大方向**、**② 几条明确的硬规范**、**③ 要交付什么东西以及怎么写/存哪里**。具体的专业分析、设计与执行按以下规则运作：
+
+- **有相关能力优先调，没有则模型自由发挥**：执行各阶段功能（调研、需求引导、交互/UI/架构/数据库/安全设计、代码结构规划、技术栈编码、测试/审查/安全扫描、构建部署等）前，先看当前 Agent 环境是否已有自带或已安装的同类 Skill、插件、MCP 工具或子代理（本套 `-cgf` Skill 除外）。**有则调用最贴合的一个；没有则直接由模型按大方向与规范自主发挥**。
+- **不擅自安装**：只用当前已就绪的能力；缺失但确有高价值时可顺带推荐，未经用户同意不自行安装。
+- **约束优先级**：用户明确指令 > 项目 `AGENTS.md` 与既有规范 > 本工作流的阶段边界、明确规范与产物约定 > 外部专项能力自带的默认流程与模板。
+- **结果核实与格式归一**：无论由外部 Skill 产出还是模型自主发挥，结果都须核实事实与源码依据、剔除越界内容（如设计阶段直接生成产品源码、需求阶段塞入未确认功能），并严格按本工作流规定的**内容结构、拆分规则、命名与路径**落盘。外部 Skill 仅在确有使用且影响复现时简要注明名称，不粘贴冗长原始输出。
+
+## 6. 跨 Agent 加载与交接
 
 - **加载本 Skill**：各阶段 Skill 依赖本 Skill。优先用客户端原生能力激活；不支持嵌套激活时读取 `../workflow-core-cgf/SKILL.md`；沙箱禁止读取同级技能目录时，请用户先显式加载 `workflow-core-cgf`。
-- **交接语义**：“交给 / 回到 `<skill>-cgf`”指在同一会话中加载该 Skill 继续推进；支持子代理的客户端也可委派给独立子代理。
+- **交接语义**：“交给 / 转入 / 回到 `<skill>-cgf`”指在同一会话中加载对应 Skill 继续推进（全自动托管模式下自动连续加载，不中断等待）；支持子代理的客户端也可将独立阶段（尤其是 `testing-and-review-cgf`）委派给独立子代理执行后汇总结果继续流转。
 - **技能名后缀匹配**：插件机制可能为技能名添加命名空间前缀（如 `programming-workflow-skills:implementation-cgf`），跨技能引用统一按 `-cgf` 技能名识别。
 
-## 6. 文档与目录约定
+## 7. 文档与目录约定
 
 所有持久化文档与临时工作产物的路径、命名和目录布局，统一以 [目录文件布局](references/project-artifact-layout.md) 为准。
