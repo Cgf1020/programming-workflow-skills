@@ -57,7 +57,7 @@ description: Shared global rules, phase routing, dual-mode execution (interactiv
 ```
 
 - **自测分工**：单独调用 `implementation-cgf` 时必须做开发者自测；走完整闭环或全自动托管模式时，`implementation-cgf` 跳过自测，由 `testing-and-review-cgf` 统一执行构建、lint/typecheck、测试与评审，避免重复。
-- **切片推进**：多切片任务逐片推进并更新 `doc/code_plan/` 状态与证据；全部切片完成后做整体验收测试与评审，通过后再进外环构建与冒烟。
+- **切片推进（支持安全并行）**：有先后依赖的切片按序逐片推进；支持子代理且确认无文件与状态写入重叠的独立切片（如契约就绪后并行的独立端/模块），可并行委派多个子代理实施（使用隔离工作区或不重叠文件范围），由主代理统一更新 `doc/code_plan/` 状态与证据；全部切片完成后做整体验收测试与评审，通过后再进外环构建与冒烟。
 - **向上游返工**：内环或外环发现根因在上游时，回到最早受影响的决策层（需求问题回 `requirements-analysis-cgf`；交互/宏观架构/数据库/安全问题回 `design-phase-cgf`），只修订受影响部分后继续向下闭环。
 - **连续 3 轮失败熔断**：同一阻塞问题在内环或外环**连续返修 3 轮仍未解决**时，立即停止自动循环，保留当前进度与 `doc/code_plan/` 状态，向用户说明失败现象、已尝试方法与当前卡点。
 
@@ -83,7 +83,7 @@ description: Shared global rules, phase routing, dual-mode execution (interactiv
 ## 6. 跨 Agent 加载与交接
 
 - **加载本 Skill**：各阶段 Skill 依赖本 Skill。优先用客户端原生能力激活；不支持嵌套激活时读取 `../workflow-core-cgf/SKILL.md`；沙箱禁止读取同级技能目录时，请用户先显式加载 `workflow-core-cgf`。
-- **交接语义**：“交给 / 转入 / 回到 `<skill>-cgf`”指在同一会话中加载对应 Skill 继续推进（全自动托管模式下自动连续加载，不中断等待）；支持子代理的客户端也可将独立阶段（尤其是 `testing-and-review-cgf`）委派给独立子代理执行后汇总结果继续流转。
+- **交接与多子代理并行**：“交给 / 转入 / 回到 `<skill>-cgf`”指在同一会话中加载对应 Skill 继续推进（全自动托管模式下自动连续加载，不中断等待）；支持子代理的客户端可将独立阶段（尤其是 `testing-and-review-cgf`）或无冲突子任务（多模块只读探查、分维度调研/测试/评审、互不依赖的领域设计与代码切片）并行委派给多个子代理，核心决策、`doc/` 状态落盘与结果核实由主代理统一收口。
 - **技能名后缀匹配**：插件机制可能为技能名添加命名空间前缀（如 `programming-workflow-skills:implementation-cgf`），跨技能引用统一按 `-cgf` 技能名识别。
 
 ## 7. 文档与目录约定
