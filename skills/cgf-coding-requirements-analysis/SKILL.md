@@ -1,11 +1,11 @@
 ---
-name: requirements-analysis-cgf
+name: cgf-coding-requirements-analysis
 description: Clarify software requirements through codebase-aware inquiry, optional lightweight research or HTML prototype, and fit-for-purpose Markdown specs. Use when requirements are unclear or changing, when starting a new feature/project, or when asked for PRD/MRD/SRS or requirement specs (需求分析、需求澄清、需求文档、PRD/SRS、原型).
 ---
 
 # 需求分析
 
-先加载并遵循 `workflow-core-cgf`（不支持嵌套激活时读取 [全局工作流](../workflow-core-cgf/SKILL.md)）。
+先加载并遵循 `cgf-coding-workflow-core`（不支持嵌套激活时读取 [全局工作流](../cgf-coding-workflow-core/SKILL.md)）。
 
 ## 职责与执行方式
 
@@ -37,7 +37,7 @@ description: Clarify software requirements through codebase-aware inquiry, optio
 
 ## 4. 需求文档产出（要什么 & 怎么写）
 
-需求对齐或用户已给完整输入后，**直接按任务规模落盘成文，不再反问写哪种文档、存哪里**（路径与命名遵循 [目录文件布局](../workflow-core-cgf/references/project-artifact-layout.md)）：
+需求对齐或用户已给完整输入后，**直接按任务规模落盘成文，不再反问写哪种文档、存哪里**（路径与命名遵循 [目录文件布局](../cgf-coding-workflow-core/references/project-artifact-layout.md)）：
 
 - **轻量特性规格**（`doc/specs/<feature>.md`，小型/单一特性）：写清目标、范围/非目标、关键流程、限制与可验证验收条件。
 - **PRD / MRD**（`doc/requirements/<feature>.md`，完整模块或产品需求）：写清用户与场景、业务规则、交互预期、异常/权限边界、范围与验收条件（仅市场因素影响决策时含 MRD 内容）。
@@ -45,4 +45,4 @@ description: Clarify software requirements through codebase-aware inquiry, optio
 - **独立拆分红线**：需求文档（规格/PRD）、SRS、HTML 原型同时交付时**必须分别独立成文**，严禁合并。
 - **阶段流转出口**：
   - **协作模式**：告知用户文件路径与 `待确认` 项（仅单跑需求阶段或仍有阻断未决项时等待确认）。
-  - **全自动托管模式**：文档落盘后不暂停，自动判定并转入下一阶段——涉及交互/UI/系统边界/数据库/安全决策时转入 `design-phase-cgf`；无需领域设计时直接转入 `code-design-cgf`（单一局部小改动直转 `implementation-cgf`）。
+  - **全自动托管模式**：文档落盘后不暂停，自动判定并转入下一阶段——涉及交互/UI/系统边界/数据库/安全决策时转入 `cgf-coding-design-phase`；无需领域设计时直接转入 `cgf-coding-code-design`（单一局部小改动直转 `cgf-coding-implementation`）。

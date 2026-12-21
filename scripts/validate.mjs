@@ -184,16 +184,16 @@ function main() {
   const errors = [];
 
   if (fs.existsSync(path.join(ROOT_DIR, 'common_references'))) {
-    errors.push('common_references/ directory must not exist; shared rules belong in skills/workflow-core-cgf/.');
+    errors.push('common_references/ directory must not exist; shared rules belong in skills/cgf-coding-workflow-core/.');
   }
 
-  const coreSkillPath = path.join(SKILLS_DIR, 'workflow-core-cgf', 'SKILL.md');
-  const coreLayoutPath = path.join(SKILLS_DIR, 'workflow-core-cgf', 'references', 'project-artifact-layout.md');
+  const coreSkillPath = path.join(SKILLS_DIR, 'cgf-coding-workflow-core', 'SKILL.md');
+  const coreLayoutPath = path.join(SKILLS_DIR, 'cgf-coding-workflow-core', 'references', 'project-artifact-layout.md');
   if (!fs.existsSync(coreSkillPath)) {
-    errors.push('Missing single source file: skills/workflow-core-cgf/SKILL.md');
+    errors.push('Missing single source file: skills/cgf-coding-workflow-core/SKILL.md');
   }
   if (!fs.existsSync(coreLayoutPath)) {
-    errors.push('Missing single source file: skills/workflow-core-cgf/references/project-artifact-layout.md');
+    errors.push('Missing single source file: skills/cgf-coding-workflow-core/references/project-artifact-layout.md');
   }
 
   const skillDirs = getSkillDirs();
@@ -202,8 +202,8 @@ function main() {
   }
 
   for (const skill of skillDirs) {
-    if (!skill.endsWith('-cgf')) {
-      errors.push(`skills/${skill}: skill folder name must end with "-cgf".`);
+    if (!skill.startsWith('cgf-coding-')) {
+      errors.push(`skills/${skill}: skill folder name must start with "cgf-coding-".`);
     }
     const skillPath = path.join(SKILLS_DIR, skill);
     const skillMdPath = path.join(skillPath, 'SKILL.md');
@@ -232,15 +232,15 @@ function main() {
       }
     }
 
-    if (skill === 'project-init-cgf') {
+    if (skill === 'cgf-coding-project-init') {
       const openaiYamlPath = path.join(skillPath, 'agents', 'openai.yaml');
       if (!fs.existsSync(openaiYamlPath)) {
-        errors.push('Missing Codex metadata file: skills/project-init-cgf/agents/openai.yaml');
+        errors.push('Missing Codex metadata file: skills/cgf-coding-project-init/agents/openai.yaml');
       } else {
         const openaiYaml = fs.readFileSync(openaiYamlPath, 'utf8');
         if (!/allow_implicit_invocation:\s*false\b/.test(openaiYaml)) {
           errors.push(
-            'skills/project-init-cgf/agents/openai.yaml must set "allow_implicit_invocation: false".'
+            'skills/cgf-coding-project-init/agents/openai.yaml must set "allow_implicit_invocation: false".'
           );
         }
       }
@@ -248,7 +248,7 @@ function main() {
 
     const allFiles = collectFilesRecursive(skillPath);
 
-    if (skill !== 'workflow-core-cgf') {
+    if (skill !== 'cgf-coding-workflow-core') {
       for (const filePath of allFiles) {
         const base = path.basename(filePath);
         if (base === 'workflow.md' || base === 'project-artifact-layout.md') {
@@ -282,7 +282,7 @@ function main() {
   }
 
   console.log(
-    `All checks passed: ${skillDirs.length} skill(s) (single-source workflow-core-cgf) and ${MANIFEST_PATHS.length} manifest(s).`
+    `All checks passed: ${skillDirs.length} skill(s) (single-source cgf-coding-workflow-core) and ${MANIFEST_PATHS.length} manifest(s).`
   );
 }
 

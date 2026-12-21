@@ -1,11 +1,11 @@
 ---
-name: deployment-and-ops-cgf
+name: cgf-coding-deployment-and-ops
 description: Prepare and verify builds, packages, environment/secret config, database migrations, deployments, smoke tests, and operational readiness. Use when building release artifacts, checking env/secrets, running migrations, deploying, or verifying live services (构建打包、发布部署、数据库迁移、环境配置、冒烟验证).
 ---
 
 # 构建、部署与运行验证
 
-先加载并遵循 `workflow-core-cgf`（不支持嵌套激活时读取 [全局工作流](../workflow-core-cgf/SKILL.md)）。
+先加载并遵循 `cgf-coding-workflow-core`（不支持嵌套激活时读取 [全局工作流](../cgf-coding-workflow-core/SKILL.md)）。
 
 ## 职责与执行方式
 
@@ -22,10 +22,10 @@ description: Prepare and verify builds, packages, environment/secret config, dat
   - **密钥零泄露**：只核对配置/环境变量名与就绪状态，**严禁在对话、日志、文档或仓库中输出、复制或保存任何真实密钥、Token、密码及含凭据连接串**；不擅自轮换生产密钥。
   - **制品一致、外环回流与故障止损**：
     - 正式发版制品必须严格对应预期 Git commit（禁止拿未提交的本地修改冒充已发布 commit；本地开发期构建冒烟验证须在记录中注明工作区状态）；外部工具返回状态须与真实命令/健康信号交叉核验。
-    - **外环闭环回流（全局 §3）**：若本地构建打包或运行态冒烟发现代码、配置或构建脚本缺陷，自动回流内环（`implementation-cgf` / `code-design-cgf` 修复 → `testing-and-review-cgf` 复验 → 回到本 Skill 重跑构建与冒烟）；**同一阻塞问题连续回流 3 轮仍失败**或因缺少外部密钥/环境权限阻塞时立即熔断停机并汇报。
+    - **外环闭环回流（全局 §3）**：若本地构建打包或运行态冒烟发现代码、配置或构建脚本缺陷，自动回流内环（`cgf-coding-implementation` / `cgf-coding-code-design` 修复 → `cgf-coding-testing-and-review` 复验 → 回到本 Skill 重跑构建与冒烟）；**同一阻塞问题连续回流 3 轮仍失败**或因缺少外部密钥/环境权限阻塞时立即熔断停机并汇报。
     - 远端部署或冒烟异常时立即停止放量并保留日志证据，未获明确授权不擅自执行破坏性回滚。
 
 ## 2. 要什么 & 怎么写
 
-- **汇报与留档位置**：轻量只读检查直接在对话汇报；实际执行迁移/发布或用户要求留档时，按 [目录文件布局](../workflow-core-cgf/references/project-artifact-layout.md) 写入 `doc/deployment_and_ops/<feature>.md`。
+- **汇报与留档位置**：轻量只读检查直接在对话汇报；实际执行迁移/发布或用户要求留档时，按 [目录文件布局](../cgf-coding-workflow-core/references/project-artifact-layout.md) 写入 `doc/deployment_and_ops/<feature>.md`。
 - **记录写法与收尾**：全程脱敏，仅写本次适用项——`目标环境与版本`、`对应 commit 或工作区状态与制品标识`、`脱敏配置与迁移准备结论`、`实际执行命令与结果`、`运行态冒烟/健康/日志证据`、`未完成项与遗留风险`；完成后同步更新关联 `doc/code_plan/` 与 `README.md`（如适用）。全自动托管模式收尾时汇总输出全部生成文档路径、`自动决策与假设` 清单及双层闭环验证结果。

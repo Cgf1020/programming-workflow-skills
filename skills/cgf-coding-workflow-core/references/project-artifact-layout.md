@@ -16,11 +16,11 @@
 
 | 所属阶段 | 默认目录 | 生命周期 |
 | --- | --- | --- |
-| 需求分析（`requirements-analysis-cgf`） | `doc/specs/`、`doc/requirements/`（含 `prototypes/`、`research/`） | 持久 |
-| 领域设计与代码设计（`design-phase-cgf`、`code-design-cgf`） | `doc/design/`、`contracts/`（多端按需） | 持久 |
-| 代码实现计划（`code-design-cgf`、`implementation-cgf`） | `doc/code_plan/` | 持久 |
-| 测试与代码评审（`testing-and-review-cgf`） | `.pro_workflow/testing_and_review/` | 临时（闭环后清理） |
-| 构建、部署与运行记录（`deployment-and-ops-cgf`） | `doc/deployment_and_ops/` | 持久 |
+| 需求分析（`cgf-coding-requirements-analysis`） | `doc/specs/`、`doc/requirements/`（含 `prototypes/`、`research/`） | 持久 |
+| 领域设计与代码设计（`cgf-coding-design-phase`、`cgf-coding-code-design`） | `doc/design/`、`contracts/`（多端按需） | 持久 |
+| 代码实现计划（`cgf-coding-code-design`、`cgf-coding-implementation`） | `doc/code_plan/` | 持久 |
+| 测试与代码评审（`cgf-coding-testing-and-review`） | `.pro_workflow/testing_and_review/` | 临时（闭环后清理） |
+| 构建、部署与运行记录（`cgf-coding-deployment-and-ops`） | `doc/deployment_and_ops/` | 持久 |
 
 > 各阶段具体产出哪些文档、文件名模式以及格式与拆分约定，均由对应阶段 Skill 规定。
 

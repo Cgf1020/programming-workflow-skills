@@ -1,12 +1,12 @@
 ---
-name: project-init-cgf
+name: cgf-coding-project-init
 description: Initialize and record stable project constraints into root AGENTS.md and README.md, and optionally scaffold directory layout. ONLY use when the user explicitly asks to initialize, audit, or refresh a project (项目初始化、固定条件初始化、初始化目录、更新 AGENTS.md 约束). Never auto-trigger on normal coding tasks.
 disable-model-invocation: true
 ---
 
 # 项目固定条件与目录初始化
 
-先加载并遵循 `workflow-core-cgf`（不支持嵌套激活时读取 [全局工作流](../workflow-core-cgf/SKILL.md)）。
+先加载并遵循 `cgf-coding-workflow-core`（不支持嵌套激活时读取 [全局工作流](../cgf-coding-workflow-core/SKILL.md)）。
 
 ## 职责与执行方式
 
@@ -19,7 +19,7 @@ disable-model-invocation: true
 - **明确规范**：
   - **证据优先**：只采信仓库已有配置与文档中仍适用的事实，**不把当前机器的临时环境当成项目约束**。
   - **缺项一次问清**：文件查不到但实质影响后续开发的关键缺项，**一次性向用户询问**；未确认项标为 `待确认`，绝不猜测填充。
-  - **按需创建目录布局**：结合仓库现状与用户描述，参照 [目录文件布局](../workflow-core-cgf/references/project-artifact-layout.md) 判断是否需要创建目录骨架：
+  - **按需创建目录布局**：结合仓库现状与用户描述，参照 [目录文件布局](../cgf-coding-workflow-core/references/project-artifact-layout.md) 判断是否需要创建目录骨架：
     - 已有成熟目录时**不搬动现有结构**，只记录既有目录约定（按需询问是否补齐 `doc/` 等工作流目录）；
     - 缺目录骨架且能判断项目形态/技术栈时，给出建议布局**向用户确认后再创建**（用户已明确指定并要求创建时直接执行）；
     - **AI 无法判断出布局时，如实向用户说明/询问；若仍无法确定或用户表示不用创建，则不创建目录。**

@@ -1,15 +1,15 @@
 ---
-name: design-phase-cgf
+name: cgf-coding-design-phase
 description: Produce focused product and system design for HLD (technical solution & architecture), interaction, UI visual presentation, database, and security. Use when requirements need domain-level design or technical architecture decisions before code design or implementation (系统设计、技术方案、架构设计、HLD、概要设计、交互设计、UI设计、数据库设计、安全设计).
 ---
 
 # 系统与领域设计
 
-先加载并遵循 `workflow-core-cgf`（不支持嵌套激活时读取 [全局工作流](../workflow-core-cgf/SKILL.md)）。
+先加载并遵循 `cgf-coding-workflow-core`（不支持嵌套激活时读取 [全局工作流](../cgf-coding-workflow-core/SKILL.md)）。
 
 ## 职责与执行方式
 
-- **职责边界**：负责产品与系统级领域设计——**交互、UI 视觉、系统宏观架构、数据库、安全**。只展开本次需求涉及的领域，无关领域直接跳过，不建空文档；**不写产品代码，不做代码级类/函数契约与实施任务切片**（交由 `code-design-cgf`）。
+- **职责边界**：负责产品与系统级领域设计——**交互、UI 视觉、系统宏观架构、数据库、安全**。只展开本次需求涉及的领域，无关领域直接跳过，不建空文档；**不写产品代码，不做代码级类/函数契约与实施任务切片**（交由 `cgf-coding-code-design`）。
 - **适用外部能力（全局 §5）**：交互原型、UI/前端设计、系统架构/绘图、数据库建模、威胁建模/安全设计类 Skill、插件或工具。
 
 ## 1. 前置准备与拆分红线
@@ -57,7 +57,7 @@ description: Produce focused product and system design for HLD (technical soluti
 ## 3. 自检、评审节奏与阶段流转
 
 - **需求覆盖自检（落盘必做）**：对照上游需求文档逐项核查核心流程、异常/权限边界与验收条件均已落到对应领域设计中，各领域文档之间无冲突。
-- **落盘规范**：按 [目录文件布局](../workflow-core-cgf/references/project-artifact-layout.md) 存入 `doc/design/`，写明设计依据、假设与待确认项。
+- **落盘规范**：按 [目录文件布局](../cgf-coding-workflow-core/references/project-artifact-layout.md) 存入 `doc/design/`，写明设计依据、假设与待确认项。
 - **模式流转（遵循全局 §1.3、§3）**：
   - **协作模式（默认）**：涉及重大技术选型或架构分叉时，**先就关键方案比选请用户拍板，再落盘交付完整正式 HLD**；其余小型设计一次性交付，强耦合设计分批交付评审。
-  - **全自动托管模式**：重大技术分叉按“沿用既有架构 + 最简稳健可逆”自主拍板并在文档记录 `自动决策与假设`；完成需求覆盖自检并落盘后**不暂停等待人工评审，直接转入 `code-design-cgf`**。
+  - **全自动托管模式**：重大技术分叉按“沿用既有架构 + 最简稳健可逆”自主拍板并在文档记录 `自动决策与假设`；完成需求覆盖自检并落盘后**不暂停等待人工评审，直接转入 `cgf-coding-code-design`**。
