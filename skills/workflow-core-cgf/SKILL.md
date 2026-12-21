@@ -25,8 +25,8 @@ description: Shared global rules, phase routing, dual-mode execution (interactiv
 | --- | --- |
 | `project-init-cgf` | **仅显式触发**：初始化或重整项目固定条件与初始目录骨架，写入 `AGENTS.md` 与 `README.md` |
 | `requirements-analysis-cgf` | 需求模糊、变更或全自动交付起点：澄清目标、场景、规则与验收条件 |
-| `design-phase-cgf` | 需产品/系统级决策时：交互、UI 视觉、宏观架构、数据库与安全领域设计 |
-| `code-design-cgf` | 跨模块、复杂状态、高风险变更或代码结构级返修：模块结构、接口契约、状态流与垂直切片 |
+| `design-phase-cgf` | 需产品/系统级决策时：HLD（技术方案与概要架构）、交互、UI 视觉、数据库与安全领域设计 |
+| `code-design-cgf` | 跨模块、复杂状态、高风险变更或代码结构级返修：模块契约、LLD（按需）、状态流与垂直切片 |
 | `implementation-cgf` | 编写、修改、重构代码，修 Bug 及处理评审/冒烟返修 |
 | `testing-and-review-cgf` | 独立测试、深度代码评审与 `PASS / FAIL` 内环质量闸门（**默认不改产品代码**） |
 | `deployment-and-ops-cgf` | 构建打包、环境密钥核对、迁移、部署与运行态冒烟验证（外环闸门） |
@@ -37,7 +37,7 @@ description: Shared global rules, phase routing, dual-mode execution (interactiv
 需求 (requirements-analysis-cgf) → 领域设计 (design-phase-cgf，按需 + 需求覆盖自检)
   ↓
 【内环：编码质量闭环】
-  1. 拆分切片 (code-design-cgf；单一局部小改动可由 implementation-cgf 简述后直写)
+  1. 拆分切片 (code-design-cgf；未命中其进入门槛时，由 implementation-cgf 简述后直写)
   2. 编码实现 (implementation-cgf)
   3. 独立测试与评审 (testing-and-review-cgf)
      ├── FAIL（局部缺陷）→ 回第 2 步修复 → 回第 3 步复验
@@ -64,6 +64,7 @@ description: Shared global rules, phase routing, dual-mode execution (interactiv
 - **优先调已有能力，无则自由发挥**：各阶段执行前先检查当前环境是否已有同类 Skill、插件、MCP 或子代理（本套 `-cgf` 除外）；**有则调用最贴合的一个，没有则由模型按大方向与规范自主发挥**。
 - **不擅自安装**：只用已就绪能力；缺失高价值工具时可顺带推荐，未经同意不自行安装。
 - **约束优先级**：用户明确指令 > 项目 `AGENTS.md` 与既有规范 > 本工作流的阶段边界、硬规范与产物约定 > 外部能力自带的默认流程与模板。
+- **常驻注入型外部规则**：即使外部插件/工具通过全局 hook 或默认配置自动注入纪律规则，也须服从上述优先级——不得接管阶段路由与 `PASS / FAIL` 判定；全自动托管模式下不得因外部规则触发额外需求反问（倾向质疑需求时改为记录 `自动决策与假设`）；不得裁减必需测试、不可信边界校验、安全底线或明确要求的性能实测；派生独立审查子代理时仍仅传验收基线与变更范围。
 - **结果核实与格式归一**：无论外部能力还是模型自产，均须核实事实与源码依据、剔除越界内容，并严格按本工作流规定的结构、拆分与路径落盘；外部 Skill 仅在影响复现时简要注明名称。
 
 ## 6. 跨 Agent 加载、交接与目录布局

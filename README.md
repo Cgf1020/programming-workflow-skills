@@ -13,8 +13,8 @@
 | `workflow-core-cgf` | `skills/workflow-core-cgf/SKILL.md` | 全局工作流原则、双运行模式（协作 / 全自动托管）、双层质量闭环与目录文件布局（单一事实源） |
 | `project-init-cgf` | `skills/project-init-cgf/SKILL.md` | 盘点并记录项目稳定约束到根目录 `AGENTS.md` 与 `README.md`（仅显式触发） |
 | `requirements-analysis-cgf` | `skills/requirements-analysis-cgf/SKILL.md` | 澄清目标、场景、范围、规则与验收条件，输出 `.md` 需求文档及按需 `.html` 原型 |
-| `design-phase-cgf` | `skills/design-phase-cgf/SKILL.md` | 交互、UI 视觉展示、系统宏观架构、数据库与安全领域设计 |
-| `code-design-cgf` | `skills/code-design-cgf/SKILL.md` | 模块结构、接口契约、内部状态流与可独立验证的垂直切片，维护 `doc/code_plan/` |
+| `design-phase-cgf` | `skills/design-phase-cgf/SKILL.md` | HLD（技术方案与概要架构）、交互、UI 视觉展示、数据库与安全领域设计 |
+| `code-design-cgf` | `skills/code-design-cgf/SKILL.md` | 模块契约、LLD（详细设计，按需）、内部状态流与可独立验证的垂直切片，维护 `doc/code_plan/` |
 | `implementation-cgf` | `skills/implementation-cgf/SKILL.md` | 高质量编码、开发者自测、Bug 修复与评审返修 |
 | `testing-and-review-cgf` | `skills/testing-and-review-cgf/SKILL.md` | 独立测试验证、深度代码评审与 `PASS / FAIL` 质量闸门判定 |
 | `deployment-and-ops-cgf` | `skills/deployment-and-ops-cgf/SKILL.md` | 构建打包、环境密钥核对、迁移、部署与运行态冒烟验证 |

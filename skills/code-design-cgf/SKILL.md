@@ -1,6 +1,6 @@
 ---
 name: code-design-cgf
-description: Turn a feature, cross-module change, or design-level review finding into clean code-level contracts and executable vertical slices before implementation. Use when planning a multi-file/cross-module feature, complex state flow, refactor, or fixing design-level review issues (代码设计、模块拆分、接口契约、任务切片、开发计划).
+description: Turn a feature, cross-module change, or design-level review finding into clean code-level contracts (LLD) and executable vertical slices before implementation. Use when planning a multi-file/cross-module feature, complex state flow, refactor, or fixing design-level review issues (代码设计、LLD、详细设计、模块拆分、接口契约、任务切片、开发计划).
 ---
 
 # 代码设计与任务拆分
@@ -9,8 +9,9 @@ description: Turn a feature, cross-module change, or design-level review finding
 
 ## 职责与执行方式
 
-- **职责边界**：编码质量闭环的入口与结构级返修点——在既定需求与系统架构下，完成**代码模块边界、接口契约、关键状态流与可独立验收的任务切片**。**不写产品源码**；单一局部小改动直接跳过本 Skill 进 `implementation-cgf`。
-- **执行方式（全局 §5）**：环境中有开发规划、代码架构设计或对应技术栈模式类 Skill / 工具时优先调用；**没有则由模型探查现有代码库风格后自主发挥**。产出必须符合以下规范与写法。
+- **职责边界**：编码质量闭环的入口与结构级返修点——在既定需求与系统架构下，完成**代码模块边界、接口契约、关键状态流与可独立验收的任务切片**。**不写产品源码**。
+- **进入与跳过门槛**：命中任一条件即进入本 Skill——① 涉及跨模块/多端接口或公共契约变更；② 涉及复杂状态机、并发同步、线程上下文或对象所有权归属；③ 需拆分为 ≥2 个可独立验收的垂直切片（含多子代理并行）；④ 协作模式下用户希望先审方案/计划再编码；⑤ 评审或构建冒烟回流的结构级缺陷。均未命中时直接跳过本 Skill 进入 `implementation-cgf`。
+- **适用外部能力（全局 §5）**：开发规划、代码架构设计或对应技术栈模式类 Skill、工具或子代理。
 
 ## 1. 大方向与明确规范
 
@@ -27,8 +28,9 @@ description: Turn a feature, cross-module change, or design-level review finding
 路径与命名遵循 [目录文件布局](../workflow-core-cgf/references/project-artifact-layout.md)：
 
 - **表达规范**：契约与状态流统一用**简短类型/函数签名、模块职责表、状态转换表和流程图**表达，**禁止写大段逐行伪代码**。
-- **实施计划与任务清单**（中型及以上或多步推进任务必选，落盘 `doc/code_plan/<feature>.md`）：
+- **实施计划与任务清单**（中型及以上或多步推进任务必选，落盘 `doc/code_plan/<feature>.md`；大型多端特性可拆为 `doc/code_plan/<feature>/` 分端清单）：
   - 每个切片明确写出：`前置依赖`、`交付能力`、`涉及文件/模块`、`关键契约或约束`、`具体验收测试点`；
   - 每项带 `状态`（`未开始 / 进行中 / 阻塞 / 已完成 / 跳过`）与 `验收证据` 栏，供后续实施与评审闭环持续更新。
-- **代码详细设计文档**（按需，落盘 `doc/design/<feature>-code-design.md`）：仅当模块契约、复杂状态机或核心抽象值得长期沉淀时单独成文；否则直接精炼包含在 `doc/code_plan/` 中。
+- **跨端接口契约**（多端按需，落盘 `contracts/`，如 `openapi/`、`proto/`）：使用 OpenAPI / Protobuf / JSON Schema 等机器契约，作为后端与各客户端共同对齐的单一事实源。
+- **LLD（代码详细设计，按需独立，落盘 `doc/design/<feature>-lld.md`）**：进入本 Skill 后，涉及跨模块/多端契约、复杂状态机、并发/锁/所有权或核心数据结构与算法且值得长期沉淀时独立成文（仅简单切片拆分仍精炼包含在 `doc/code_plan/` 中）。内容写清：模块边界与职责、对外接口/类型签名与契约、关键数据结构与状态转换表/时序图、错误语义与边界策略、并发/锁与对象所有权、上游 HLD 链接；已生成独立 LLD 时，LLD 为稳定设计的单一事实源，`doc/code_plan/` 仅通过链接引用并维护切片依赖、状态与验收证据，不双向复制正文。
 - **流转出口**：设计与切片就绪后，交由 `implementation-cgf` 按切片顺序实施。

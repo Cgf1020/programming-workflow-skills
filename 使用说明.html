@@ -47,8 +47,8 @@
       <tbody>
         <tr><td><code>project-init-cgf</code></td><td>初始化或重整项目固定条件</td><td>盘点语言/工具链/运行目标/硬约束，写入根目录 <code>AGENTS.md</code> 与 <code>README.md</code></td></tr>
         <tr><td><code>requirements-analysis-cgf</code></td><td>需求模糊、变更或需需求基线</td><td>澄清场景、规则与可验证验收条件；产出独立 <code>.md</code> 需求/SRS 及按需独立 <code>.html</code> 交互原型</td></tr>
-        <tr><td><code>design-phase-cgf</code></td><td>需要交互、UI、系统宏观架构、数据库或安全设计</td><td>结合既有源码做需求驱动的领域设计（技术栈、子系统边界、交互/UI 独立文档、数据库独立文档）</td></tr>
-        <tr><td><code>code-design-cgf</code></td><td>跨模块、复杂状态、高风险变更或代码结构级返修</td><td>在既定系统架构下定义代码模块结构、接口契约、内部状态流、测试接缝与垂直切片，维护 <code>doc/code_plan/</code></td></tr>
+        <tr><td><code>design-phase-cgf</code></td><td>需要交互、UI、HLD（技术方案与宏观架构）、数据库或安全设计</td><td>结合既有源码做需求驱动的领域设计（HLD 技术方案与多方案比选、交互/UI 独立文档、数据库独立文档）</td></tr>
+        <tr><td><code>code-design-cgf</code></td><td>跨模块、复杂状态、高风险变更或代码结构级返修</td><td>在既定系统架构下定义代码模块结构、接口契约、LLD（详细设计，按需）、内部状态流、测试接缝与垂直切片，维护 <code>doc/code_plan/</code></td></tr>
         <tr><td><code>implementation-cgf</code></td><td>写代码、修 Bug、重构、执行评审返修</td><td>遵循编码质量红线实现代码，完成 <code>lint / typecheck / build / 针对性测试</code> 开发者自测</td></tr>
         <tr><td><code>testing-and-review-cgf</code></td><td>独立测试验收、深度代码评审、质量闸门判定</td><td>执行完整/回归测试与 Diff 缺陷评审（Blocker/Major/Minor），驱动返修闭环直至 PASS；默认不改代码</td></tr>
         <tr><td><code>deployment-and-ops-cgf</code></td><td>构建打包、环境密钥核对、迁移、部署与冒烟</td><td>验证预期 commit 制品、授权执行发布与迁移、检查目标环境冒烟/健康与日志</td></tr>
@@ -78,7 +78,7 @@
       <li>需求规格 / PRD / SRS：轻量/单一特性放 <code>doc/specs/</code>，正式需求基线（PRD/MRD/SRS）放 <code>doc/requirements/</code>（默认独立 <code>.md</code>，不互相合并）</li>
       <li>HTML 交互原型：<code>doc/requirements/prototypes/</code>（独立 <code>.html</code>，由需求文档链接）</li>
       <li>市场/竞品调研：默认写入需求文档“调研结论”章节，篇幅大时独立存放 <code>doc/requirements/research/</code></li>
-      <li>领域设计（交互/UI/架构/数据库/安全）与代码详细设计：<code>doc/design/</code>（默认 <code>.md</code>；交互与 UI 独立，数据库独立）</li>
+      <li>领域设计（HLD 概要设计、交互/UI/数据库/安全）与 LLD 详细设计：<code>doc/design/</code>（默认 <code>.md</code>；交互与 UI 独立，数据库独立）</li>
       <li>代码实现计划与任务状态：<code>doc/code_plan/</code>（持久 <code>.md</code>，记录切片、状态与验收证据）</li>
       <li>临时测试与审查报告：<code>.pro_workflow/testing_and_review/</code>（闭环 PASS 后清理）</li>
       <li>构建、部署与运行记录：<code>doc/deployment_and_ops/</code>（按需留档，严禁含密钥）</li>
