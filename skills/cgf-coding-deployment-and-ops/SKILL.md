@@ -1,31 +1,30 @@
 ---
 name: cgf-coding-deployment-and-ops
-description: Prepare and verify builds, packages, environment/secret config, database migrations, deployments, smoke tests, and operational readiness. Use when building release artifacts, checking env/secrets, running migrations, deploying, or verifying live services (构建打包、发布部署、数据库迁移、环境配置、冒烟验证).
+description: Deploy beyond the local machine with explicit authorization: remote/staging/prod deployment, database migrations, release publishing, env/secret checks, commit-artifact verification, and live smoke/health/log checks. Use for deployments, migrations, releases, or live checks (发布部署、数据库迁移、对外发版、环境密钥核对、线上冒烟). Local build/smoke belongs to cgf-coding-testing-and-review.
 ---
 
-# 构建、部署与运行验证
+# 部署、迁移与运行验证
 
-先加载并遵循 `cgf-coding-workflow-core`（不支持嵌套激活时读取 [全局工作流](../cgf-coding-workflow-core/SKILL.md)）。
+<!-- cgf-common:start -->
+> **公共约定**（单 Skill 独立生效）：
+> 1. **约束与模式**：先读 `AGENTS.md`（不另建 `CLAUDE.md`/`GEMINI.md`），区分事实/假设/待确认。默认**协作模式**（关键分叉用原生选择工具确认）；用户要求“全自动交付/不用问我直接做完”时为**托管模式**（不中途提问，按“顺应既有工程+最简稳健可逆”拍板并记入「自动决策与假设」）。
+> 2. **分级与闭环**：S 单点直做（不建任务目录）；M 多文件/多切片/仓内接口 → `design` 出 `plan.md` → 闭环；L 为 0→1、需求模糊、对外或跨端契约、改造重构或架构分叉 → `requirements` → `design` → 闭环。闭环 = `implementation` ↔ `testing-and-review` → PASS 归档回写。超档即升级。
+> 3. **产物位置**：M/L 或实际发布落盘到 `doc/changes/<yyyymmdd>-<feature>/`（同特性尚无 `plan.md` 或未全完成时复用；历史旧目录如 `doc/code_plan/` 原位保留不搬，新任务默认走 `doc/changes/`，除非 `AGENTS.md`/用户另行指定）；长期现状只在 `AGENTS.md`/`README.md`/`doc/architecture.md`/`doc/design/`/`contracts/`。文档禁含密钥。
+> 4. **红线与工具**：生产发布、对外发版、远端/破坏性迁移、超出本次授权范围删改 `AGENTS.md` 既有硬约束，均须用户明确授权；同一阻塞问题经 **3 轮修复复验** 仍失败（或单任务总返修超 6 轮）即熔断停机并汇报。可用专项工具直接调用、不擅自安装，冲突以本工作流边界与门禁为准。
+<!-- cgf-common:end -->
 
-## 职责与执行方式
+## 职责
 
-- **职责边界**：按项目既有发布体系完成配置与密钥核对、数据库迁移、构建打包、部署上线及运行态冒烟验证（无部署环境的 CLI、库和离线脚本只做适用的构建打包与运行校验）。
-- **适用外部能力（全局 §5）**：目标云平台、容器、CI/CD、数据库迁移类 Skill、插件或 MCP（无则依据项目 `README.md`、构建配置与发布脚本完成）。
+仅负责**本机以外**的环境：远端/测试/生产部署、数据库迁移、对外发版与线上冒烟。沿用项目既有发布体系（`README.md`、CI/CD、发布脚本），只执行所需环节，不擅自更换发布体系。存在本次任务目录时，先读 `database.md`、`design.md` 与 `plan.md` 中的迁移顺序与兼容要求。本地构建、打包与冒烟由 `cgf-coding-testing-and-review` 负责。
 
-## 1. 大方向与明确规范
+## 1. 硬规范
 
-- **大方向**：严格顺应项目既有构建、容器与发布流程，按依赖顺序只执行本次所需的环节，不擅自替换发布体系，不对 CLI/库强加服务健康端点。
-- **明确安全与运维红线**：
-  - **环境授权与高危前置审阅**：
-    - **自动执行安全边界**：全自动托管模式默认只自动执行**本地构建打包、制品校验与本地运行态/冒烟验证**（如本地进程/容器启动、CLI 实跑、健康检查）；若用户启动指令中已明确指定并授权了特定测试环境，可按授权执行到该环境的部署与冒烟。
-    - **绝对人工审批红线**：未经明确授权的远端部署、**生产发布、对外发版、远端或破坏性数据库迁移及任何不可逆操作**，即使在全自动托管模式下也**严禁自动执行**——必须停在安全边界，列出 `目标环境、版本/制品、变更内容、预期影响、回滚或前向恢复方案` 等待用户明确同意（有 `down` 脚本不等于可安全回滚，须结合兼容性与备份评估）。
-  - **密钥零泄露**：只核对配置/环境变量名与就绪状态，**严禁在对话、日志、文档或仓库中输出、复制或保存任何真实密钥、Token、密码及含凭据连接串**；不擅自轮换生产密钥。
-  - **制品一致、外环回流与故障止损**：
-    - 正式发版制品必须严格对应预期 Git commit（禁止拿未提交的本地修改冒充已发布 commit；本地开发期构建冒烟验证须在记录中注明工作区状态）；外部工具返回状态须与真实命令/健康信号交叉核验。
-    - **外环闭环回流（全局 §3）**：若本地构建打包或运行态冒烟发现代码、配置或构建脚本缺陷，自动回流内环（`cgf-coding-implementation` / `cgf-coding-code-design` 修复 → `cgf-coding-testing-and-review` 复验 → 回到本 Skill 重跑构建与冒烟）；**同一阻塞问题连续回流 3 轮仍失败**或因缺少外部密钥/环境权限阻塞时立即熔断停机并汇报。
-    - 远端部署或冒烟异常时立即停止放量并保留日志证据，未获明确授权不擅自执行破坏性回滚。
+- **前置审阅与授权**：仅部署到用户明确指定并授权的环境。涉及生产发布、对外发版、远端或破坏性迁移等不可逆操作，执行前须列出 `目标环境`、`版本/制品`、`变更内容`、`预期影响`、`回滚或前向恢复方案`（有 `down` 脚本不等于可安全回滚，须结合数据兼容与备份评估），等用户明确同意。
+- **提交与制品一致**：发布制品必须严格对应预期 Git commit；**若工作区仍有未提交改动（含归档回写改动），停止发布并提示用户提交/推送（或经明确授权后提交）**，严禁用未提交本地修改冒充已发布版本。外部工具状态须与真实命令输出、健康信号交叉核验。
+- **密钥零泄露**：只核对配置/环境变量**名称**与就绪状态，严禁输出、复制或保存真实密钥、Token、密码与含凭据连接串；不擅自轮换生产密钥；缺凭据或权限时停下汇报。
+- **故障止损与回流**：部署或冒烟异常立即停止放量并留日志证据，未获授权不做破坏性回滚。代码/配置缺陷交 `cgf-coding-implementation`，Schema/迁移方案缺陷交 `cgf-coding-design`，均须经 `cgf-coding-testing-and-review` 复验；**返修产生新 commit 后，生产发布或远端迁移须重新列出上述 5 项清单并获取二次授权**。同一阻塞问题远端部署最多尝试 3 轮，超限按熔断停机汇报。
 
-## 2. 要什么 & 怎么写
+## 2. 产出
 
-- **汇报与留档位置**：轻量只读检查直接在对话汇报；实际执行迁移/发布或用户要求留档时，按 [目录文件布局](../cgf-coding-workflow-core/references/project-artifact-layout.md) 写入 `doc/deployment_and_ops/<feature>.md`。
-- **记录写法与收尾**：全程脱敏，仅写本次适用项——`目标环境与版本`、`对应 commit 或工作区状态与制品标识`、`脱敏配置与迁移准备结论`、`实际执行命令与结果`、`运行态冒烟/健康/日志证据`、`未完成项与遗留风险`；完成后同步更新关联 `doc/code_plan/` 与 `README.md`（如适用）。全自动托管模式收尾时汇总输出全部生成文档路径、`自动决策与假设` 清单及双层闭环验证结果。
+- **记录**：只读检查直接对话汇报；实际执行迁移或发布时写入 `release.md`（多轮重试在同一文件追加），全程脱敏，只写适用项：`目标环境与版本`、`commit 与制品标识`、`配置与迁移结论`、`实跑命令与结果`、`冒烟/健康/日志证据`、`遗留风险`；单次交付汇报附**本次使用的 skills**。
+- **收尾**：存在 `plan.md` 时补充发布结论；部署方式有长期变化时同步更新 `README.md`。

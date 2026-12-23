@@ -1,41 +1,40 @@
 # programming-workflow-skills
 
-个人全栈软件工程编程工作流 Skills 集合，覆盖从项目固定条件初始化、需求分析、领域设计、代码设计与切片、编程实现、独立测试与评审闭环到构建部署与运行验证的完整交付链路。
+个人全栈软件工程编程工作流 Skills 集合（v2.0）：采用 **7 个自包含 Skill**（1 编排入口 + 5 独立阶段 + 1 显式初始化），覆盖从项目固定条件初始化、需求分析、分层设计与切片、编程实现、独立测试评审与交付级本地冒烟、归档回写，到授权远端部署的完整交付链路。
 
-本仓库采用**一套 `skills/` 单一事实源资产 + 多平台原生 Manifest** 的目录结构，可同时被 **Gemini CLI、Antigravity、OpenAI Codex、Cursor、Claude Code、GitHub Copilot** 以及 **`npx skills`** 生态加载。
+本仓库采用**一套 `skills/` 单一事实源资产 + 多平台原生 Manifest** 的目录结构，可同时被 **Gemini CLI、Antigravity、OpenAI Codex、Cursor、Claude Code、GitHub Copilot** 以及 **`npx skills`** 生态加载。每个阶段 Skill 均自带统一的公共约定，**支持单独使用或按需部分安装**，无需强制预加载编排 Skill。
 
 ---
 
-## 包含的 Skills
+## 包含的 Skills（7 个）
 
 | Skill | 路径 | 核心职责 |
 | --- | --- | --- |
-| `cgf-coding-workflow-core` | `skills/cgf-coding-workflow-core/SKILL.md` | 全局工作流原则、双运行模式（协作 / 全自动托管）、双层质量闭环与目录文件布局（单一事实源） |
-| `cgf-coding-project-init` | `skills/cgf-coding-project-init/SKILL.md` | 盘点并记录项目长期稳态约束与已落地目录现状到根目录 `AGENTS.md` 与 `README.md`（仅显式触发，不预建目录骨架，不写任务需求与重构计划） |
-| `cgf-coding-requirements-analysis` | `skills/cgf-coding-requirements-analysis/SKILL.md` | 澄清目标、场景、范围、规则与验收条件，输出 `.md` 需求文档及按需 `.html` 原型 |
-| `cgf-coding-design-phase` | `skills/cgf-coding-design-phase/SKILL.md` | HLD（技术方案与概要架构）、交互、UI 视觉展示、数据库与安全领域设计 |
-| `cgf-coding-code-design` | `skills/cgf-coding-code-design/SKILL.md` | 模块契约、LLD（详细设计，按需）、内部状态流与可独立验证的垂直切片，维护 `doc/code_plan/` |
-| `cgf-coding-implementation` | `skills/cgf-coding-implementation/SKILL.md` | 高质量编码、开发者自测、Bug 修复与评审返修 |
-| `cgf-coding-testing-and-review` | `skills/cgf-coding-testing-and-review/SKILL.md` | 独立测试验证、深度代码评审与 `PASS / FAIL` 质量闸门判定 |
-| `cgf-coding-deployment-and-ops` | `skills/cgf-coding-deployment-and-ops/SKILL.md` | 构建打包、环境密钥核对、迁移、部署与运行态冒烟验证 |
+| `cgf-coding-workflow` | [skills/cgf-coding-workflow/SKILL.md](skills/cgf-coding-workflow/SKILL.md) | 编排入口：S/M/L 规模路由、协作/全自动托管模式、单闭环（含 3 轮熔断）、归档回写与交付汇总（含本次使用的 skills）；仅端到端/托管/不确定路径时加载 |
+| `cgf-coding-project-init` | [skills/cgf-coding-project-init/SKILL.md](skills/cgf-coding-project-init/SKILL.md) | **仅显式触发**：初始化或刷新根目录 `AGENTS.md` 与 `README.md` 中的长期稳态约束与已落地目录现状（不预建目录骨架，不写任务需求与重构计划） |
+| `cgf-coding-requirements-analysis` | [skills/cgf-coding-requirements-analysis/SKILL.md](skills/cgf-coding-requirements-analysis/SKILL.md) | 黑盒视角澄清需求、规则与可验证验收条件，支持改造型需求兼容基线，按需产出 `spec.md`、`spec-srs.md` 与 `prototype.html` |
+| `cgf-coding-design` | [skills/cgf-coding-design/SKILL.md](skills/cgf-coding-design/SKILL.md) | 分层设计（D1 计划 `plan.md` / D2 代码契约 LLD / D3 HLD 与领域设计）；交互/UI、数据库、安全、实时并发、重构迁移与仓库布局规范按需加载 |
+| `cgf-coding-implementation` | [skills/cgf-coding-implementation/SKILL.md](skills/cgf-coding-implementation/SKILL.md) | 高质量编码、Bug 修复、重构切片与评审返修，**始终执行最小自测**（构建 + 受影响测试）；性能热点与 C/C++ 规范按需加载 |
+| `cgf-coding-testing-and-review` | [skills/cgf-coding-testing-and-review/SKILL.md](skills/cgf-coding-testing-and-review/SKILL.md) | 独立质量闸门：全量/回归测试、证据驱动 Diff 评审（Blocker/Major/Minor）、改造行为基线核对，以及端到端/托管模式下的交付级本地构建打包与运行冒烟 |
+| `cgf-coding-deployment-and-ops` | [skills/cgf-coding-deployment-and-ops/SKILL.md](skills/cgf-coding-deployment-and-ops/SKILL.md) | **仅本机以外环境**：需明确授权的远端/测试/生产部署、数据库迁移、对外发版、密钥核对与线上冒烟验证 |
 
-> 若通过 `npx skills add` 仅按需挑选部分阶段 Skill 安装，请务必同时勾选 `cgf-coding-workflow-core`，否则无法读取全局规范与目录布局定义。
+完整场景指南、改造实战路径与两层文档模型请直接打开根目录 [使用说明.html](使用说明.html)。
 
-完整流程说明也可直接打开根目录的 `使用说明.html` 查看。
+---
 
-> **项目指令文件**：所有 Agent 统一读取项目根目录 `AGENTS.md`，不另建 `CLAUDE.md` 或 `GEMINI.md`。
+## 核心设计
 
-> **工作流定位与能力复用**：本套 Skills 只规定**阶段路由、大方向、明确的硬规范，以及要交付什么、怎么写、存哪里**；各阶段具体工作（需求澄清与调研、交互/UI/架构/数据库/安全设计、代码结构规划、特定技术栈编码、测试审查、构建部署等），当前 Agent 有自带或已安装的同类 Skill / 工具就优先调用，没有就由模型在大方向与规范下自主发挥，最终统一按约定格式与路径落盘（见 `cgf-coding-workflow-core` §5）。不会擅自安装新 Skill。
-
-> **双运行模式（支持一句话全程托管自动交付）**：默认采用**协作模式**（关键产品/技术分叉停下来问你）；当你明确指示“**全程自动交付 / 不用问我直接做完**”时，切换为**全自动托管模式**——未明分叉自主选最简稳健方案并记录 `自动决策与假设`，自动串联 `需求 → 按需领域设计（含覆盖自检） → 编码内环 → 本地构建打包与运行冒烟外环` 直至全绿（同一卡点连续 3 轮失败自动熔断停机；生产发布与破坏性迁移等高危操作始终保留人工审批拦截）。
-
-> **已有代码改造 / 重构迁移类项目怎么用**（如去框架、转动态库、重组目录）：将**长期固定条件**与**本次改造目标**拆开推进——① 先跑 `cgf-coding-project-init` 只记录长期工程红线与当前目录现状到 `AGENTS.md`（不写接口映射、重构蓝图与文件删改清单）；② 再把改造目标交由 `cgf-coding-requirements-analysis` → `cgf-coding-design-phase` / `cgf-coding-code-design` 产出需求、对外接口设计、目标目录划分与 `doc/code_plan/` 删改迁移切片；③ 闭环重构落地后，再轻量刷新 `AGENTS.md` 的最终目录约定与 `README.md` 构建命令。完整分步说明与提问示例见 `使用说明.html`。
+- **自包含与按需加载**：每个阶段 Skill 顶部内嵌同一段公共约定（由 `scripts/validate.mjs` 保证一致），不再强依赖前置加载总纲；领域规范与热点优化拆为 `references/` 按需读取。
+- **S / M / L 统一分级**：S 级单点改动直进 `implementation`；M 级多文件先出 `plan.md`；L 级（0→1、跨端/公共契约、需求模糊、改造重构）走全链路；叠加「改造标记」时启用行为基线与渐进迁移规范。
+- **单闭环 + 归档回写**：实现阶段始终完成最小自测；独立测试、Diff 评审与交付级本地冒烟收敛在一个闭环（同一卡点经 3 轮修复复验仍失败或总返修超 6 轮熔断）；PASS 后自动将已落地的目录、构建命令与长期约束回写 `AGENTS.md`、`README.md` 与长期文档。
+- **两层文档模型**：长期现状在 `AGENTS.md`、`README.md`、`doc/architecture.md`、`doc/design/`、`contracts/`；单次任务的 `spec.md`、`design.md`、`plan.md`、`review.md`、`release.md` 统一收在 `doc/changes/<yyyymmdd>-<feature>/`（历史旧目录原位保留不搬迁，新任务默认走 `doc/changes/`，除非 `AGENTS.md` 或用户另有指定）。
+- **单一项目指令文件**：所有 Agent 统一读取根目录 `AGENTS.md`，不另建 `CLAUDE.md` 或 `GEMINI.md`。
 
 ---
 
 ## 安装与加载方式
 
-### 方式一：通过 `npx skills` 通用安装（推荐按需选取或跨工具分发）
+### 方式一：通过 `npx skills` 通用安装（支持全量或按需挑选）
 
 适用于支持开放 Agent Skills 规范的所有客户端（Gemini CLI、Codex、Cursor、Claude Code、Copilot 等）：
 
@@ -99,7 +98,7 @@ npx skills add Cgf1020/programming-workflow-skills -a codex -g
 npx skills add ./ -a codex -g
 ```
 
-> 仓库同时提供了 `.codex-plugin/plugin.json` 与 `.agents/plugins/marketplace.json` 插件清单（且 `cgf-coding-project-init` 已附带 `agents/openai.yaml` 禁止隐式触发）。若使用 Codex 原生插件市场安装，请以当前版本 Codex CLI 的实际插件子命令为准。
+> 仓库同时提供 `.codex-plugin/plugin.json` 与 `.agents/plugins/marketplace.json`（`cgf-coding-project-init` 附带 `agents/openai.yaml` 禁止隐式触发）。
 
 #### 4. Cursor
 推荐使用 `npx skills` 安装到 `.cursor/skills/`，或作为 Cursor 原生插件加载：
@@ -115,7 +114,7 @@ npx skills add Cgf1020/programming-workflow-skills -a cursor -g
 npx skills add ./ -a cursor -g
 ```
 
-> 仓库已提供 `.cursor-plugin/plugin.json` 与 `.cursor-plugin/marketplace.json`：也可在 Cursor 插件市场中将该仓库作为自定义插件源添加，或克隆/软链接到 Cursor 本地插件目录（如 `~/.cursor/plugins/local/programming-workflow-skills`，具体路径以当前 Cursor 版本为准）。
+> 仓库已提供 `.cursor-plugin/plugin.json` 与 `.cursor-plugin/marketplace.json`，也可在 Cursor 插件市场中将该仓库作为自定义插件源添加。
 
 #### 5. Claude Code / GitHub Copilot
 仓库已同步提供 `.claude-plugin/plugin.json` 与 `.claude-plugin/marketplace.json`：
@@ -134,11 +133,7 @@ copilot plugin install programming-workflow-skills@programming-workflow
 
 ## 日常维护与校验
 
-全局工作流规范与目录约定**全仓库仅维护一份**，无需任何同步脚本：
-- [skills/cgf-coding-workflow-core/SKILL.md](skills/cgf-coding-workflow-core/SKILL.md)
-- [skills/cgf-coding-workflow-core/references/project-artifact-layout.md](skills/cgf-coding-workflow-core/references/project-artifact-layout.md)
-
-修改规则或增删 Skill 后，推送前运行校验脚本检查 `cgf-coding-workflow-core` 唯一性、YAML frontmatter（含 1024 字符上限）、`cgf-coding-project-init` Codex 显式触发配置、相对链接、8 份平台清单格式与版本号一致性：
+修改规则、公共约定或增删参考文件后，推送前运行校验脚本检查 7 个 Skill 完整性、公共约定块完全一致、无遗留旧引用、YAML frontmatter（含 1024 字符上限）、`cgf-coding-project-init` 显式触发配置、相对链接、以及 8 份平台清单格式与版本号一致性：
 
 ```bash
 node scripts/validate.mjs

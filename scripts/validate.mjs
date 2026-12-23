@@ -18,6 +18,26 @@ const MANIFEST_PATHS = [
   '.claude-plugin/marketplace.json',
 ];
 
+const EXPECTED_SKILLS = [
+  'cgf-coding-deployment-and-ops',
+  'cgf-coding-design',
+  'cgf-coding-implementation',
+  'cgf-coding-project-init',
+  'cgf-coding-requirements-analysis',
+  'cgf-coding-testing-and-review',
+  'cgf-coding-workflow',
+];
+
+const FORBIDDEN_LEGACY_REFS = [
+  'cgf-coding-workflow-core',
+  'cgf-coding-design-phase',
+  'cgf-coding-code-design',
+  'project-artifact-layout.md',
+];
+
+const COMMON_START = '<!-- cgf-common:start -->';
+const COMMON_END = '<!-- cgf-common:end -->';
+
 function getSkillDirs() {
   if (!fs.existsSync(SKILLS_DIR)) {
     throw new Error(`Missing skills directory: ${SKILLS_DIR}`);
@@ -61,6 +81,16 @@ function parseFrontmatter(content) {
     data[key] = value;
   }
   return data;
+}
+
+function extractCommonBlock(content) {
+  const normalized = content.replace(/\r\n/g, '\n');
+  const startIdx = normalized.indexOf(COMMON_START);
+  const endIdx = normalized.indexOf(COMMON_END);
+  if (startIdx === -1 || endIdx === -1 || endIdx <= startIdx) {
+    return null;
+  }
+  return normalized.slice(startIdx + COMMON_START.length, endIdx).trim();
 }
 
 function extractRelativeLinks(markdown) {
@@ -109,12 +139,19 @@ function validateManifests(errors) {
       errors.push(`Missing manifest: ${relPath}`);
       continue;
     }
+    const rawText = fs.readFileSync(fullPath, 'utf8');
     let parsed;
     try {
-      parsed = JSON.parse(fs.readFileSync(fullPath, 'utf8'));
+      parsed = JSON.parse(rawText);
     } catch (err) {
       errors.push(`Invalid JSON in ${relPath}: ${err.message}`);
       continue;
+    }
+
+    for (const legacy of FORBIDDEN_LEGACY_REFS) {
+      if (rawText.includes(legacy)) {
+        errors.push(`Manifest ${relPath} still references removed identifier "${legacy}".`);
+      }
     }
 
     if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
@@ -184,22 +221,30 @@ function main() {
   const errors = [];
 
   if (fs.existsSync(path.join(ROOT_DIR, 'common_references'))) {
-    errors.push('common_references/ directory must not exist; shared rules belong in skills/cgf-coding-workflow-core/.');
+    errors.push('common_references/ directory must not exist.');
   }
 
-  const coreSkillPath = path.join(SKILLS_DIR, 'cgf-coding-workflow-core', 'SKILL.md');
-  const coreLayoutPath = path.join(SKILLS_DIR, 'cgf-coding-workflow-core', 'references', 'project-artifact-layout.md');
-  if (!fs.existsSync(coreSkillPath)) {
-    errors.push('Missing single source file: skills/cgf-coding-workflow-core/SKILL.md');
+  const workflowSkillPath = path.join(SKILLS_DIR, 'cgf-coding-workflow', 'SKILL.md');
+  const artifactLayoutPath = path.join(SKILLS_DIR, 'cgf-coding-workflow', 'references', 'artifact-layout.md');
+  if (!fs.existsSync(workflowSkillPath)) {
+    errors.push('Missing orchestrator skill: skills/cgf-coding-workflow/SKILL.md');
   }
-  if (!fs.existsSync(coreLayoutPath)) {
-    errors.push('Missing single source file: skills/cgf-coding-workflow-core/references/project-artifact-layout.md');
+  if (!fs.existsSync(artifactLayoutPath)) {
+    errors.push('Missing reference file: skills/cgf-coding-workflow/references/artifact-layout.md');
   }
 
   const skillDirs = getSkillDirs();
-  if (skillDirs.length !== 8) {
-    errors.push(`Expected 8 skills under skills/, found ${skillDirs.length}: ${skillDirs.join(', ')}`);
+  if (
+    skillDirs.length !== EXPECTED_SKILLS.length ||
+    skillDirs.some((s, idx) => s !== EXPECTED_SKILLS[idx])
+  ) {
+    errors.push(
+      `Expected ${EXPECTED_SKILLS.length} skills [${EXPECTED_SKILLS.join(', ')}], found ${skillDirs.length} [${skillDirs.join(', ')}].`
+    );
   }
+
+  let referenceCommonBlock = null;
+  let referenceCommonSource = null;
 
   for (const skill of skillDirs) {
     if (!skill.startsWith('cgf-coding-')) {
@@ -232,7 +277,32 @@ function main() {
       }
     }
 
+    const commonBlock = extractCommonBlock(content);
+    if (!commonBlock) {
+      errors.push(
+        `skills/${skill}/SKILL.md: missing required common conventions block (${COMMON_START} ... ${COMMON_END}).`
+      );
+    } else if (referenceCommonBlock === null) {
+      referenceCommonBlock = commonBlock;
+      referenceCommonSource = skill;
+    } else if (commonBlock !== referenceCommonBlock) {
+      errors.push(
+        `skills/${skill}/SKILL.md: common conventions block differs from skills/${referenceCommonSource}/SKILL.md.`
+      );
+    }
+
+    if (skill !== 'cgf-coding-workflow') {
+      if (/\.\.\/cgf-coding-workflow(?:\/|\b)/.test(content)) {
+        errors.push(
+          `skills/${skill}/SKILL.md: phase skills must not have a relative path dependency on cgf-coding-workflow.`
+        );
+      }
+    }
+
     if (skill === 'cgf-coding-project-init') {
+      if (frontmatter?.['disable-model-invocation'] !== 'true') {
+        errors.push('skills/cgf-coding-project-init/SKILL.md must set "disable-model-invocation: true".');
+      }
       const openaiYamlPath = path.join(skillPath, 'agents', 'openai.yaml');
       if (!fs.existsSync(openaiYamlPath)) {
         errors.push('Missing Codex metadata file: skills/cgf-coding-project-init/agents/openai.yaml');
@@ -248,10 +318,10 @@ function main() {
 
     const allFiles = collectFilesRecursive(skillPath);
 
-    if (skill !== 'cgf-coding-workflow-core') {
+    if (skill !== 'cgf-coding-workflow') {
       for (const filePath of allFiles) {
         const base = path.basename(filePath);
-        if (base === 'workflow.md' || base === 'project-artifact-layout.md') {
+        if (base === 'workflow.md' || base === 'project-artifact-layout.md' || base === 'artifact-layout.md') {
           errors.push(`Duplicate shared file found: ${path.relative(ROOT_DIR, filePath)}`);
         }
       }
@@ -259,13 +329,39 @@ function main() {
 
     for (const filePath of allFiles.filter((f) => f.endsWith('.md'))) {
       const mdContent = fs.readFileSync(filePath, 'utf8');
+      const relFile = path.relative(ROOT_DIR, filePath);
+
+      for (const legacy of FORBIDDEN_LEGACY_REFS) {
+        if (mdContent.includes(legacy)) {
+          errors.push(`${relFile}: contains legacy reference "${legacy}".`);
+        }
+      }
+
       const mdDir = path.dirname(filePath);
       for (const relLink of extractRelativeLinks(mdContent)) {
         const resolved = path.resolve(mdDir, relLink);
         if (!fs.existsSync(resolved)) {
-          errors.push(
-            `${path.relative(ROOT_DIR, filePath)}: broken relative link "${relLink}".`
-          );
+          errors.push(`${relFile}: broken relative link "${relLink}".`);
+        }
+      }
+    }
+  }
+
+  for (const docFile of ['README.md', '使用说明.html']) {
+    const docPath = path.join(ROOT_DIR, docFile);
+    if (fs.existsSync(docPath)) {
+      const docText = fs.readFileSync(docPath, 'utf8');
+      for (const legacy of FORBIDDEN_LEGACY_REFS) {
+        if (docText.includes(legacy)) {
+          errors.push(`${docFile}: still references legacy identifier "${legacy}".`);
+        }
+      }
+      if (docFile.endsWith('.md')) {
+        for (const relLink of extractRelativeLinks(docText)) {
+          const resolved = path.resolve(ROOT_DIR, relLink);
+          if (!fs.existsSync(resolved)) {
+            errors.push(`${docFile}: broken relative link "${relLink}".`);
+          }
         }
       }
     }
@@ -282,7 +378,7 @@ function main() {
   }
 
   console.log(
-    `All checks passed: ${skillDirs.length} skill(s) (single-source cgf-coding-workflow-core) and ${MANIFEST_PATHS.length} manifest(s).`
+    `All checks passed: ${skillDirs.length} self-contained skill(s) (common header synced) and ${MANIFEST_PATHS.length} manifest(s).`
   );
 }
 
