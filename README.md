@@ -18,7 +18,7 @@
 | `cgf-coding-testing-and-review` | [skills/cgf-coding-testing-and-review/SKILL.md](skills/cgf-coding-testing-and-review/SKILL.md) | 独立质量闸门：全量/回归测试、证据驱动 Diff 评审（Blocker/Major/Minor）、改造行为基线核对，以及端到端/托管模式下的交付级本地构建打包与运行冒烟 |
 | `cgf-coding-deployment-and-ops` | [skills/cgf-coding-deployment-and-ops/SKILL.md](skills/cgf-coding-deployment-and-ops/SKILL.md) | **仅本机以外环境**：需明确授权的远端/测试/生产部署、数据库迁移、对外发版、密钥核对与线上冒烟验证 |
 
-完整场景指南、改造实战路径与两层文档模型请直接打开根目录 [使用说明.html](使用说明.html)。
+完整场景指南（含 0→1、改造迁移、半成品续建、代码/接口调整、补单测与零文档接手实战）与两层文档模型，请直接打开根目录 [使用说明.html](使用说明.html)。
 
 ---
 
