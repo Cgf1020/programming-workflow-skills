@@ -33,6 +33,6 @@ description: Write high-quality, maintainable code for features, bug fixes, refa
 
 ## 2. 要什么 & 怎么写
 
-- **生产代码与测试代码**：写入项目既有源码与测试目录（无既有约定时遵循 [目录文件布局](../cgf-coding-workflow-core/references/project-artifact-layout.md)）。
+- **生产代码、目录落地与测试代码**：写入项目既有源码与测试目录；0→1 新项目尚无源码目录或执行目录重构切片时，按 `doc/code_plan/` / LLD（跳过设计的小项目按 [目录文件布局](../cgf-coding-workflow-core/references/project-artifact-layout.md) 与当前语言生态惯例）**随构建入口与真实代码一起创建所需目录**，不预先建用不到的空目录。
 - **任务计划状态更新**：存在 `doc/code_plan/` 时，实施前将当前切片标为 `进行中`，完成后更新为 `已完成`（单独调用填入自测命令与结果证据；完整闭环注明待 `cgf-coding-testing-and-review` 验证）。
 - **交付说明**（单独调用直接收尾时）：简洁汇报改动要点、关键修改文件、实际执行的检查命令与结果、剩余限制。

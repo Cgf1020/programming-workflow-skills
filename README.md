@@ -11,7 +11,7 @@
 | Skill | 路径 | 核心职责 |
 | --- | --- | --- |
 | `cgf-coding-workflow-core` | `skills/cgf-coding-workflow-core/SKILL.md` | 全局工作流原则、双运行模式（协作 / 全自动托管）、双层质量闭环与目录文件布局（单一事实源） |
-| `cgf-coding-project-init` | `skills/cgf-coding-project-init/SKILL.md` | 盘点并记录项目稳定约束到根目录 `AGENTS.md` 与 `README.md`（仅显式触发） |
+| `cgf-coding-project-init` | `skills/cgf-coding-project-init/SKILL.md` | 盘点并记录项目长期稳态约束与已落地目录现状到根目录 `AGENTS.md` 与 `README.md`（仅显式触发，不预建目录骨架，不写任务需求与重构计划） |
 | `cgf-coding-requirements-analysis` | `skills/cgf-coding-requirements-analysis/SKILL.md` | 澄清目标、场景、范围、规则与验收条件，输出 `.md` 需求文档及按需 `.html` 原型 |
 | `cgf-coding-design-phase` | `skills/cgf-coding-design-phase/SKILL.md` | HLD（技术方案与概要架构）、交互、UI 视觉展示、数据库与安全领域设计 |
 | `cgf-coding-code-design` | `skills/cgf-coding-code-design/SKILL.md` | 模块契约、LLD（详细设计，按需）、内部状态流与可独立验证的垂直切片，维护 `doc/code_plan/` |
@@ -28,6 +28,8 @@
 > **工作流定位与能力复用**：本套 Skills 只规定**阶段路由、大方向、明确的硬规范，以及要交付什么、怎么写、存哪里**；各阶段具体工作（需求澄清与调研、交互/UI/架构/数据库/安全设计、代码结构规划、特定技术栈编码、测试审查、构建部署等），当前 Agent 有自带或已安装的同类 Skill / 工具就优先调用，没有就由模型在大方向与规范下自主发挥，最终统一按约定格式与路径落盘（见 `cgf-coding-workflow-core` §5）。不会擅自安装新 Skill。
 
 > **双运行模式（支持一句话全程托管自动交付）**：默认采用**协作模式**（关键产品/技术分叉停下来问你）；当你明确指示“**全程自动交付 / 不用问我直接做完**”时，切换为**全自动托管模式**——未明分叉自主选最简稳健方案并记录 `自动决策与假设`，自动串联 `需求 → 按需领域设计（含覆盖自检） → 编码内环 → 本地构建打包与运行冒烟外环` 直至全绿（同一卡点连续 3 轮失败自动熔断停机；生产发布与破坏性迁移等高危操作始终保留人工审批拦截）。
+
+> **已有代码改造 / 重构迁移类项目怎么用**（如去框架、转动态库、重组目录）：将**长期固定条件**与**本次改造目标**拆开推进——① 先跑 `cgf-coding-project-init` 只记录长期工程红线与当前目录现状到 `AGENTS.md`（不写接口映射、重构蓝图与文件删改清单）；② 再把改造目标交由 `cgf-coding-requirements-analysis` → `cgf-coding-design-phase` / `cgf-coding-code-design` 产出需求、对外接口设计、目标目录划分与 `doc/code_plan/` 删改迁移切片；③ 闭环重构落地后，再轻量刷新 `AGENTS.md` 的最终目录约定与 `README.md` 构建命令。完整分步说明与提问示例见 `使用说明.html`。
 
 ---
 

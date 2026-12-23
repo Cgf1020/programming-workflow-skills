@@ -23,7 +23,7 @@ description: Shared global rules, phase routing, dual-mode execution (interactiv
 
 | Skill | 入口与职责 |
 | --- | --- |
-| `cgf-coding-project-init` | **仅显式触发**：初始化或重整项目固定条件与初始目录骨架，写入 `AGENTS.md` 与 `README.md` |
+| `cgf-coding-project-init` | **仅显式触发**：初始化或重整项目长期稳态固定条件，写入 `AGENTS.md` 与 `README.md`（不预建目录骨架） |
 | `cgf-coding-requirements-analysis` | 需求模糊、变更或全自动交付起点：澄清目标、场景、规则与验收条件 |
 | `cgf-coding-design-phase` | 需产品/系统级决策时：HLD（技术方案与概要架构）、交互、UI 视觉、数据库与安全领域设计 |
 | `cgf-coding-code-design` | 跨模块、复杂状态、高风险变更或代码结构级返修：模块契约、LLD（按需）、状态流与垂直切片 |
