@@ -7,7 +7,7 @@
 <title>Programming Workflow Skills v2.0 使用说明</title>
 <style>
 :root{--ink:#182230;--muted:#596579;--line:#dce3ec;--paper:#f5f7fb;--card:#fff;--blue:#2457d6;--cyan:#eaf1ff;--green:#176b52;--green-bg:#edf9f4;--amber:#8a5a00;--amber-bg:#fff8eb}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 "Segoe UI","Microsoft YaHei",sans-serif}header{background:linear-gradient(125deg,#142b55,#2457d6);color:white;padding:50px max(24px,calc((100vw - 1080px)/2)) 38px}header p{max-width:780px;color:#e0e9ff}h1{font-size:clamp(28px,4.5vw,42px);line-height:1.2;margin:10px 0}.eyebrow{letter-spacing:.12em;text-transform:uppercase;font-size:12px;opacity:.85}main{max-width:1080px;margin:24px auto;padding:0 22px 60px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.card,section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin:16px 0}.card h3{margin:4px 0 8px}.tag{color:var(--blue);font-weight:700;font-size:13px}.muted{color:var(--muted)}.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}.step{background:var(--cyan);border:1px solid #cbd9fa;border-radius:10px;padding:9px 13px;font-weight:650}.loop-step{background:var(--green-bg);border:1px solid #b5e3d2;color:var(--green);border-radius:10px;padding:9px 13px;font-weight:650}.gate-step{background:var(--amber-bg);border:1px solid #f0d49c;color:var(--amber);border-radius:10px;padding:9px 13px;font-weight:650}.arrow{color:var(--blue);font-weight:700}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:11px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#f1f5fb}code{font-family:Consolas,monospace;background:#eef1f5;padding:2px 5px;border-radius:4px;font-size:.92em}pre{background:#182230;color:#eef3fb;padding:14px 16px;border-radius:10px;overflow-x:auto;font:13.5px/1.6 Consolas,monospace;margin:10px 0}.note{border-left:4px solid var(--blue);padding:12px 16px;background:#f0f5ff;border-radius:0 8px 8px 0;margin-top:12px}.loop-box{border:1px dashed #7cc4a9;background:#f6fcf9;border-radius:12px;padding:16px;margin-top:14px}.warn{color:var(--amber)}footer{color:var(--muted);font-size:13px;padding:10px 0}@media(max-width:760px){.grid,.grid-3{grid-template-columns:1fr}table{font-size:14px}th,td{padding:8px}}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 "Segoe UI","Microsoft YaHei",sans-serif}header{background:linear-gradient(125deg,#142b55,#2457d6);color:white;padding:50px max(24px,calc((100vw - 1080px)/2)) 38px}header p{max-width:780px;color:#e0e9ff}h1{font-size:clamp(28px,4.5vw,42px);line-height:1.2;margin:10px 0}.eyebrow{letter-spacing:.12em;text-transform:uppercase;font-size:12px;opacity:.85}main{max-width:1080px;margin:24px auto;padding:0 22px 60px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.card,section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin:16px 0}.card h3{margin:4px 0 8px}.tag{color:var(--blue);font-weight:700;font-size:13px}.muted{color:var(--muted)}.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}.step{background:var(--cyan);border:1px solid #cbd9fa;border-radius:10px;padding:9px 13px;font-weight:650}.loop-step{background:var(--green-bg);border:1px solid #b5e3d2;color:var(--green);border-radius:10px;padding:9px 13px;font-weight:650}.gate-step{background:var(--amber-bg);border:1px solid #f0d49c;color:var(--amber);border-radius:10px;padding:9px 13px;font-weight:650}.arrow{color:var(--blue);font-weight:700}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:11px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#f1f5fb}code{font-family:Consolas,monospace;background:#eef1f5;padding:2px 5px;border-radius:4px;font-size:.92em}pre{background:#182230;color:#eef3fb;padding:14px 16px;border-radius:10px;overflow-x:auto;font:13.5px/1.6 Consolas,monospace;margin:10px 0}.note{border-left:4px solid var(--blue);padding:12px 16px;background:#f0f5ff;border-radius:0 8px 8px 0;margin-top:12px}.loop-box{border:1px dashed #7cc4a9;background:#f6fcf9;border-radius:12px;padding:16px;margin-top:14px}.prompt{background:#f7f9fc;border-left:3px solid var(--blue);border-radius:0 8px 8px 0;padding:9px 12px;margin:8px 0;font-size:14.5px;color:var(--ink)}.prompt.good{border-left-color:var(--green);background:#f3fbf7}.prompt.bad{border-left-color:var(--amber);background:#fffaf0}.warn{color:var(--amber)}footer{color:var(--muted);font-size:13px;padding:10px 0}@media(max-width:760px){.grid,.grid-3{grid-template-columns:1fr}table{font-size:14px}th,td{padding:8px}}
 </style>
 </head>
 <body>
@@ -78,8 +78,8 @@
   </section>
 
   <section>
-    <h2>常见场景怎么用</h2>
-    <p class="muted" style="margin-top:-6px">按当前手头工程的实际情况选入口：<strong>只启用必需阶段，不强走需求访谈，也不为历史代码逆向补全套过时文档</strong>。</p>
+    <h2>常见场景怎么用（含逐个使用举例）</h2>
+    <p class="muted" style="margin-top:-6px">按当前手头工程的实际情况选入口：<strong>只启用必需阶段，不强走需求访谈，也不为历史代码逆向补全套过时文档</strong>。下面先给 7 个场景的总览表，再按 1 → 7 逐个给出可以直接套用的发话举例。</p>
     <table>
       <thead><tr><th>场景</th><th>级别</th><th>推荐入口与路径</th><th>关键注意点</th></tr></thead>
       <tbody>
@@ -128,8 +128,29 @@
       </tbody>
     </table>
 
+    <h3 style="margin:22px 0 6px">场景 1–7 逐个使用举例</h3>
+
+    <div class="grid">
+      <div class="card">
+        <span class="tag">场景 1 举例 · 0→1 全新项目</span>
+        <h3>从零做一个带 Web 管理台与登录鉴权的内部工具</h3>
+        <div class="prompt good"><strong>第 1 句（初始化固定条件）</strong>：“用 <code>cgf-coding-project-init</code> 初始化项目：目标部署在 Linux，后端 Python FastAPI + SQLite，前端 React + TypeScript，不预建目录，只记录固定约束到 <code>AGENTS.md</code> 和 <code>README.md</code>。”</div>
+        <div class="prompt good"><strong>第 2 句（发起开发）</strong>：“开始做设备配置管理平台：支持管理员登录、设备列表增删改查、导入导出 JSON 配置。先走需求分析再设计实现（或加：<strong>全程自动交付，不用问我直接做到本地启动冒烟通过</strong>）。”</div>
+        <p class="muted" style="margin:6px 0 0"><strong>实际过程</strong>：<code>requirements-analysis</code> 落 <code>spec.md</code> → <code>design</code> 分出 UI/DB/安全与首片行走骨架 → 单闭环落地并本地跑通登录与接口冒烟 → PASS 后自动把目录和启动命令回写 <code>AGENTS.md</code> / <code>README.md</code>。</p>
+      </div>
+
+      <div class="card">
+        <span class="tag">场景 2 举例 · 已有部分模块 + 第三方库 + 简单需求</span>
+        <h3>在半成品采集工程上复用既有模块和锁定 SDK 继续开发</h3>
+        <div class="prompt good"><strong>第 1 句（尚无 <code>AGENTS.md</code> 时）</strong>：“用 <code>cgf-coding-project-init</code> 初始化项目：<code>src/</code> 下已有采集和解析模块，<code>third_party/vendor_sdk/</code> 为锁定第三方库不得修改；目标平台 Linux/C++17/CMake。只记现状与固定约束。”</div>
+        <div class="prompt good"><strong>第 2 句（带着简单需求推进）</strong>：“基于现有 <code>src/</code> 模块和 <code>third_party/vendor_sdk/</code> 继续开发，简单需求如下：1) 支持断线自动重连；2) 增加按时间段导出 CSV；3) 暴露一个查询设备状态的接口。请复用已有模块并隔离第三方依赖，先澄清模糊点再设计和实现（或加：托管模式直接做到本地冒烟通过）。”</div>
+        <p class="muted" style="margin:6px 0 0"><strong>实际过程</strong>：AI 先读 <code>src/</code> 既有实现，不会重造轮子；只在关键分叉处向你确认（如重连退避策略、CSV 字段格式），设计完垂直切片后逐片落地验收。</p>
+      </div>
+    </div>
+
     <div class="loop-box">
-      <strong>重点实战 · 已有代码改造 / 重构迁移 4 步路径（以“ROS 节点改独立 C++ 动态库 + 重组目录”为例）：</strong>
+      <span class="tag" style="color:var(--green)">场景 3 举例（重点实战）· 已有代码改造 / 重构迁移</span>
+      <h3 style="margin:4px 0 8px">把现有 ROS C++ 节点改造成无 ROS 独立动态库 + 重组目录</h3>
       <div class="flow">
         <span class="step">1. project-init：只记现状与长期红线</span><span class="arrow">→</span>
         <span class="step">2. requirements：定对外 API 与兼容基线</span><span class="arrow">→</span>
@@ -137,43 +158,47 @@
         <span class="loop-step">4. 单闭环逐片迁移 → 自动归档回写</span>
       </div>
       <ul>
-        <li><strong>第 1 步（<code>cgf-coding-project-init</code>）</strong>：只给仓库现状（<code>src/</code> 原代码、<code>third_party/</code> 锁定第三方库）和长期红线（Linux x86_64/aarch64、C++17、普通 CMake、禁 ROS、构建变体、运行期工作目录约束）。依赖只写边界规则，目录只记现状。</li>
-        <li><strong>第 2 步（<code>cgf-coding-requirements-analysis</code>）</strong>：输入改造目标（功能不变、原服务改头文件同步接口、原 topic 改回调注册、按 C++ 库重组目录）。库的对外头文件 API 属于外部接口，在 <code>doc/changes/&lt;id&gt;/spec.md</code> 中写清「保持不变的外部行为清单」「变化的对外形态」「兼容验收方式」。</li>
-        <li><strong>第 3 步（<code>cgf-coding-design</code>）</strong>：自动加载 <code>refactor-migration.md</code>，在 <code>design.md</code> 写出新旧接口对应表、C++ 线程安全/锁/对象所有权、目标目录结构与保留/改造/删除清单；在 <code>plan.md</code> 把<strong>建立特征测试 / 黄金输出行为基线</strong>设为第 0 片，目录搬迁与逻辑改动分片，删除旧代码放在最后一片。</li>
-        <li><strong>第 4 步（单闭环 → 自动归档回写）</strong>：每片改动前后基线全绿，最后一片清理旧文件并确认零引用；<code>testing-and-review</code> 跑完回归测试、ASan/UBSan/TSan、Diff 评审与 Release 构建+最小示例链接冒烟 PASS 后，<strong>自动</strong>将已落地目录写入 <code>AGENTS.md</code>、已验证构建命令写入 <code>README.md</code>。</li>
+        <li><strong>第 1 步（<code>cgf-coding-project-init</code>）</strong>：只给仓库现状（<code>src/</code> 待改造原代码、<code>third_party/</code> 锁定第三方库）和长期红线（Linux x86_64/aarch64、C++17、普通 CMake、禁 ROS、构建变体、运行期工作目录约束）。</li>
+        <li><strong>第 2 步（<code>cgf-coding-requirements-analysis</code>）</strong>：输入改造目标（功能不变、原服务改头文件同步接口、原 topic 改回调注册、按 C++ 库重组目录），在 <code>doc/changes/&lt;id&gt;/spec.md</code> 写清「保持不变的外部行为」「变化的对外形态」「兼容验收方式」。</li>
+        <li><strong>第 3 步（<code>cgf-coding-design</code>）</strong>：加载 <code>refactor-migration.md</code>，在 <code>design.md</code> 写出新旧映射、隐式框架设施替换（日志/参数/时钟/线程退出）、C++ 线程安全与锁归属、目标目录与保留/改造/删除清单；在 <code>plan.md</code> 把<strong>行为基线（特征测试/黄金输出，无 ROS 运行时则启用分级替代方案）</strong>设为第 0 片，目录搬迁与逻辑改动分片，删旧代码放最后一片。</li>
+        <li><strong>第 4 步（单闭环 → 自动归档回写）</strong>：每片改动前后基线全绿，最后一片清理旧文件并确认零引用；<code>testing-and-review</code> 完成回归测试、ASan/UBSan/TSan、Diff 评审与 Release 安装后仓外最小示例链接 + <code>ldd</code> 零 ROS 依赖冒烟 PASS 后，<strong>自动</strong>将已落地目录写入 <code>AGENTS.md</code>、已验证构建命令写入 <code>README.md</code>。</li>
       </ul>
+      <div class="grid" style="margin-top:10px">
+        <div class="prompt bad" style="margin:0"><strong>避免（混成一句）</strong>：“初始化项目，同时去 ROS、原服务改头文件、topic 改回调、按标准重组目录并删掉无用文件。”——容易把一次性接口映射、未落地蓝图和删改清单全写进 <code>AGENTS.md</code>。</div>
+        <div class="prompt good" style="margin:0"><strong>推荐（分两步发）</strong>：<br><strong>第 1 句</strong>：“初始化项目。<code>src/</code> 为待改造原代码，<code>third_party/</code> 为锁定第三方库；长期约束为 Linux x86_64/aarch64、C++17、普通 CMake、无 ROS 独立动态库。只记录固定条件与现状。”<br><strong>第 2 句</strong>：“开始做去 ROS 改造（或加‘全程自动交付，不用问我直接做完’）：功能不变，原服务改头文件接口、原发布改回调类，按标准 C++ 库重组目录并清理无用文件。”</div>
+      </div>
     </div>
 
     <div class="grid" style="margin-top:14px">
       <div class="card">
-        <span class="tag warn">避坑 · 容易把 AGENTS.md 写肿</span>
-        <h3>不要把初始化和具体改造需求混成一条</h3>
-        <p class="muted">在“初始化项目”里一口气写满“去 ROS、服务改头文件、topic 改回调、重组目录、删旧文件”，容易把一次性接口映射、未落地蓝图和删改清单全塞进 <code>AGENTS.md</code>，做完就过期。</p>
+        <span class="tag">场景 4 举例 · 现有工程调类结构 / 增改接口（非需求变更）</span>
+        <h3>明确跳过需求阶段，按改动半径选 S 或 M</h3>
+        <div class="prompt good"><strong>局部小调（S 级，直进 <code>implementation</code>）</strong>：“用 <code>cgf-coding-implementation</code> 调整 <code>FooManager</code>：把 <code>bar()</code> 拆成 <code>loadBar()</code> 和 <code>validateBar()</code>，私有成员改为 <code>std::unique_ptr</code> 管理，补单测并跑通构建。”</div>
+        <div class="prompt good"><strong>跨模块 / 改类形态 / 加接口（M 级，直进 <code>design</code>）</strong>：“不是产品需求变更，跳过需求阶段，直接用 <code>cgf-coding-design</code> 先出类/接口契约和 <code>plan.md</code>，再走闭环实现验收：把 <code>DeviceSession</code> 改造成显式状态机并理清锁归属，新增 <code>pause()</code> / <code>resume()</code> / <code>getMetrics()</code> 三个接口，同步更新全部调用方。”</div>
+        <p class="muted" style="margin:6px 0 0"><strong>实际过程</strong>：S 级不建 <code>doc/changes/</code>，改完自测直接交付；M 级先出接口签名与切片计划，再闭环实现与独立 Diff 评审。</p>
       </div>
+
       <div class="card">
-        <span class="tag" style="color:var(--green)">场景 3 提示词 · 改造重构分两步发</span>
-        <h3>先立基线，再发起改造任务</h3>
-        <p class="muted"><strong>第 1 句</strong>：“初始化项目。<code>src/</code> 为既有代码，<code>third_party/</code> 为锁定第三方库；长期约束为 Linux x86_64/aarch64、C++17、普通 CMake、无 ROS 独立动态库。只记录固定条件与现状。”<br><strong>第 2 句</strong>：“开始做去 ROS 改造（或加‘全程自动交付，不用问我直接做完’）：功能不变，原服务改头文件接口、原发布改回调类，按标准 C++ 库重组目录并清理无用文件。”</p>
+        <span class="tag">场景 5 举例 · 日常迭代 / 修 Bug</span>
+        <h3>小 Bug 走快车道，多文件小需求先出计划再闭环</h3>
+        <div class="prompt good"><strong>修单个 Bug（S 级，直进 <code>implementation</code>）</strong>：“用 <code>cgf-coding-implementation</code> 修一个 Bug：<code>FrameDecoder::decode()</code> 在收到 0 字节负载时会越界崩溃。请先补复现单测再修根因，跑通构建、单测和 ASan+UBSan。”</div>
+        <div class="prompt good"><strong>常规多文件迭代（M 级，直进 <code>design</code>）</strong>：“需求很明确：给导出接口增加 <code>--format=json|csv</code> 选项并同步更新 CLI 参数解析、导出服务和文档。用 <code>cgf-coding-design</code> 出 <code>plan.md</code> 后走完编码和测试评审闭环。”</div>
+        <p class="muted" style="margin:6px 0 0"><strong>实际过程</strong>：自动沿用既有 <code>AGENTS.md</code>，不重复初始化；S 级只加载 1 个 Skill，上下文开销最小。</p>
       </div>
+
       <div class="card">
-        <span class="tag">场景 2 提示词 · 半成品 + 第三方库 + 简单需求</span>
-        <h3>先定锁定边界，再喂简单需求</h3>
-        <p class="muted"><strong>第 1 句（无 <code>AGENTS.md</code> 时）</strong>：“用 <code>cgf-coding-project-init</code> 初始化项目：<code>src/</code> 下已有部分模块，<code>third_party/</code> 为锁定第三方库不得修改；目标平台 Linux/C++17/CMake。只记现状与固定约束。”<br><strong>第 2 句</strong>：“基于现有模块和 <code>third_party/</code> 继续开发，需求如下：[粘贴简单描述]。复用现有代码并隔离第三方依赖，先澄清需求再设计实现（或：托管模式不用问我直接做到本地构建冒烟通过）。”</p>
+        <span class="tag" style="color:var(--green)">场景 6 举例 · 给现有工程某个模块补写测试</span>
+        <h3>锁死“只写测试不擅自改业务代码”，测出 Bug 先汇报</h3>
+        <div class="prompt good"><strong>单模块补测（S 级，直进 <code>implementation</code>）</strong>：“用 <code>cgf-coding-implementation</code> 给 <code>src/parser/</code> 模块补充单元测试，覆盖正常输入、空/畸形包、超长边界与错误返回；沿用现有 GoogleTest 框架，<strong>只写测试不改产品代码（若测出 Bug 先列出）</strong>，实际跑通所有测试与 ASan+UBSan。”</div>
+        <div class="prompt good"><strong>强耦合模块补测（M 级，先过 <code>design</code>）</strong>：“<code>DeviceClient</code> 内部写死了串口和全局单例没法直接单测，先用 <code>cgf-coding-design</code> 规划最小测试接缝（不改对外行为）和切片计划，再补测并做评审。”</div>
+        <p class="muted" style="margin:6px 0 0"><strong>实际过程</strong>：常规补测不建任务目录；如果暴露了原代码真 Bug，由你拍板再决定是保持测试记录还是顺手修复。</p>
       </div>
+
       <div class="card">
-        <span class="tag">场景 4 提示词 · 调类结构 / 加接口（非需求变更）</span>
-        <h3>跳过需求阶段，按改动半径选 S 或 M</h3>
-        <p class="muted"><strong>局部小调（S 级）</strong>：“用 <code>cgf-coding-implementation</code> 调整 <code>FooManager</code>：把 <code>bar()</code> 拆成 <code>loadBar()</code> 和 <code>validateBar()</code>，补单测并跑通构建。”<br><strong>跨模块/改类形态（M 级）</strong>：“不是需求变更，跳过需求阶段，直接用 <code>cgf-coding-design</code> 先出类/接口契约和 <code>plan.md</code>，再走闭环实现验收：重构 <code>DeviceSession</code> 内部状态与锁，新增 <code>pause()</code>/<code>resume()</code>/<code>getMetrics()</code> 并同步全部调用方。”</p>
-      </div>
-      <div class="card">
-        <span class="tag" style="color:var(--green)">场景 6 提示词 · 给某模块补写测试</span>
-        <h3>默认直进实现，锁死“只写测试不改业务代码”</h3>
-        <p class="muted"><strong>常规补测（S 级）</strong>：“用 <code>cgf-coding-implementation</code> 给 <code>src/parser/</code> 模块补充单元测试，覆盖主路径、空/畸形输入、边界与错误返回；沿用现有测试框架，<strong>只写测试不改产品代码（测出 Bug 先列出）</strong>，实际跑通所有测试（C++ 按环境跑 ASan+UBSan）。”<br><strong>强耦合补测（M 级）</strong>：“先用 <code>cgf-coding-design</code> 规划 <code>DeviceClient</code> 的最小测试接缝与切片，再补测试并评审。”</p>
-      </div>
-      <div class="card">
-        <span class="tag warn">场景 7 组合策略 · 零文档接手项目</span>
-        <h3>先立最小基线，文档随任务自然长出来</h3>
-        <p class="muted">• <strong>零文档 + 场景 2/3（续建或改造）</strong>：先显式跑一次 <code>project-init</code>（AI 自扫构建脚本与目录写 <code>AGENTS.md</code>/<code>README.md</code>）再推进；若只想一句话全自动托管，直接发总目标并加“全程自动交付”，PASS 后归档回写会自动新建 <code>AGENTS.md</code>。<br>• <strong>零文档 + 场景 4/5/6（调代码、修 Bug、补单测）</strong>：打算长期维护就先跑 <code>project-init</code>；只是临时改一处或补单测，直接进 <code>implementation</code> 或 <code>design</code>。</p>
+        <span class="tag warn">场景 7 举例 · 接手“啥文档都没有”的项目（配合 2 / 4 / 5 / 6）</span>
+        <h3>先立最小工程基线，或临时小改直接跳过初始化</h3>
+        <div class="prompt good"><strong>打算长期维护 / 接着做场景 2·3（先初始化）</strong>：<br><strong>第 1 句</strong>：“刚接手这个项目，目前没有任何文档。请用 <code>cgf-coding-project-init</code> 扫描构建脚本、依赖配置和现有目录，把当前平台、语言标准、构建命令、第三方库边界和目录现状写入 <code>AGENTS.md</code> 与 <code>README.md</code>，<strong>不要逆向补写历史需求或架构文档</strong>。”<br><strong>第 2 句</strong>：接着按上面的场景 2 / 3 / 4 / 6 正常发任务即可（或干脆一句“全自动托管”直接发总目标，PASS 后会自动新建 <code>AGENTS.md</code>）。</div>
+        <div class="prompt good"><strong>只是临时改一处或补单测（直接跳过初始化）</strong>：“这个仓库目前没有文档，跳过初始化。请先读 <code>CMakeLists.txt</code> 和 <code>src/parser/</code> 源码，直接用 <code>cgf-coding-implementation</code> 给 <code>parser</code> 补单测并跑通。”</div>
       </div>
     </div>
 
@@ -224,7 +249,7 @@
 
   <section>
     <h2>核心理念：定“方向、红线与产物”，让模型和已有工具发挥</h2>
-    <p>全套 <code>cgf-coding-*</code> 不写死板教科书步骤，只明确三件事：<strong>① 方向与边界</strong>、<strong>② 明确的个人硬规范</strong>（如 C++ 线程安全/锁/日志/Sanitizer、UI 不像 AI 模板、2 方案比选、垂直切片、证据驱动评审、3/6 轮熔断、高危审批）、<strong>③ 产物结构与存放位置</strong>。当前环境已有可用的专项 Skill、插件、MCP 或子代理时可直接调用，没有就由模型自主发挥；冲突时以本工作流的阶段边界、<code>PASS / FAIL / BLOCKED</code> 判定与产物约定为准，不擅自安装新 Skill。</p>
+    <p>全套 <code>cgf-coding-*</code> 不写死板教科书步骤，只明确三件事：<strong>① 方向与边界</strong>、<strong>② 明确的个人硬规范</strong>（如 C++ 线程安全/锁/日志/Sanitizer、UI 不像 AI 模板、2 方案比选、垂直切片、证据驱动评审、3/6 轮熔断、高危审批）、<strong>③ 产物结构与存放位置</strong>。当前环境已有匹配的专项 Skill、插件、MCP 或子代理时优先调用，没有就由模型自主发挥；冲突时以本工作流的阶段边界、<code>PASS / FAIL / BLOCKED</code> 判定与产物约定为准，不擅自安装新 Skill。</p>
   </section>
 
   <footer>Programming Workflow Skills v2.0 · 编排与路由维护于 skills/cgf-coding-workflow/SKILL.md · 校验脚本 scripts/validate.mjs</footer>
