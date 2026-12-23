@@ -9,7 +9,7 @@ description: Produce fit-for-purpose design: executable vertical-slice plan (pla
 > **公共约定**（单 Skill 独立生效）：
 > 1. **约束与模式**：先读 `AGENTS.md`（不另建 `CLAUDE.md`/`GEMINI.md`），区分事实/假设/待确认。默认**协作模式**（关键分叉用原生选择工具确认）；用户要求“全自动交付/不用问我直接做完”时为**托管模式**（不中途提问，按“顺应既有工程+最简稳健可逆”拍板并记入「自动决策与假设」）。
 > 2. **分级与闭环**：S 单点直做（不建任务目录）；M 多文件/多切片/仓内接口 → `design` 出 `plan.md` → 闭环；L 为 0→1、需求模糊、对外或跨端契约、改造重构或架构分叉 → `requirements` → `design` → 闭环。闭环 = `implementation` ↔ `testing-and-review` → PASS 归档回写。超档即升级。
-> 3. **产物位置**：M/L 或实际发布落盘到 `doc/changes/<yyyymmdd>-<feature>/`（同特性尚无 `plan.md` 或未全完成时复用；历史旧目录如 `doc/code_plan/` 原位保留不搬，新任务默认走 `doc/changes/`，除非 `AGENTS.md`/用户另行指定）；长期现状只在 `AGENTS.md`/`README.md`/`doc/architecture.md`/`doc/design/`/`contracts/`。文档禁含密钥。
+> 3. **产物位置**：M/L 或实际发布落盘到 `doc/changes/<yyyymmdd>-<feature>/`（同特性尚无 `plan.md`、未全完成或后续发布时复用；历史旧目录如 `doc/code_plan/` 原位保留不搬，新任务默认走 `doc/changes/`，除非 `AGENTS.md`/用户另行指定）；长期现状只在 `AGENTS.md`/`README.md`/`doc/architecture.md`/`doc/design/`/`contracts/`。文档禁含密钥。
 > 4. **红线与工具**：生产发布、对外发版、远端/破坏性迁移、超出本次授权范围删改 `AGENTS.md` 既有硬约束，均须用户明确授权；同一阻塞问题经 **3 轮修复复验** 仍失败（或单任务总返修超 6 轮）即熔断停机并汇报。可用专项工具直接调用、不擅自安装，冲突以本工作流边界与门禁为准。
 <!-- cgf-common:end -->
 
@@ -43,7 +43,7 @@ description: Produce fit-for-purpose design: executable vertical-slice plan (pla
   - 敏感数据、权限体系、高风险操作或外部暴露面 → [安全设计规范](references/security.md)
   - 实时/时敏、传感器流水线、**后台线程与异步回调**或高并发背压 → [实时与并发规范](references/realtime-concurrency.md)
   - **需求覆盖自检（必做）**：核对 `spec.md` 核心流程、异常/权限与验收条件均已落地且各领域文档无冲突。
-- **D2 · 代码契约 / LLD**：模块边界、对外签名与契约、关键数据结构、状态转换/时序、错误语义、并发/锁与所有权。多端机器契约（OpenAPI/Proto/Schema）放根 `contracts/`；协作模式下待设计确认后再改根 `contracts/`（确认前可暂放任务目录）。
+- **D2 · 代码契约 / LLD**：模块边界、对外签名与契约、关键数据结构、状态转换/时序、错误语义、并发/锁与所有权。多端机器契约（OpenAPI/Proto/Schema）放根 `contracts/`；协作模式下确认前可暂放任务目录，设计确认后（进入实施前或首片落地时）落位到根 `contracts/` 并移除任务目录临时副本。
 - **D1 · `plan.md`（续做入口）**：
   - **垂直切片**：按依赖排序、端到端可独立验证，先主路径再边界异常，**不按纯技术层横切**。0→1 首片为**行走骨架**（覆盖核心端构建、最小联通含本地 DB 初始化与 `.env.example`/`.gitignore`、测试框架跑通，并约定构建/运行/本地冒烟命令）；全局鉴权系统将最小鉴权闭环紧随骨架之后，确保后续切片默认 fail-closed。
   - **每片必填**：`前置依赖`、`交付能力`、`涉及文件/模块`、`关键契约/约束`、`验收测试点`、`状态`（`未开始 / 进行中 / 待验收 / 已完成 / 阻塞 / 跳过`）、`验收证据`；另附「自动决策与假设」（承接或链接 `spec.md` 决策并补充设计决策）与可并行切片标注。
