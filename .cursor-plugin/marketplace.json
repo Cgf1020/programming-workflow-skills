@@ -4,13 +4,13 @@
     "name": "cgf"
   },
   "metadata": {
-    "description": "Full-stack software engineering workflow skills covering workflow routing, project init, requirements, design & planning, implementation, testing & review, and deployment."
+    "description": "Full-stack software engineering workflow skills (v3.0) covering workflow orchestration (step/auto), context grounding & knowledge sync, requirements/compatibility baseline, design & planning, implementation, testing & review, and deployment."
   },
   "plugins": [
     {
       "name": "programming-workflow-skills",
       "source": "./",
-      "description": "Full-stack software engineering workflow skills covering workflow routing, project init, requirements, design & planning, implementation, testing & review, and deployment."
+      "description": "Full-stack software engineering workflow skills (v3.0) covering workflow orchestration (step/auto), context grounding & knowledge sync, requirements/compatibility baseline, design & planning, implementation, testing & review, and deployment."
     }
   ]
 }

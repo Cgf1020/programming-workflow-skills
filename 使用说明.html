@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<title>Programming Workflow Skills v2.0 使用说明</title>
+<title>Programming Workflow Skills v3.0 使用说明</title>
 <style>
 :root{--ink:#182230;--muted:#596579;--line:#dce3ec;--paper:#f5f7fb;--card:#fff;--blue:#2457d6;--cyan:#eaf1ff;--green:#176b52;--green-bg:#edf9f4;--amber:#8a5a00;--amber-bg:#fff8eb}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 "Segoe UI","Microsoft YaHei",sans-serif}header{background:linear-gradient(125deg,#142b55,#2457d6);color:white;padding:50px max(24px,calc((100vw - 1080px)/2)) 38px}header p{max-width:780px;color:#e0e9ff}h1{font-size:clamp(28px,4.5vw,42px);line-height:1.2;margin:10px 0}.eyebrow{letter-spacing:.12em;text-transform:uppercase;font-size:12px;opacity:.85}main{max-width:1080px;margin:24px auto;padding:0 22px 60px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.card,section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin:16px 0}.card h3{margin:4px 0 8px}.tag{color:var(--blue);font-weight:700;font-size:13px}.muted{color:var(--muted)}.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}.step{background:var(--cyan);border:1px solid #cbd9fa;border-radius:10px;padding:9px 13px;font-weight:650}.loop-step{background:var(--green-bg);border:1px solid #b5e3d2;color:var(--green);border-radius:10px;padding:9px 13px;font-weight:650}.gate-step{background:var(--amber-bg);border:1px solid #f0d49c;color:var(--amber);border-radius:10px;padding:9px 13px;font-weight:650}.arrow{color:var(--blue);font-weight:700}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:11px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#f1f5fb}code{font-family:Consolas,monospace;background:#eef1f5;padding:2px 5px;border-radius:4px;font-size:.92em}pre{background:#182230;color:#eef3fb;padding:14px 16px;border-radius:10px;overflow-x:auto;font:13.5px/1.6 Consolas,monospace;margin:10px 0}.note{border-left:4px solid var(--blue);padding:12px 16px;background:#f0f5ff;border-radius:0 8px 8px 0;margin-top:12px}.loop-box{border:1px dashed #7cc4a9;background:#f6fcf9;border-radius:12px;padding:16px;margin-top:14px}.prompt{background:#f7f9fc;border-left:3px solid var(--blue);border-radius:0 8px 8px 0;padding:9px 12px;margin:8px 0;font-size:14.5px;color:var(--ink)}.prompt.good{border-left-color:var(--green);background:#f3fbf7}.prompt.bad{border-left-color:var(--amber);background:#fffaf0}.warn{color:var(--amber)}footer{color:var(--muted);font-size:13px;padding:10px 0}@media(max-width:760px){.grid,.grid-3{grid-template-columns:1fr}table{font-size:14px}th,td{padding:8px}}
@@ -12,247 +12,177 @@
 </head>
 <body>
 <header>
-  <div class="eyebrow">Programming Workflow v2.0 · Full-Stack Solo Delivery</div>
-  <h1>一个人完成全栈软件交付</h1>
-  <p>从需求澄清、分层设计，到“切片实现（含最小自测）↔ 独立测试评审与交付级本地冒烟”的单闭环，再到自动归档回写与授权发布。7 个自包含 Skill，按任务规模 S / M / L 精准启用，不加载多余规则。</p>
+  <div class="eyebrow">Programming Workflow v3.0 · Three-Layer Decoupled Architecture</div>
+  <h1>既可逐阶段协作，也可全自动全流程</h1>
+  <p>纯编排器 + 5 个默认即停原子阶段 + 1 个可选远端发布闸门。按四维特征动态装配流程，以 <code>status.md</code> 支持 <code>step ↔ auto</code> 随时热切换，遇到已安装外部能力优先调用。</p>
 </header>
 <main>
   <section>
-    <h2>端到端流程、S/M/L 规模分级与单质量闭环</h2>
+    <h2>三层正交架构与双运行模式</h2>
     <div class="flow">
-      <span class="step">1. 需求与验收（L 级）</span><span class="arrow">→</span>
-      <span class="step">2. 分层设计与切片（M / L 级）</span><span class="arrow">→</span>
-      <span class="loop-step">3. 单闭环：实现自测 ↔ 测试评审与交付级冒烟</span><span class="arrow">→</span>
-      <span class="step">4. 归档回写与汇总</span><span class="arrow">→</span>
-      <span class="gate-step">5. 远端部署（需明确授权）</span>
+      <span class="step">0. context（recon/init）</span><span class="arrow">→</span>
+      <span class="step">1. specify（需求/基线）</span><span class="arrow">→</span>
+      <span class="step">2. design（契约/切片）</span><span class="arrow">→</span>
+      <span class="loop-step">3. implement ↔ 4. verify（V1–V4）</span><span class="arrow">→</span>
+      <span class="step">5. context（sync 归档）</span><span class="arrow">→</span>
+      <span class="gate-step">6. release（可选授权）</span>
     </div>
 
     <div class="grid-3">
       <div class="card">
-        <span class="tag">S · 局部改动</span>
-        <h3>单点修改、修小 Bug</h3>
-        <p class="muted">不改公共契约、无复杂状态。直接进 <code>cgf-coding-implementation</code>（复现 → 回归测试 → 修复 → 最小自测）交付，不加载总纲与设计文档。</p>
+        <span class="tag">step 模式（默认 · 逐阶段人为执行）</span>
+        <h3>控制权在人，每阶段必停</h3>
+        <p class="muted">单调任意阶段 Skill 或用 <code>workflow</code> 的 <code>step</code> 模式时，每完成一个阶段（<code>implement</code> 默认逐片停顿，可指定批量）<strong>强制停机交权</strong>，审阅/修改产物后再触发下一阶段，支持跨新会话续做。</p>
       </div>
       <div class="card">
-        <span class="tag">M · 中等任务</span>
-        <h3>多文件或 ≥2 个切片</h3>
-        <p class="muted">需求已经清晰。经 <code>cgf-coding-design</code> 出 <code>plan.md</code>（按需补 LLD）→ 单闭环实现与验收。</p>
+        <span class="tag" style="color:var(--green)">auto 模式（全自动交付）</span>
+        <h3>控制权在编排器，端到端跑通</h3>
+        <p class="muted">说“<strong>全自动交付 / 不用问我直接做完</strong>”：跳过中途提问，歧义按最简稳健可逆拍板（多阶段记 <code>status.md</code>），按已装配阶段推进（多阶段至 <code>verify PASS</code> 并调 <code>context (sync)</code>；快车道按需触发 <code>verify</code>/<code>sync</code>）。</p>
       </div>
       <div class="card">
-        <span class="tag" style="color:var(--green)">L · 大型 / 改造（+改造标记）</span>
-        <h3>0→1、新模块、改造重构</h3>
-        <p class="muted">走 <code>requirements-analysis</code> → <code>design</code>（按需加载领域/重构规范）→ 单闭环 → <strong>自动归档回写</strong>。</p>
+        <span class="tag" style="color:var(--amber)">step ↔ auto 热切换</span>
+        <h3>统一状态入口 status.md</h3>
+        <p class="muted">多阶段任务由 <code>doc/changes/&lt;id&gt;/status.md</code> 统一承载任务性质、模式、护栏、<code>V1–V4</code> 勾选项与轮次。可亲手把关前几步，再切 <code>auto</code> 自动完成实现闭环与归档。</p>
       </div>
     </div>
 
     <div class="loop-box">
-      <strong>单质量闭环（同一阻塞问题经 3 轮修复复验仍失败或单任务总返修超 6 轮自动熔断）：</strong>
-      <div class="flow">
-        <span class="loop-step">切片实现 + 最小自测</span><span class="arrow">→</span>
-        <span class="loop-step">独立测试 + Diff 评审 + 交付级本地冒烟</span><span class="arrow">→</span>
-        <span class="loop-step">PASS → 归档回写 AGENTS.md / README / 长期文档</span>
-      </div>
-      <p class="muted" style="margin:6px 0 0"><strong>返修路由</strong>：局部缺陷回 <code>cgf-coding-implementation</code>；模块/契约/状态缺陷回 <code>cgf-coding-design</code> 只修订受影响部分后再实现；根因在需求或领域设计时回溯最早受影响阶段。<strong>本地能验证的都在闭环内解决</strong>，只有动到本机以外环境时才进 <code>cgf-coding-deployment-and-ops</code>。</p>
-    </div>
-
-    <div class="note">
-      <strong>双运行模式（默认协作 / 一句话全自动托管）</strong>：默认<strong>协作模式</strong>只在改变产品方向、架构选型、数据兼容或不可逆分叉处向你确认；当你明确说“<strong>全程自动交付 / 不用问我直接做完</strong>”时，进入<strong>托管模式</strong>——跳过中途提问，未明分叉按“顺应既有工程 + 最简稳健可逆”拍板并记入 <code>plan.md</code> 的「自动决策与假设」，一路跑到交付级本地冒烟 PASS 并完成归档回写与汇总（含本次使用的 skills）。生产发布、对外发版、远端/破坏性迁移、超出本次授权范围删改 <code>AGENTS.md</code> 既有硬约束在任何模式下都强制等待人工授权。
+      <strong>四维动态阶段装配（不在 Skills 中固化具体枚举）：</strong>
+      <p class="muted" style="margin:6px 0 0">编排器只根据 4 个正交问题决定走哪些阶段：① <strong>上下文是否已知</strong>（显式要求/<code>step</code> 开局同意 → <code>context(init/refresh)</code>；既有无文档或局部现状不明 → 只读 <code>context(recon)</code>；0→1 非显式或已明 → 跳过）；② <strong>外部行为或兼容基线是否待对齐</strong>（待对齐 → <code>specify</code>；已明 → 跳过）；③ <strong>改动结构是否复杂</strong>（跨模块/契约/抽接缝 → <code>design</code> → 闭环 → <code>context(sync)</code>；单点小改或纯补测 → 直进 <code>implement</code>）；④ <strong>验证项与护栏</strong>（按需勾选 <code>V1–V4</code> 与任务约束）。</p>
     </div>
   </section>
 
   <section>
     <h2>7 个自包含 Skill 的职责边界</h2>
-    <p class="muted" style="margin-top:-6px">每个阶段 Skill 都自带统一的公共约定，单独使用或部分安装都能生效，不需要先加载编排入口。</p>
+    <p class="muted" style="margin-top:-6px">除纯编排器外，每个原子阶段 Skill 独立调用均<strong>默认做完本阶段即停</strong>，不擅自跳转下阶段或改写 <code>AGENTS.md</code>（仅 <code>cgf-coding-context</code> 维护长期记忆）。</p>
     <table>
-      <thead><tr><th>Skill</th><th>什么时候用</th><th>核心职责与产出</th></tr></thead>
+      <thead><tr><th>Skill</th><th>定位与外部能力插槽</th><th>核心产出与停机规则</th></tr></thead>
       <tbody>
-        <tr><td><code>cgf-coding-workflow</code></td><td>端到端交付、全自动托管，或不确定从哪一步开始</td><td>编排入口：S/M/L 路由矩阵、双运行模式、单闭环与 3/6 轮熔断、归档回写、交付汇总（附本次使用的 skills）</td></tr>
-        <tr><td><code>cgf-coding-project-init</code></td><td><strong>仅显式触发</strong>：初始化或手动刷新项目长期约束</td><td>盘点或刷新长期稳态的平台/语言/工具链/依赖边界/运行硬约束与<strong>已落地目录现状</strong>到 <code>AGENTS.md</code> 与 <code>README.md</code>（不建空目录，不写任务需求与重构计划）</td></tr>
-        <tr><td><code>cgf-coding-requirements-analysis</code></td><td>需求模糊、变更、0→1 或改造重构起点</td><td>外部黑盒视角澄清目标、规则与可验证验收条件（库/SDK 的对外 API 视为外部接口；改造任务补充「保持不变的外部行为」「变化的对外形态」「兼容验收方式」），产出 <code>spec.md</code>、按需 <code>spec-srs.md</code> 与 <code>prototype.html</code></td></tr>
-        <tr><td><code>cgf-coding-design</code></td><td>M/L 任务规划、架构/领域设计、代码契约、目录重组或结构级返修</td><td>按需分层（D1 <code>plan.md</code> / D2 代码契约 LLD / D3 HLD 与领域设计）；交互/UI、数据库、安全、实时并发、重构迁移、仓库布局按命中加载 <code>references/</code>；0→1 第一片做行走骨架</td></tr>
-        <tr><td><code>cgf-coding-implementation</code></td><td>写代码、修 Bug、执行迁移切片、评审返修</td><td>遵守通用红线与 C/C++ 约定编码（性能热点按需加载实测择优），<strong>始终执行最小自测</strong>（构建 + 受影响测试），随真实代码落地目标目录</td></tr>
-        <tr><td><code>cgf-coding-testing-and-review</code></td><td>独立测试验收、深度 Diff 评审、本地构建冒烟</td><td>独立视角执行全量/回归测试、证据驱动四级评审（Blocker/Major/Minor/Suggestion）、改造行为基线核对，并在端到端/托管模式下完成 Release 构建打包与本地运行冒烟；默认不改代码</td></tr>
-        <tr><td><code>cgf-coding-deployment-and-ops</code></td><td><strong>仅本机以外环境</strong>：远端部署、迁移、发版、线上冒烟</td><td>严格核对用户授权、密钥零泄露、制品与 commit 一致性、迁移与回滚评估，执行远端发布与线上健康/日志验证</td></tr>
+        <tr><td><code>cgf-coding-workflow</code></td><td><strong>纯编排器</strong>（四维动态装配）<br><span class="muted">插槽：并行子代理调度</span></td><td>判定任务维度、维护 <code>status.md</code>、切换 <code>step</code>/<code>auto</code>、管理 <code>ESCALATE</code> 与 3/6 轮熔断、汇总交付（含使用的 skills）</td></tr>
+        <tr><td><code>cgf-coding-context</code></td><td><strong>摸底与长期记忆唯一维护者</strong><br><span class="muted">插槽：代码检索 / AST / 只读分析子代理</span></td><td>三模式合一：<code>recon</code>（只读摸底写 <code>context.md</code>）、<code>init/refresh</code>（全仓建档刷新 <code>AGENTS.md</code>/<code>README.md</code>）、<code>sync</code>（PASS 后归档回写）；<strong>禁借外部文档 Skill 覆盖 <code>AGENTS.md</code> 或逆向编造历史 PRD</strong></td></tr>
+        <tr><td><code>cgf-coding-requirements-analysis</code></td><td><strong>双视图外部契约</strong><br><span class="muted">插槽：调研检索 / 原型生成 Skill</span></td><td>正向需求视图 + 改造兼容基线视图（不变行为、旧→新映射、兼容口径、约束变更说明）；落 <code>spec.md</code>（按需 <code>spec-srs.md</code>/<code>prototype.html</code>）后即停</td></tr>
+        <tr><td><code>cgf-coding-design</code></td><td><strong>按需分层设计</strong><br><span class="muted">插槽：UI / DB / 安全 / 架构 / 技术栈设计 Skill</span></td><td>D1 <code>plan.md</code> / D2 契约 LLD / D3 HLD 与领域文档；支持跳过 <code>spec.md</code> 的纯技术调整与抽测试接缝；不写产品码不建空目录，落盘后即停</td></tr>
+        <tr><td><code>cgf-coding-implementation</code></td><td><strong>唯一改码与写测执行层</strong><br><span class="muted">插槽：语言/框架编码、重构、测试生成 Skill / 文档 MCP</span></td><td>支持单切片、批量与 S 级直通；始终执行最小自测；超范围上抛 <code>ESCALATE</code>；切片标 <code>待验收</code>（不标 <code>已完成</code>）后即停</td></tr>
+        <tr><td><code>cgf-coding-testing-and-review</code></td><td><strong>独立只读质量闸门</strong><br><span class="muted">插槽：独立 Review 子代理 / 浏览器 MCP / 扫描工具</span></td><td>按 <code>V1–V4</code> 勾选项输出 <code>PASS / FAIL(归因) / BLOCKED</code> 与 <code>review.md</code>；<strong>不改代码、不做归档回写</strong>，输出结论后即停</td></tr>
+        <tr><td><code>cgf-coding-deployment-and-ops</code></td><td><strong>可选外围（仅本机以外）</strong><br><span class="muted">插槽：云平台 / 容器 / CI-CD / 迁移 MCP</span></td><td>需 5 项清单明确授权、commit 与制品一致、密钥零泄露、二次授权与独立 3 轮熔断；写 <code>release.md</code> 后即停</td></tr>
       </tbody>
     </table>
   </section>
 
   <section>
-    <h2>常见场景怎么用（含逐个使用举例）</h2>
-    <p class="muted" style="margin-top:-6px">按当前手头工程的实际情况选入口：<strong>只启用必需阶段，不强走需求访谈，也不为历史代码逆向补全套过时文档</strong>。下面先给 7 个场景的总览表，再按 1 → 7 逐个给出可以直接套用的发话举例。</p>
-    <table>
-      <thead><tr><th>场景</th><th>级别</th><th>推荐入口与路径</th><th>关键注意点</th></tr></thead>
-      <tbody>
-        <tr>
-          <td><strong>1. 0→1 全新项目</strong></td>
-          <td><strong>L 级</strong></td>
-          <td><code>project-init</code>（只定固定条件）→ <code>requirements-analysis</code> → <code>design</code>（L3，第一片行走骨架）→ 单闭环 → <strong>自动归档回写</strong></td>
-          <td>初始化不预建空目录；目录由 <code>design</code> 规划、<code>implementation</code> 随构建入口与行走骨架一起落地，PASS 后自动回写 <code>AGENTS.md</code> 已落地目录与 <code>README.md</code> 已验证命令。</td>
-        </tr>
-        <tr>
-          <td><strong>2. 已有部分模块 + 第三方库 + 简单需求</strong><br><span class="muted">半成品续建 / 增量集成</span></td>
-          <td><strong>L 级</strong><br><span class="muted">（需求明确则 M 级）</span></td>
-          <td>无 <code>AGENTS.md</code> 先跑一次 <code>project-init</code> → <code>requirements-analysis</code> → <code>design</code> → 单闭环 → <strong>自动归档回写</strong></td>
-          <td><code>project-init</code> 只记现有模块位置、第三方库锁定边界与工具链约束，不写那堆简单需求；由需求与设计阶段读取已有模块、明确复用与第三方隔离，避免 AI 重造轮子。</td>
-        </tr>
-        <tr>
-          <td><strong>3. 已有代码改造 / 重构迁移</strong><br><span class="muted">去框架、转动态库、重组目录</span></td>
-          <td><strong>L 级 + 改造标记</strong></td>
-          <td><code>project-init</code>（只记现状与长期红线）→ <code>requirements-analysis</code>（含兼容基线）→ <code>design</code>（重构迁移规范 + 第 0 片行为基线）→ 单闭环 → <strong>自动归档回写</strong></td>
-          <td><strong>拆开“长期固定条件”与“本次改造目标”</strong>：改造前先建特征测试/黄金输出基线；每片可构建、基线全绿、可回退；删除旧代码放最后一片；蓝图与删改清单留在 <code>doc/changes/</code>，落地后自动回刷 <code>AGENTS.md</code>。</td>
-        </tr>
-        <tr>
-          <td><strong>4. 现有工程调类结构 / 增改接口</strong><br><span class="muted">非产品需求变更</span></td>
-          <td><strong>S 级</strong> 或 <strong>M 级</strong></td>
-          <td><strong>跳过 <code>requirements-analysis</code></strong>：<br>• 局部单类 / 1–2 文件（S）：直进 <code>implementation</code><br>• 跨模块 / 改类形态 / 加一组接口 / 调锁（M）：直进 <code>design</code>（D2 契约 + <code>plan.md</code>）→ 单闭环</td>
-          <td>不需要走需求访谈；若涉及<strong>对外公开头文件或跨端契约</strong>，把兼容要求直接说清进 <code>design</code> 即可（只有兼容策略本身模糊时才补轻量需求澄清）。</td>
-        </tr>
-        <tr>
-          <td><strong>5. 日常迭代 / 修 Bug</strong></td>
-          <td><strong>S 级</strong> 或 <strong>M 级</strong></td>
-          <td>S 级直进 <code>implementation</code>；M 级走 <code>design</code>（<code>plan.md</code>）→ 单闭环</td>
-          <td>不重复初始化，自动读既有 <code>AGENTS.md</code>；S 级只加载一个 Skill，复现 → 补回归测试 → 修根因 → 最小自测即可交付。</td>
-        </tr>
-        <tr>
-          <td><strong>6. 给现有工程某个模块补写测试</strong><br><span class="muted">单测 / 集成测 / 特征测试</span></td>
-          <td><strong>S 级</strong><br><span class="muted">（需抽接缝则 M 级）</span></td>
-          <td>常规补测：直进 <code>implementation</code>（读目标模块 → 补主路径/边界/异常测试 → 实跑通过）<br>模块强耦合测不了：先 <code>design</code> 定测试接缝与切片 → <code>implementation</code></td>
-          <td>明确约束<strong>“默认只写测试、不擅自改产品代码”</strong>；若测试暴露原代码真 Bug，先列出由你决定是否一起修；C++ 涉指针/缓冲/并发时按环境跑 ASan+UBSan / TSan。</td>
-        </tr>
-        <tr>
-          <td><strong>7. 接手“啥文档都没有”的项目</strong><br><span class="muted">配合以上场景 2 / 4 / 5 / 6 使用</span></td>
-          <td>视后续任务决定</td>
-          <td>• <strong>打算长期维护 / 做场景 2·3</strong>：先跑一次 <code>project-init</code> 建最小 <code>AGENTS.md</code> + <code>README.md</code>，再按对应场景推进<br>• <strong>临时做单次小改或补测（场景 4·5·6）</strong>：直接跳过 <code>project-init</code>，直进对应阶段</td>
-          <td><strong>不要一接手就逆向补全仓历史 PRD / 架构文档</strong>。只让 AI 读本次受影响模块的源码与构建配置；每次闭环 PASS 后靠「归档回写」把已验证的目录与命令逐步沉淀下来。</td>
-        </tr>
-      </tbody>
-    </table>
-
-    <h3 style="margin:22px 0 6px">场景 1–7 逐个使用举例</h3>
+    <h2>常见使用举例（仅供参考，并非固定枚举）</h2>
+    <p class="muted" style="margin-top:-6px">以下仅为常见工程任务的发话示例；实际使用时编排器会按四维判定动态装配所需阶段，无需背诵编号或分类。</p>
 
     <div class="grid">
       <div class="card">
-        <span class="tag">场景 1 举例 · 0→1 全新项目</span>
-        <h3>从零做一个带 Web 管理台与登录鉴权的内部工具</h3>
-        <div class="prompt good"><strong>第 1 句（初始化固定条件）</strong>：“用 <code>cgf-coding-project-init</code> 初始化项目：目标部署在 Linux，后端 Python FastAPI + SQLite，前端 React + TypeScript，不预建目录，只记录固定约束到 <code>AGENTS.md</code> 和 <code>README.md</code>。”</div>
-        <div class="prompt good"><strong>第 2 句（发起开发）</strong>：“开始做设备配置管理平台：支持管理员登录、设备列表增删改查、导入导出 JSON 配置。先走需求分析再设计实现（或加：<strong>全程自动交付，不用问我直接做到本地启动冒烟通过</strong>）。”</div>
-        <p class="muted" style="margin:6px 0 0"><strong>实际过程</strong>：<code>requirements-analysis</code> 落 <code>spec.md</code> → <code>design</code> 分出 UI/DB/安全与首片行走骨架 → 单闭环落地并本地跑通登录与接口冒烟 → PASS 后自动把目录和启动命令回写 <code>AGENTS.md</code> / <code>README.md</code>。</p>
+        <span class="tag">示例 · 从零搭建新项目</span>
+        <h3>内部设备配置管理平台（FastAPI + React）</h3>
+        <div class="prompt"><strong>step 逐阶段</strong>：“用 <code>cgf-coding-workflow</code> 的 <code>step</code> 模式做这个新项目（登录、CRUD、导入导出 JSON）：先帮我确定路由，每阶段完成停下来等我确认。”</div>
+        <div class="prompt good"><strong>auto 全自动</strong>：“按 <code>cgf-coding-workflow</code> 全自动交付，不用问我直接做完：从零搭建设备配置管理平台（FastAPI + SQLite + React + TS），做到本地启动冒烟 <code>PASS</code> 并归档 <code>AGENTS.md</code> / <code>README.md</code>。”</div>
       </div>
 
       <div class="card">
-        <span class="tag">场景 2 举例 · 已有部分模块 + 第三方库 + 简单需求</span>
-        <h3>在半成品采集工程上复用既有模块和锁定 SDK 继续开发</h3>
-        <div class="prompt good"><strong>第 1 句（尚无 <code>AGENTS.md</code> 时）</strong>：“用 <code>cgf-coding-project-init</code> 初始化项目：<code>src/</code> 下已有采集和解析模块，<code>third_party/vendor_sdk/</code> 为锁定第三方库不得修改；目标平台 Linux/C++17/CMake。只记现状与固定约束。”</div>
-        <div class="prompt good"><strong>第 2 句（带着简单需求推进）</strong>：“基于现有 <code>src/</code> 模块和 <code>third_party/vendor_sdk/</code> 继续开发，简单需求如下：1) 支持断线自动重连；2) 增加按时间段导出 CSV；3) 暴露一个查询设备状态的接口。请复用已有模块并隔离第三方依赖，先澄清模糊点再设计和实现（或加：托管模式直接做到本地冒烟通过）。”</div>
-        <p class="muted" style="margin:6px 0 0"><strong>实际过程</strong>：AI 先读 <code>src/</code> 既有实现，不会重造轮子；只在关键分叉处向你确认（如重连退避策略、CSV 字段格式），设计完垂直切片后逐片落地验收。</p>
+        <span class="tag">示例 · 半成品 + 锁定第三方库续建</span>
+        <h3>复用既有采集模块和锁定 vendor_sdk</h3>
+        <div class="prompt"><strong>step 逐阶段</strong>：“先用 <code>cgf-coding-context</code>（<code>init</code> 或 <code>recon</code>）盘点 <code>src/</code> 和锁定的 <code>third_party/vendor_sdk/</code>，完成后停下。”→ 再逐阶段调 <code>requirements-analysis</code> / <code>design</code> 明确复用与隔离。</div>
+        <div class="prompt good"><strong>auto 全自动</strong>：“全程自动交付，不用问我直接做完：基于现有 <code>src/</code> 与锁定禁改的 <code>third_party/vendor_sdk/</code> 增加断线重连、CSV 导出和状态查询接口，闭环验收并归档。”</div>
       </div>
     </div>
 
     <div class="loop-box">
-      <span class="tag" style="color:var(--green)">场景 3 举例（重点实战）· 已有代码改造 / 重构迁移</span>
-      <h3 style="margin:4px 0 8px">把现有 ROS C++ 节点改造成无 ROS 独立动态库 + 重组目录</h3>
-      <div class="flow">
-        <span class="step">1. project-init：只记现状与长期红线</span><span class="arrow">→</span>
-        <span class="step">2. requirements：定对外 API 与兼容基线</span><span class="arrow">→</span>
-        <span class="step">3. design：新旧映射、目标目录、第 0 片行为基线</span><span class="arrow">→</span>
-        <span class="loop-step">4. 单闭环逐片迁移 → 自动归档回写</span>
+      <span class="tag" style="color:var(--green)">示例 · 等价改造 / 重构迁移</span>
+      <h3 style="margin:4px 0 8px">把 ROS C++ 节点改造成无 ROS 独立动态库 + 重组目录</h3>
+      <div class="grid">
+        <div class="prompt"><strong>step 逐阶段（强把关）</strong>：<br>1. <code>cgf-coding-context (init)</code>：记现状与红线（Linux x86_64/aarch64、C++17、纯 CMake、禁 ROS、锁定第三方库）；<br>2. <code>cgf-coding-requirements-analysis</code>：写 <code>spec.md</code> 改造兼容基线三节；<br>3. <code>cgf-coding-design</code>：读 <code>refactor-migration.md</code> 与 <code>repo-layout.md</code>，写新旧映射、L1–L3 基线方案与切片计划；<br>4. 切换 <code>auto</code> 自动执行 <code>implement</code> ↔ <code>verify (V1+V2+V3+V4)</code> → <code>context (sync)</code>。</div>
+        <div class="prompt good"><strong>auto 全自动</strong>：“按 <code>cgf-coding-workflow</code> 全自动交付，不用问我直接做完：把现有 ROS C++ 节点改造为无 ROS 独立动态库（原服务改头文件同步接口、原 topic 改回调），按标准 C++ 库重组目录，锁定第三方不动，完成 <code>V1–V4</code> 静态零残留与仓外 <code>ldd</code> 冒烟后归档回写。”</div>
       </div>
-      <ul>
-        <li><strong>第 1 步（<code>cgf-coding-project-init</code>）</strong>：只给仓库现状（<code>src/</code> 待改造原代码、<code>third_party/</code> 锁定第三方库）和长期红线（Linux x86_64/aarch64、C++17、普通 CMake、禁 ROS、构建变体、运行期工作目录约束）。</li>
-        <li><strong>第 2 步（<code>cgf-coding-requirements-analysis</code>）</strong>：输入改造目标（功能不变、原服务改头文件同步接口、原 topic 改回调注册、按 C++ 库重组目录），在 <code>doc/changes/&lt;id&gt;/spec.md</code> 写清「保持不变的外部行为」「变化的对外形态」「兼容验收方式」。</li>
-        <li><strong>第 3 步（<code>cgf-coding-design</code>）</strong>：加载 <code>refactor-migration.md</code>，在 <code>design.md</code> 写出新旧映射、隐式框架设施替换（日志/参数/时钟/线程退出）、C++ 线程安全与锁归属、目标目录与保留/改造/删除清单；在 <code>plan.md</code> 把<strong>行为基线（特征测试/黄金输出，无 ROS 运行时则启用分级替代方案）</strong>设为第 0 片，目录搬迁与逻辑改动分片，删旧代码放最后一片。</li>
-        <li><strong>第 4 步（单闭环 → 自动归档回写）</strong>：每片改动前后基线全绿，最后一片清理旧文件并确认零引用；<code>testing-and-review</code> 完成回归测试、ASan/UBSan/TSan、Diff 评审与 Release 安装后仓外最小示例链接 + <code>ldd</code> 零 ROS 依赖冒烟 PASS 后，<strong>自动</strong>将已落地目录写入 <code>AGENTS.md</code>、已验证构建命令写入 <code>README.md</code>。</li>
-      </ul>
-      <div class="grid" style="margin-top:10px">
-        <div class="prompt bad" style="margin:0"><strong>避免（混成一句）</strong>：“初始化项目，同时去 ROS、原服务改头文件、topic 改回调、按标准重组目录并删掉无用文件。”——容易把一次性接口映射、未落地蓝图和删改清单全写进 <code>AGENTS.md</code>。</div>
-        <div class="prompt good" style="margin:0"><strong>推荐（分两步发）</strong>：<br><strong>第 1 句</strong>：“初始化项目。<code>src/</code> 为待改造原代码，<code>third_party/</code> 为锁定第三方库；长期约束为 Linux x86_64/aarch64、C++17、普通 CMake、无 ROS 独立动态库。只记录固定条件与现状。”<br><strong>第 2 句</strong>：“开始做去 ROS 改造（或加‘全程自动交付，不用问我直接做完’）：功能不变，原服务改头文件接口、原发布改回调类，按标准 C++ 库重组目录并清理无用文件。”</div>
-      </div>
+      <div class="prompt bad" style="margin-top:8px"><strong>实用技巧</strong>：推荐<strong>先亲手审完前 3 步（<code>context</code> → <code>specify</code> → <code>design</code>），再喊一句“切换 auto 继续做完”</strong>——既把住兼容底线，又省去手工反复催切片。</div>
     </div>
 
     <div class="grid" style="margin-top:14px">
       <div class="card">
-        <span class="tag">场景 4 举例 · 现有工程调类结构 / 增改接口（非需求变更）</span>
-        <h3>明确跳过需求阶段，按改动半径选 S 或 M</h3>
-        <div class="prompt good"><strong>局部小调（S 级，直进 <code>implementation</code>）</strong>：“用 <code>cgf-coding-implementation</code> 调整 <code>FooManager</code>：把 <code>bar()</code> 拆成 <code>loadBar()</code> 和 <code>validateBar()</code>，私有成员改为 <code>std::unique_ptr</code> 管理，补单测并跑通构建。”</div>
-        <div class="prompt good"><strong>跨模块 / 改类形态 / 加接口（M 级，直进 <code>design</code>）</strong>：“不是产品需求变更，跳过需求阶段，直接用 <code>cgf-coding-design</code> 先出类/接口契约和 <code>plan.md</code>，再走闭环实现验收：把 <code>DeviceSession</code> 改造成显式状态机并理清锁归属，新增 <code>pause()</code> / <code>resume()</code> / <code>getMetrics()</code> 三个接口，同步更新全部调用方。”</div>
-        <p class="muted" style="margin:6px 0 0"><strong>实际过程</strong>：S 级不建 <code>doc/changes/</code>，改完自测直接交付；M 级先出接口签名与切片计划，再闭环实现与独立 Diff 评审。</p>
+        <span class="tag">示例 · 调类结构 / 增改接口（跳过 specify）</span>
+        <h3>局部小调 vs 跨模块契约变更</h3>
+        <div class="prompt"><strong>局部小调（S）</strong>：“用 <code>cgf-coding-implementation</code> 调整 <code>FooManager</code>：保 <code>bar()</code> 签名不变，内部拆私有方法并改用 <code>std::unique_ptr</code>，跑构建与 ASan+UBSan 后停下。”</div>
+        <div class="prompt good"><strong>跨模块 / 加接口（M）</strong>：“非产品需求变更，跳过需求分析。用 <code>cgf-coding-design</code> 先出 <code>DeviceSession</code> 状态机/锁归属契约与 <code>plan.md</code>（加 <code>pause/resume/getMetrics</code>）停下给我审”（或加“全自动做完闭环验收”）。</div>
       </div>
 
       <div class="card">
-        <span class="tag">场景 5 举例 · 日常迭代 / 修 Bug</span>
-        <h3>小 Bug 走快车道，多文件小需求先出计划再闭环</h3>
-        <div class="prompt good"><strong>修单个 Bug（S 级，直进 <code>implementation</code>）</strong>：“用 <code>cgf-coding-implementation</code> 修一个 Bug：<code>FrameDecoder::decode()</code> 在收到 0 字节负载时会越界崩溃。请先补复现单测再修根因，跑通构建、单测和 ASan+UBSan。”</div>
-        <div class="prompt good"><strong>常规多文件迭代（M 级，直进 <code>design</code>）</strong>：“需求很明确：给导出接口增加 <code>--format=json|csv</code> 选项并同步更新 CLI 参数解析、导出服务和文档。用 <code>cgf-coding-design</code> 出 <code>plan.md</code> 后走完编码和测试评审闭环。”</div>
-        <p class="muted" style="margin:6px 0 0"><strong>实际过程</strong>：自动沿用既有 <code>AGENTS.md</code>，不重复初始化；S 级只加载 1 个 Skill，上下文开销最小。</p>
+        <span class="tag">示例 · 日常迭代 / 修 Bug</span>
+        <h3>快车道零文档负担 vs 多文件先出计划</h3>
+        <div class="prompt"><strong>修单个 Bug（S）</strong>：“用 <code>cgf-coding-implementation</code> 修 <code>FrameDecoder::decode()</code> 空负载越界：先补复现单测再修根因，跑通单测和 ASan+UBSan。”</div>
+        <div class="prompt good"><strong>多文件小需求（M）</strong>：“需求明确：导出增加 <code>--format=json|csv</code>（默认不变），同步 CLI、导出服务和文档。用 <code>cgf-coding-workflow</code> 全自动走完 <code>design</code> → 闭环 → <code>context (sync)</code>。”</div>
       </div>
 
       <div class="card">
-        <span class="tag" style="color:var(--green)">场景 6 举例 · 给现有工程某个模块补写测试</span>
-        <h3>锁死“只写测试不擅自改业务代码”，测出 Bug 先汇报</h3>
-        <div class="prompt good"><strong>单模块补测（S 级，直进 <code>implementation</code>）</strong>：“用 <code>cgf-coding-implementation</code> 给 <code>src/parser/</code> 模块补充单元测试，覆盖正常输入、空/畸形包、超长边界与错误返回；沿用现有 GoogleTest 框架，<strong>只写测试不改产品代码（若测出 Bug 先列出）</strong>，实际跑通所有测试与 ASan+UBSan。”</div>
-        <div class="prompt good"><strong>强耦合模块补测（M 级，先过 <code>design</code>）</strong>：“<code>DeviceClient</code> 内部写死了串口和全局单例没法直接单测，先用 <code>cgf-coding-design</code> 规划最小测试接缝（不改对外行为）和切片计划，再补测并做评审。”</div>
-        <p class="muted" style="margin:6px 0 0"><strong>实际过程</strong>：常规补测不建任务目录；如果暴露了原代码真 Bug，由你拍板再决定是保持测试记录还是顺手修复。</p>
+        <span class="tag" style="color:var(--green)">示例 · 模块补写测试</span>
+        <h3>纯补测禁改产品代码 vs 强耦合两片抽缝</h3>
+        <div class="prompt"><strong>单模块纯补测（S）</strong>：“用 <code>cgf-coding-implementation</code> 给 <code>src/parser/</code> 补 GTest 单测（<strong>只写测试不改产品代码</strong>）；测出真 Bug 隔离登记为 <code>DISABLED_KnownBug_*</code> 不擅修，跑通其余测试和 Sanitizer。”</div>
+        <div class="prompt good"><strong>强耦合抽缝（M）</strong>：“<code>DeviceClient</code> 写死串口和单例无法直测，用 <code>cgf-coding-design</code> 规划两片最小测试接缝（第 1 片纯抽缝保默认行为，第 2 片补单测）再闭环验收（关闭 <code>V4</code> 运行冒烟）。”</div>
       </div>
 
       <div class="card">
-        <span class="tag warn">场景 7 举例 · 接手“啥文档都没有”的项目（配合 2 / 4 / 5 / 6）</span>
-        <h3>先立最小工程基线，或临时小改直接跳过初始化</h3>
-        <div class="prompt good"><strong>打算长期维护 / 接着做场景 2·3（先初始化）</strong>：<br><strong>第 1 句</strong>：“刚接手这个项目，目前没有任何文档。请用 <code>cgf-coding-project-init</code> 扫描构建脚本、依赖配置和现有目录，把当前平台、语言标准、构建命令、第三方库边界和目录现状写入 <code>AGENTS.md</code> 与 <code>README.md</code>，<strong>不要逆向补写历史需求或架构文档</strong>。”<br><strong>第 2 句</strong>：接着按上面的场景 2 / 3 / 4 / 6 正常发任务即可（或干脆一句“全自动托管”直接发总目标，PASS 后会自动新建 <code>AGENTS.md</code>）。</div>
-        <div class="prompt good"><strong>只是临时改一处或补单测（直接跳过初始化）</strong>：“这个仓库目前没有文档，跳过初始化。请先读 <code>CMakeLists.txt</code> 和 <code>src/parser/</code> 源码，直接用 <code>cgf-coding-implementation</code> 给 <code>parser</code> 补单测并跑通。”</div>
-      </div>
-    </div>
-
-    <div class="note">
-      <strong>长期文档准入口诀（适用于 <code>AGENTS.md</code> 及所有长期文档）</strong>：<strong>“这次任务完成后，这条内容对所有新开对话的 AI 依然成立吗？”</strong>——成立（平台、语言、构建、依赖边界、运行红线、已落地目录、当前架构现状）才进长期层；只服务本次任务的（接口映射、目标目录蓝图、删改清单、切片进度、评审记录）全部留在 <code>doc/changes/&lt;yyyymmdd&gt;-&lt;feature&gt;/</code>。
-    </div>
-  </section>
-
-  <section>
-    <h2>验证职责划分（本地 vs 远端清晰切割）</h2>
-    <div class="grid-3">
-      <div class="card">
-        <span class="tag">开发期最小自测 · implementation</span>
-        <h3>任何模式都执行</h3>
-        <p>每个切片或修复完成必跑 <code>lint / typecheck / 构建 + 受影响测试</code>，低级编译和单测问题当场修掉，不白白消耗闭环熔断次数。</p>
-      </div>
-      <div class="card">
-        <span class="tag" style="color:var(--green)">独立质量闸门 · testing-and-review</span>
-        <h3>测试 + 评审 + 交付级本地冒烟</h3>
-        <p>代码未变时复用上游真实结果；补齐全量/回归测试、C++ Sanitizer、改造行为基线核对、证据驱动 Diff 评审，端到端/托管模式追加 Release 构建打包与本地运行冒烟。</p>
-      </div>
-      <div class="card">
-        <span class="tag warn">远端与发布 · deployment-and-ops</span>
-        <h3>仅限本机以外且须授权</h3>
-        <p>只管远端/测试/生产部署、数据库迁移、对外发版与线上冒烟。校验制品对应 commit、密钥零泄露、回滚方案，未获明确授权严禁执行不可逆操作。</p>
+        <span class="tag warn">示例 · 接手无文档项目</span>
+        <h3>只读定向摸底 vs 全自动（recon 起手 + sync 建档）</h3>
+        <div class="prompt"><strong>临时小改/补测（只读 recon）</strong>：“无文档仓库，先用 <code>cgf-coding-context (recon)</code> 摸清构建脚本、依赖边界和 <code>src/parser/</code> 入口（<strong>不改 <code>AGENTS.md</code>，不逆向写历史 PRD</strong>），输出后停下。”</div>
+        <div class="prompt good"><strong>长期维护 / auto 全自动</strong>：“接手这个无文档仓库，全自动交付，不用问我直接做完：&lt;目标任务&gt;。”——编排器会自动先跑只读 <code>context (recon)</code> 摸底，再按动态装配推进到 PASS 并由 <code>context (sync)</code> 归档建档 <code>AGENTS.md</code> / <code>README.md</code>（限多阶段任务；S 级快车道不建 <code>AGENTS.md</code>/<code>README.md</code>）。</div>
       </div>
     </div>
   </section>
 
   <section>
-    <h2>两层文档模型：长期事实 vs 本次变更</h2>
-    <p class="muted" style="margin-top:-6px">把 <code>AGENTS.md</code> 准入口诀推广到全部文档，避免“任务做完文档就过期”，也让新会话续做只需读一个 <code>plan.md</code>。既有项目的历史目录（如旧版 <code>doc/specs/</code>、<code>doc/code_plan/</code>）原地保留不搬迁，新任务默认写入 <code>doc/changes/</code>（除非 <code>AGENTS.md</code> 或用户明确指定继续写入旧目录）。</p>
+    <h2>验证菜单（V1–V4）与分工边界</h2>
+    <div class="grid">
+      <div class="card">
+        <span class="tag">开发自测 vs 独立质量闸门</span>
+        <table>
+          <tbody>
+            <tr><td><strong><code>V1</code></strong></td><td>构建、lint/typecheck、全量/受影响测试、零新增告警、C/C++ ASan+UBSan / 独立 TSan；<strong>终验及改及产品码/C++ 公开头必核 Release 构建与头自包含/链接（即使 <code>V4</code> 关闭）</strong></td></tr>
+            <tr><td><strong><code>V2</code></strong></td><td>证据驱动 Diff 评审（<code>Blocker/Major/Minor/Suggestion</code>）、护栏与锁定第三方零改动、<code>no_prod_code_edit</code> 违者判 <code>Blocker</code>、隔离真 Bug 回源码核实、纯主观风格 Nitpick 降噪</td></tr>
+            <tr><td><strong><code>V3</code></strong></td><td><strong>中途送审</strong>仅核基线未破/锁定第三方/新增迁移文件零残留；<strong>终验</strong>另核删除清单清空、临时构建与桩清理及全仓静态零残留</td></tr>
+            <tr><td><strong><code>V4</code></strong></td><td>仅终验且涉新建入口、构建/交付形态或对外运行交付接口变化：CLI 实跑、库临时安装+仓外链接+<code>ldd</code>、Web 全栈/服务本地启停冒烟（纯补测/抽缝默认关闭）</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card">
+        <span class="tag warn">本地闭环 vs 远端授权发布</span>
+        <p><strong>本地闭环（<code>verify</code>）</strong>：只读裁决，不改代码、不做归档回写；发现外部环境缺失且属必测项直接输出 <code>BLOCKED</code>，不耗 3/6 轮熔断。</p>
+        <p><strong>远端发布（<code>deployment-and-ops</code>）</strong>：仅限本机以外环境。<strong>先锁定洁净 commit</strong>（若刚跑完 <code>context(sync)</code> 请先提交/推送；同 commit 非代码重试豁免 <code>release/status/plan.md</code> 未提交记录），<strong>再列 5 项清单获人工授权</strong>；密钥零泄露、返修产生新 commit 须二次授权，远端重试独立 3 轮熔断。</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>两层文档模型（新增 status.md 与 context.md）</h2>
 <pre>&lt;project-root&gt;/
-├── AGENTS.md                        # 长期：所有 Agent 共用的硬约束、已落地目录现状
-├── README.md                        # 长期：上手指南、已验证的构建/运行命令
+├── AGENTS.md                        # 长期：工程硬约束、已落地目录现状（仅 cgf-coding-context 写入）
+├── README.md                        # 长期：上手指南、已验证命令（仅 cgf-coding-context 与需求用法切片更新）
 ├── doc/
 │   ├── architecture.md              # 长期（按需）：当前系统架构现状
-│   ├── design/&lt;domain&gt;.md           # 长期（按需）：database.md / security.md / ui.md 等现状
-│   └── changes/&lt;yyyymmdd&gt;-&lt;feature&gt;/ # 本次变更：一个任务一个文件夹（保留作历史，无需改 .gitignore）
-│       ├── spec.md                  # 需求与验收（按需 spec-srs.md、prototype.html、research.md）
+│   ├── design/&lt;domain&gt;.md           # 长期（按需）：database / security / interaction / ui 等现状
+│   └── changes/&lt;yyyymmdd&gt;-&lt;kebab-case-feature&gt;/ # 多阶段任务目录（S 级不建；保留作历史）
+│       ├── status.md                # 【唯一状态入口】任务性质 · step/auto · 护栏 · V1–V4 · 阶段进度 · 决策 · 轮次
+│       ├── context.md               # 定向摸底结论（context recon，按需）
+│       ├── spec.md                  # 需求 / 改造兼容基线与验收（按需 spec-srs.md、prototype.html、research.md）
 │       ├── design.md                # 本次 HLD / LLD 及轻量领域章节
 │       ├── database.md / ui.html    # 独立领域文档（按需另含 interaction.md / ui.md / security.md）
-│       ├── plan.md                  # 切片 + 状态（含待验收/阻塞）+ 验收证据 + 自动决策与假设
-│       ├── review.md                # 测试、评审与交付级冒烟报告（多轮追加，保留作证据）
+│       ├── plan.md                  # 切片 + 状态（含待验收/阻塞）+ 验收证据
+│       ├── review.md                # 测试、评审与交付级冒烟报告（多轮追加）
 │       └── release.md               # 远端部署 / 迁移 / 发布记录（实际执行时）
 └── contracts/                       # 跨端机器契约 OpenAPI / Proto / Schema（多端按需）</pre>
   </section>
 
   <section>
-    <h2>核心理念：定“方向、红线与产物”，让模型和已有工具发挥</h2>
-    <p>全套 <code>cgf-coding-*</code> 不写死板教科书步骤，只明确三件事：<strong>① 方向与边界</strong>、<strong>② 明确的个人硬规范</strong>（如 C++ 线程安全/锁/日志/Sanitizer、UI 不像 AI 模板、2 方案比选、垂直切片、证据驱动评审、3/6 轮熔断、高危审批）、<strong>③ 产物结构与存放位置</strong>。当前环境已有匹配的专项 Skill、插件、MCP 或子代理时优先调用，没有就由模型自主发挥；冲突时以本工作流的阶段边界、<code>PASS / FAIL / BLOCKED</code> 判定与产物约定为准，不擅自安装新 Skill。</p>
+    <h2>外部能力优先三步协议</h2>
+    <p>全套 <code>cgf-coding-*</code> 只锁定<strong>阶段边界、工程硬红线、验证门禁与产物位置</strong>，绝不重复造轮子：</p>
+    <div class="grid-3">
+      <div class="card"><span class="tag">1. 探测路由</span><p class="muted">按当前阶段「外部能力插槽」探测已安装的专项 Skill / MCP / 插件 / 子代理，命中优先调用，不擅自安装新插件。</p></div>
+      <div class="card"><span class="tag">2. 边界透传</span><p class="muted">委派时透传 <code>AGENTS.md</code> 硬约束、当前任务护栏（如 <code>no_prod_code_edit</code>）、产物路径与禁越权范围。</p></div>
+      <div class="card"><span class="tag">3. 门禁回收</span><p class="muted">外部产出必须回本阶段核验（评审回源码核实、代码过自测/Sanitizer），并在交付汇总登记「本次使用的 skills / 外部工具」。</p></div>
+    </div>
   </section>
 
-  <footer>Programming Workflow Skills v2.0 · 编排与路由维护于 skills/cgf-coding-workflow/SKILL.md · 校验脚本 scripts/validate.mjs</footer>
+  <footer>Programming Workflow Skills v3.0 · 编排与文档布局维护于 skills/cgf-coding-workflow/ · 校验脚本 scripts/validate.mjs</footer>
 </main>
 </body>
 </html>

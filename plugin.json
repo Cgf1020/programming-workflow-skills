@@ -1,13 +1,13 @@
 {
   "name": "programming-workflow-skills",
   "displayName": "Programming Workflow Skills",
-  "version": "2.0.0",
-  "description": "Full-stack software engineering workflow skills covering workflow routing, project init, requirements, design & planning, implementation, testing & review, and deployment.",
+  "version": "3.0.0",
+  "description": "Full-stack software engineering workflow skills (v3.0) covering workflow orchestration (step/auto), context grounding & knowledge sync, requirements/compatibility baseline, design & planning, implementation, testing & review, and deployment.",
   "author": "cgf",
   "repository": "https://github.com/Cgf1020/programming-workflow-skills",
   "suggestedPrompts": [
-    "帮我用 cgf-coding-project-init 初始化当前项目的固定条件到 AGENTS.md 和 README.md",
-    "按 cgf-coding-design -> cgf-coding-implementation -> cgf-coding-testing-and-review 完整闭环开发并验收这个需求",
-    "按 cgf-coding-workflow 全自动托管模式不用问我，端到端完成这个需求的设计、编码闭环、本地构建冒烟与归档回写"
+    "用 cgf-coding-context 的 init 模式初始化当前项目的固定条件到 AGENTS.md 和 README.md（无文档临时任务用 recon 只读摸底）",
+    "按 cgf-coding-workflow 的 step 模式逐阶段协作推进这个任务：每阶段完成后停下来等我确认",
+    "按 cgf-coding-workflow 的 auto 全自动模式不用问我，端到端完成摸底、设计、编码闭环、验证与归档回写"
   ]
 }

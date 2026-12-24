@@ -19,10 +19,10 @@ const MANIFEST_PATHS = [
 ];
 
 const EXPECTED_SKILLS = [
+  'cgf-coding-context',
   'cgf-coding-deployment-and-ops',
   'cgf-coding-design',
   'cgf-coding-implementation',
-  'cgf-coding-project-init',
   'cgf-coding-requirements-analysis',
   'cgf-coding-testing-and-review',
   'cgf-coding-workflow',
@@ -32,7 +32,9 @@ const FORBIDDEN_LEGACY_REFS = [
   'cgf-coding-workflow-core',
   'cgf-coding-design-phase',
   'cgf-coding-code-design',
+  'cgf-coding-project-init',
   'project-artifact-layout.md',
+  'scenarios.md',
 ];
 
 const COMMON_START = '<!-- cgf-common:start -->';
@@ -223,6 +225,11 @@ function main() {
   if (fs.existsSync(path.join(ROOT_DIR, 'common_references'))) {
     errors.push('common_references/ directory must not exist.');
   }
+  for (const forbiddenInstructionFile of ['CLAUDE.md', 'GEMINI.md']) {
+    if (fs.existsSync(path.join(ROOT_DIR, forbiddenInstructionFile))) {
+      errors.push(`Forbidden instruction file "${forbiddenInstructionFile}" must not exist (use root AGENTS.md).`);
+    }
+  }
 
   const workflowSkillPath = path.join(SKILLS_DIR, 'cgf-coding-workflow', 'SKILL.md');
   const artifactLayoutPath = path.join(SKILLS_DIR, 'cgf-coding-workflow', 'references', 'artifact-layout.md');
@@ -299,20 +306,11 @@ function main() {
       }
     }
 
-    if (skill === 'cgf-coding-project-init') {
-      if (frontmatter?.['disable-model-invocation'] !== 'true') {
-        errors.push('skills/cgf-coding-project-init/SKILL.md must set "disable-model-invocation: true".');
-      }
-      const openaiYamlPath = path.join(skillPath, 'agents', 'openai.yaml');
-      if (!fs.existsSync(openaiYamlPath)) {
-        errors.push('Missing Codex metadata file: skills/cgf-coding-project-init/agents/openai.yaml');
-      } else {
-        const openaiYaml = fs.readFileSync(openaiYamlPath, 'utf8');
-        if (!/allow_implicit_invocation:\s*false\b/.test(openaiYaml)) {
-          errors.push(
-            'skills/cgf-coding-project-init/agents/openai.yaml must set "allow_implicit_invocation: false".'
-          );
-        }
+    if (skill === 'cgf-coding-context') {
+      if (frontmatter?.['disable-model-invocation'] === 'true') {
+        errors.push(
+          'skills/cgf-coding-context/SKILL.md must not set "disable-model-invocation: true" (auto mode needs recon/sync).'
+        );
       }
     }
 
