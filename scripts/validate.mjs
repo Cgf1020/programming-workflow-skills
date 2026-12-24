@@ -35,6 +35,8 @@ const FORBIDDEN_LEGACY_REFS = [
   'cgf-coding-project-init',
   'project-artifact-layout.md',
   'scenarios.md',
+  '改造标记',
+  'ESCALATE(requirements-analysis',
 ];
 
 const COMMON_START = '<!-- cgf-common:start -->';
@@ -63,7 +65,8 @@ function parseFrontmatter(content) {
   }
   const yamlLines = lines.slice(1, endIndex + 1);
   const data = {};
-  for (const rawLine of yamlLines) {
+  for (let i = 0; i < yamlLines.length; i += 1) {
+    const rawLine = yamlLines[i];
     const trimmed = rawLine.trim();
     if (!trimmed || trimmed.startsWith('#')) {
       continue;
@@ -74,11 +77,27 @@ function parseFrontmatter(content) {
     }
     const key = trimmed.slice(0, colonIdx).trim();
     let value = trimmed.slice(colonIdx + 1).trim();
-    if (
-      (value.startsWith('"') && value.endsWith('"')) ||
-      (value.startsWith("'") && value.endsWith("'"))
-    ) {
-      value = value.slice(1, -1);
+    if (/^[|>][+-]?$/.test(value)) {
+      const folded = value.startsWith('>');
+      const parts = [];
+      while (i + 1 < yamlLines.length && /^[ \t]+\S/.test(yamlLines[i + 1])) {
+        i += 1;
+        parts.push(yamlLines[i].trim());
+      }
+      value = parts.join(folded ? ' ' : '\n');
+    } else {
+      const contParts = [value];
+      while (i + 1 < yamlLines.length && /^[ \t]+\S/.test(yamlLines[i + 1])) {
+        i += 1;
+        contParts.push(yamlLines[i].trim());
+      }
+      value = contParts.join(' ').trim();
+      if (
+        (value.startsWith('"') && value.endsWith('"')) ||
+        (value.startsWith("'") && value.endsWith("'"))
+      ) {
+        value = value.slice(1, -1);
+      }
     }
     data[key] = value;
   }
@@ -89,7 +108,13 @@ function extractCommonBlock(content) {
   const normalized = content.replace(/\r\n/g, '\n');
   const startIdx = normalized.indexOf(COMMON_START);
   const endIdx = normalized.indexOf(COMMON_END);
-  if (startIdx === -1 || endIdx === -1 || endIdx <= startIdx) {
+  if (
+    startIdx === -1 ||
+    endIdx === -1 ||
+    endIdx <= startIdx ||
+    normalized.indexOf(COMMON_START, startIdx + COMMON_START.length) !== -1 ||
+    normalized.indexOf(COMMON_END, endIdx + COMMON_END.length) !== -1
+  ) {
     return null;
   }
   return normalized.slice(startIdx + COMMON_START.length, endIdx).trim();
@@ -335,6 +360,10 @@ function main() {
         }
       }
 
+      if (skill !== 'cgf-coding-workflow' && /\.\.\/cgf-coding-workflow(?:\/|\b)/.test(mdContent)) {
+        errors.push(`${relFile}: phase skills must not have a relative path dependency on cgf-coding-workflow.`);
+      }
+
       const mdDir = path.dirname(filePath);
       for (const relLink of extractRelativeLinks(mdContent)) {
         const resolved = path.resolve(mdDir, relLink);
@@ -345,7 +374,7 @@ function main() {
     }
   }
 
-  for (const docFile of ['README.md', '使用说明.html']) {
+  for (const docFile of ['AGENTS.md', 'README.md', '使用说明.html']) {
     const docPath = path.join(ROOT_DIR, docFile);
     if (fs.existsSync(docPath)) {
       const docText = fs.readFileSync(docPath, 'utf8');

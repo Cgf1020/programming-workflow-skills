@@ -32,12 +32,12 @@
       <div class="card">
         <span class="tag">step 模式（默认 · 逐阶段人为执行）</span>
         <h3>控制权在人，每阶段必停</h3>
-        <p class="muted">单调任意阶段 Skill 或用 <code>workflow</code> 的 <code>step</code> 模式时，每完成一个阶段（<code>implement</code> 默认逐片停顿，可指定批量）<strong>强制停机交权</strong>，审阅/修改产物后再触发下一阶段，支持跨新会话续做。</p>
+        <p class="muted">单调任意阶段 Skill 或用 <code>workflow</code> 的 <code>step</code> 模式时，每完成一个阶段（<code>implement</code> 默认逐片停顿，可指定批量）及每条流转（含 <code>verify PASS/FAIL</code>、<code>ESCALATE</code>）<strong>强制停机交权</strong>；单阶段显式 <code>auto</code> 仅本阶段免问拍板，不擅跳下游。</p>
       </div>
       <div class="card">
         <span class="tag" style="color:var(--green)">auto 模式（全自动交付）</span>
         <h3>控制权在编排器，端到端跑通</h3>
-        <p class="muted">说“<strong>全自动交付 / 不用问我直接做完</strong>”：跳过中途提问，歧义按最简稳健可逆拍板（多阶段记 <code>status.md</code>），按已装配阶段推进（多阶段至 <code>verify PASS</code> 并调 <code>context (sync)</code>；快车道按需触发 <code>verify</code>/<code>sync</code>）。</p>
+        <p class="muted">对 <code>cgf-coding-workflow</code> 说“<strong>全自动交付 / 不用问我直接做完</strong>”：跳过中途提问并向委派工具透传 <code>auto</code> 模式，歧义按最简稳健可逆拍板（多阶段记 <code>status.md</code>），跨阶段自动推进（多阶段至 <code>verify PASS</code> 并调 <code>context (sync)</code>；快车道按需触发 <code>verify</code>/<code>sync</code>）。</p>
       </div>
       <div class="card">
         <span class="tag" style="color:var(--amber)">step ↔ auto 热切换</span>
@@ -56,15 +56,15 @@
     <h2>7 个自包含 Skill 的职责边界</h2>
     <p class="muted" style="margin-top:-6px">除纯编排器外，每个原子阶段 Skill 独立调用均<strong>默认做完本阶段即停</strong>，不擅自跳转下阶段或改写 <code>AGENTS.md</code>（仅 <code>cgf-coding-context</code> 维护长期记忆）。</p>
     <table>
-      <thead><tr><th>Skill</th><th>定位与外部能力插槽</th><th>核心产出与停机规则</th></tr></thead>
+      <thead><tr><th>Skill</th><th>定位与外部边界（开放匹配，不限示例）</th><th>核心产出与停机规则</th></tr></thead>
       <tbody>
-        <tr><td><code>cgf-coding-workflow</code></td><td><strong>纯编排器</strong>（四维动态装配）<br><span class="muted">插槽：并行子代理调度</span></td><td>判定任务维度、维护 <code>status.md</code>、切换 <code>step</code>/<code>auto</code>、管理 <code>ESCALATE</code> 与 3/6 轮熔断、汇总交付（含使用的 skills）</td></tr>
-        <tr><td><code>cgf-coding-context</code></td><td><strong>摸底与长期记忆唯一维护者</strong><br><span class="muted">插槽：代码检索 / AST / 只读分析子代理</span></td><td>三模式合一：<code>recon</code>（只读摸底写 <code>context.md</code>）、<code>init/refresh</code>（全仓建档刷新 <code>AGENTS.md</code>/<code>README.md</code>）、<code>sync</code>（PASS 后归档回写）；<strong>禁借外部文档 Skill 覆盖 <code>AGENTS.md</code> 或逆向编造历史 PRD</strong></td></tr>
-        <tr><td><code>cgf-coding-requirements-analysis</code></td><td><strong>双视图外部契约</strong><br><span class="muted">插槽：调研检索 / 原型生成 Skill</span></td><td>正向需求视图 + 改造兼容基线视图（不变行为、旧→新映射、兼容口径、约束变更说明）；落 <code>spec.md</code>（按需 <code>spec-srs.md</code>/<code>prototype.html</code>）后即停</td></tr>
-        <tr><td><code>cgf-coding-design</code></td><td><strong>按需分层设计</strong><br><span class="muted">插槽：UI / DB / 安全 / 架构 / 技术栈设计 Skill</span></td><td>D1 <code>plan.md</code> / D2 契约 LLD / D3 HLD 与领域文档；支持跳过 <code>spec.md</code> 的纯技术调整与抽测试接缝；不写产品码不建空目录，落盘后即停</td></tr>
-        <tr><td><code>cgf-coding-implementation</code></td><td><strong>唯一改码与写测执行层</strong><br><span class="muted">插槽：语言/框架编码、重构、测试生成 Skill / 文档 MCP</span></td><td>支持单切片、批量与 S 级直通；始终执行最小自测；超范围上抛 <code>ESCALATE</code>；切片标 <code>待验收</code>（不标 <code>已完成</code>）后即停</td></tr>
-        <tr><td><code>cgf-coding-testing-and-review</code></td><td><strong>独立只读质量闸门</strong><br><span class="muted">插槽：独立 Review 子代理 / 浏览器 MCP / 扫描工具</span></td><td>按 <code>V1–V4</code> 勾选项输出 <code>PASS / FAIL(归因) / BLOCKED</code> 与 <code>review.md</code>；<strong>不改代码、不做归档回写</strong>，输出结论后即停</td></tr>
-        <tr><td><code>cgf-coding-deployment-and-ops</code></td><td><strong>可选外围（仅本机以外）</strong><br><span class="muted">插槽：云平台 / 容器 / CI-CD / 迁移 MCP</span></td><td>需 5 项清单明确授权、commit 与制品一致、密钥零泄露、二次授权与独立 3 轮熔断；写 <code>release.md</code> 后即停</td></tr>
+        <tr><td><code>cgf-coding-workflow</code></td><td><strong>纯编排器</strong>（四维动态装配）<br><span class="muted">开放调用并行子代理等已装调度能力</span></td><td>判定任务维度、维护 <code>status.md</code>、切换 <code>step</code>/<code>auto</code>、管理 <code>ESCALATE</code> 与 3/6 轮熔断、汇总交付（含使用的 skills）</td></tr>
+        <tr><td><code>cgf-coding-context</code></td><td><strong>摸底与长期记忆唯一维护者</strong><br><span class="muted">开放调用盘点/检索/AST/只读读取等能力</span></td><td>三模式合一：<code>recon</code>（只读摸底写 <code>context.md</code>）、<code>init/refresh</code>（全仓建档刷新 <code>AGENTS.md</code>/<code>README.md</code>）、<code>sync</code>（PASS 后归档回写）；<strong>禁借外部文档 Skill 覆盖 <code>AGENTS.md</code> 或逆向编造历史 PRD</strong></td></tr>
+        <tr><td><code>cgf-coding-requirements-analysis</code></td><td><strong>双视图外部契约</strong><br><span class="muted">开放调用访谈澄清（仅 <code>step</code>）/调研/原型等能力</span></td><td>正向需求视图 + 改造兼容基线视图（不变行为、旧→新映射、兼容口径、约束变更说明）；<code>auto</code> 跳过访谈；落 <code>spec.md</code>（按需 <code>spec-srs.md</code>/<code>prototype.html</code>）后即停</td></tr>
+        <tr><td><code>cgf-coding-design</code></td><td><strong>按需分层设计</strong><br><span class="muted">开放调用方案访谈（仅 <code>step</code>）/UI/DB/安全/架构/契约/文档等能力</span></td><td>D1 <code>plan.md</code> / D2 契约 LLD / D3 HLD 与领域文档；支持跳过 <code>spec.md</code> 的外部行为已明确任务；不写产品码不建空目录，落盘后即停</td></tr>
+        <tr><td><code>cgf-coding-implementation</code></td><td><strong>唯一改码与写测执行层</strong><br><span class="muted">开放调用编码/UI/调试/TDD/重构/测试/构建/静态分析/压测/文档等能力</span></td><td>支持单切片、批量与 S 级直通；始终执行最小自测；超范围上抛 <code>ESCALATE</code>；切片标 <code>待验收</code>（不标 <code>已完成</code>）后即停</td></tr>
+        <tr><td><code>cgf-coding-testing-and-review</code></td><td><strong>独立只读质量闸门</strong><br><span class="muted">开放调用独立评审/测试/浏览器/E2E/API/安全扫描等能力</span></td><td>按 <code>V1–V4</code> 勾选项输出 <code>PASS / FAIL(归因) / BLOCKED</code> 与 <code>review.md</code>；<strong>只读禁改码、不做归档回写</strong>，输出结论后即停</td></tr>
+        <tr><td><code>cgf-coding-deployment-and-ops</code></td><td><strong>可选外围（仅本机以外）</strong><br><span class="muted">开放调用云/容器/CI-CD/迁移/发版/可观测性等能力</span></td><td>需先锁洁净 commit、5 项清单明确授权、密钥零泄露、二次授权与独立 3 轮熔断；只读检查直报，实际发布写 <code>release.md</code> 后即停</td></tr>
       </tbody>
     </table>
   </section>
@@ -104,7 +104,7 @@
         <span class="tag">示例 · 调类结构 / 增改接口（跳过 specify）</span>
         <h3>局部小调 vs 跨模块契约变更</h3>
         <div class="prompt"><strong>局部小调（S）</strong>：“用 <code>cgf-coding-implementation</code> 调整 <code>FooManager</code>：保 <code>bar()</code> 签名不变，内部拆私有方法并改用 <code>std::unique_ptr</code>，跑构建与 ASan+UBSan 后停下。”</div>
-        <div class="prompt good"><strong>跨模块 / 加接口（M）</strong>：“非产品需求变更，跳过需求分析。用 <code>cgf-coding-design</code> 先出 <code>DeviceSession</code> 状态机/锁归属契约与 <code>plan.md</code>（加 <code>pause/resume/getMetrics</code>）停下给我审”（或加“全自动做完闭环验收”）。</div>
+        <div class="prompt good"><strong>跨模块 / 加接口（M）</strong>：“非产品需求变更，跳过需求分析。用 <code>cgf-coding-design</code> 先出 <code>DeviceSession</code> 状态机/锁归属契约与 <code>plan.md</code>（加 <code>pause/resume/getMetrics</code>）停下给我审”（若需全自动做完闭环验收，改由 <code>cgf-coding-workflow</code> 的 <code>auto</code> 模式驱动）。</div>
       </div>
 
       <div class="card">
@@ -118,7 +118,7 @@
         <span class="tag" style="color:var(--green)">示例 · 模块补写测试</span>
         <h3>纯补测禁改产品代码 vs 强耦合两片抽缝</h3>
         <div class="prompt"><strong>单模块纯补测（S）</strong>：“用 <code>cgf-coding-implementation</code> 给 <code>src/parser/</code> 补 GTest 单测（<strong>只写测试不改产品代码</strong>）；测出真 Bug 隔离登记为 <code>DISABLED_KnownBug_*</code> 不擅修，跑通其余测试和 Sanitizer。”</div>
-        <div class="prompt good"><strong>强耦合抽缝（M）</strong>：“<code>DeviceClient</code> 写死串口和单例无法直测，用 <code>cgf-coding-design</code> 规划两片最小测试接缝（第 1 片纯抽缝保默认行为，第 2 片补单测）再闭环验收（关闭 <code>V4</code> 运行冒烟）。”</div>
+        <div class="prompt good"><strong>强耦合抽缝（M）</strong>：“<code>DeviceClient</code> 写死串口和单例无法直测，用 <code>cgf-coding-design</code> 规划两片最小测试接缝（第 1 片纯抽缝保默认行为，第 2 片补单测并登记 <code>isolate_known_bugs</code>）停下给我审”（若需全自动闭环验收并关闭 <code>V4</code>，改由 <code>cgf-coding-workflow</code> 的 <code>auto</code> 模式驱动）。</div>
       </div>
 
       <div class="card">
@@ -137,16 +137,16 @@
         <span class="tag">开发自测 vs 独立质量闸门</span>
         <table>
           <tbody>
-            <tr><td><strong><code>V1</code></strong></td><td>构建、lint/typecheck、全量/受影响测试、零新增告警、C/C++ ASan+UBSan / 独立 TSan；<strong>终验及改及产品码/C++ 公开头必核 Release 构建与头自包含/链接（即使 <code>V4</code> 关闭）</strong></td></tr>
+            <tr><td><strong><code>V1</code></strong></td><td>自动化校验：构建、lint/typecheck、全量/受影响自动测试、零新增告警、C/C++ ASan+UBSan / 独立 TSan；<strong>终验且改及产品码/公开接口必核 Release 构建与头/接口自包含及链接（即使 <code>V4</code> 关闭）</strong></td></tr>
             <tr><td><strong><code>V2</code></strong></td><td>证据驱动 Diff 评审（<code>Blocker/Major/Minor/Suggestion</code>）、护栏与锁定第三方零改动、<code>no_prod_code_edit</code> 违者判 <code>Blocker</code>、隔离真 Bug 回源码核实、纯主观风格 Nitpick 降噪</td></tr>
             <tr><td><strong><code>V3</code></strong></td><td><strong>中途送审</strong>仅核基线未破/锁定第三方/新增迁移文件零残留；<strong>终验</strong>另核删除清单清空、临时构建与桩清理及全仓静态零残留</td></tr>
-            <tr><td><strong><code>V4</code></strong></td><td>仅终验且涉新建入口、构建/交付形态或对外运行交付接口变化：CLI 实跑、库临时安装+仓外链接+<code>ldd</code>、Web 全栈/服务本地启停冒烟（纯补测/抽缝默认关闭）</td></tr>
+            <tr><td><strong><code>V4</code></strong></td><td>仅终验且涉新建入口、构建/交付形态或对外运行交付接口变化：CLI 实跑、库临时安装+仓外链接+<code>ldd</code>、Web 全栈/服务本地启停与浏览器/API 关键路径冒烟（纯补测/抽缝默认关闭）</td></tr>
           </tbody>
         </table>
       </div>
       <div class="card">
         <span class="tag warn">本地闭环 vs 远端授权发布</span>
-        <p><strong>本地闭环（<code>verify</code>）</strong>：只读裁决，不改代码、不做归档回写；发现外部环境缺失且属必测项直接输出 <code>BLOCKED</code>，不耗 3/6 轮熔断。</p>
+        <p><strong>本地闭环（<code>verify</code>）</strong>：对源码/配置/长期文档只读（仅写 <code>review.md</code> 并更新状态），不做归档回写；发现外部环境缺失且属必测项直接输出 <code>BLOCKED</code>，不耗 3/6 轮熔断。</p>
         <p><strong>远端发布（<code>deployment-and-ops</code>）</strong>：仅限本机以外环境。<strong>先锁定洁净 commit</strong>（若刚跑完 <code>context(sync)</code> 请先提交/推送；同 commit 非代码重试豁免 <code>release/status/plan.md</code> 未提交记录），<strong>再列 5 项清单获人工授权</strong>；密钥零泄露、返修产生新 commit 须二次授权，远端重试独立 3 轮熔断。</p>
       </div>
     </div>
@@ -173,12 +173,12 @@
   </section>
 
   <section>
-    <h2>外部能力优先三步协议</h2>
-    <p>全套 <code>cgf-coding-*</code> 只锁定<strong>阶段边界、工程硬红线、验证门禁与产物位置</strong>，绝不重复造轮子：</p>
+    <h2>外部与原生能力优先（开放匹配 + 仅定红线）</h2>
+    <p>全套 <code>cgf-coding-*</code> 只锁定<strong>阶段边界、工程硬红线、验证门禁与产物位置</strong>，不设封闭白名单：</p>
     <div class="grid-3">
-      <div class="card"><span class="tag">1. 探测路由</span><p class="muted">按当前阶段「外部能力插槽」探测已安装的专项 Skill / MCP / 插件 / 子代理，命中优先调用，不擅自安装新插件。</p></div>
-      <div class="card"><span class="tag">2. 边界透传</span><p class="muted">委派时透传 <code>AGENTS.md</code> 硬约束、当前任务护栏（如 <code>no_prod_code_edit</code>）、产物路径与禁越权范围。</p></div>
-      <div class="card"><span class="tag">3. 门禁回收</span><p class="muted">外部产出必须回本阶段核验（评审回源码核实、代码过自测/Sanitizer），并在交付汇总登记「本次使用的 skills / 外部工具」。</p></div>
+      <div class="card"><span class="tag">1. 开放匹配</span><p class="muted">任一子任务匹配已装专项 Skill / MCP / 插件 / 子代理或宿主原生能力（交互问答、检索/LSP、联网、浏览器/多模态、原生子代理等）均优先调用（用户侧快捷命令仅 <code>step</code> 提示；<code>auto</code> 跳过提问/访谈；禁擅装）。</p></div>
+      <div class="card"><span class="tag">2. 边界透传</span><p class="muted">委派必透传 <code>运行模式</code>（<code>auto</code> 禁提问）、<code>AGENTS.md</code>（含已授权「约束变更说明」）、当前任务护栏（如 <code>no_prod_code_edit</code>、<code>isolate_known_bugs</code>）与产物路径；禁外部元 Skill 接管路由、跳门禁或擅自提交推送，冲突以本工作流与 <code>AGENTS.md</code> 为准并清越界写入。</p></div>
+      <div class="card"><span class="tag">3. 门禁回收</span><p class="muted">外部产出必须回本阶段核验（评审回源码核实、代码过自测/Sanitizer），并在交付汇总登记「本次使用的 skills / 外部与原生工具」。</p></div>
     </div>
   </section>
 
